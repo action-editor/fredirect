@@ -10,10 +10,20 @@
  *
  * The server reads the secrets; the root route (routes/__root.tsx) writes the same
  * values into the page as window.__FR_SITE__ before the app's scripts run, so code
- * in the browser sees them too. With neither set, the site is fredirect.com.
+ * in the browser sees them too.
+ *
+ * Without SITE_URL, the site uses the address it was opened at, but only AI Studio's
+ * <project>.vibepreview.app or localhost: lib/site-gate.ts keeps the first request's
+ * host in globalThis.__FR_SITE_HOST__ before this file loads, and shows a setup page
+ * on any other domain.
  */
 
-const DEFAULT_DOMAIN = "fredirect.com";
+/** Only seen when nothing above is set, e.g. while building. */
+const PLACEHOLDER_DOMAIN = "example.com";
+
+function isLocal(domain: string): boolean {
+  return domain === "localhost" || domain === "127.0.0.1";
+}
 
 /** "https://Links.Example.com/x" or "links.example.com" → "links.example.com"; "" if not a domain. */
 export function siteDomainFrom(raw: string | undefined | null): string {
@@ -24,21 +34,28 @@ export function siteDomainFrom(raw: string | undefined | null): string {
     .replace(/[/?#].*$/, "")
     .replace(/:\d+$/, "");
   value = value.replace(/\.$/, "");
+  if (isLocal(value)) return value;
   return /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(value) ? value : "";
 }
 
-type SiteGlobal = { domain?: string; linkZone?: string };
+type SiteGlobal = { domain?: string; origin?: string; linkZone?: string };
 
-function read(): { domain: string; linkZone: string } {
+function read(): { domain: string; origin: string; linkZone: string } {
   const page =
     typeof window !== "undefined"
       ? (window as unknown as { __FR_SITE__?: SiteGlobal }).__FR_SITE__
       : undefined;
   const env = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process
     ?.env;
-  const domain = siteDomainFrom(page?.domain ?? env?.SITE_URL) || DEFAULT_DOMAIN;
-  const linkZone = siteDomainFrom(page?.linkZone ?? env?.LINK_ZONE) || domain;
-  return { domain, linkZone };
+  if (page?.domain && page.origin) {
+    return { domain: page.domain, origin: page.origin, linkZone: page.linkZone || page.domain };
+  }
+  // The address this server was first opened at (lib/site-gate.ts), with its port on localhost.
+  const learned = (globalThis as { __FR_SITE_HOST__?: string }).__FR_SITE_HOST__;
+  const domain = siteDomainFrom(env?.SITE_URL) || siteDomainFrom(learned) || PLACEHOLDER_DOMAIN;
+  const origin = isLocal(domain) && learned ? `http://${learned}` : `https://${domain}`;
+  const linkZone = siteDomainFrom(env?.LINK_ZONE) || domain;
+  return { domain, origin, linkZone };
 }
 
 const site = read();
@@ -47,7 +64,7 @@ const site = read();
 export const SITE_DOMAIN = site.domain;
 
 /** Where the app is served. */
-export const SITE_ORIGIN = `https://${SITE_DOMAIN}`;
+export const SITE_ORIGIN = site.origin;
 
 /** Free link names are subdomains of this zone (yourname.<zone>). Usually SITE_DOMAIN. */
 export const LINK_ZONE = site.linkZone;
@@ -57,6 +74,7 @@ export const FORWARD_HOST = `fwd.${LINK_ZONE}`;
 
 /** The script the root route puts in the page's head, so the browser reads the same values. */
 export function siteGlobalScript(): string {
-  // Both values passed siteDomainFrom, so they hold only a-z, 0-9, "-" and ".".
-  return `window.__FR_SITE__=${JSON.stringify({ domain: SITE_DOMAIN, linkZone: LINK_ZONE })};`;
+  // Domains passed siteDomainFrom (a-z, 0-9, "-", "."); the origin adds only a scheme and port.
+  const value = { domain: SITE_DOMAIN, origin: SITE_ORIGIN, linkZone: LINK_ZONE };
+  return `window.__FR_SITE__=${JSON.stringify(value).replace(/</g, "\\u003c")};`;
 }

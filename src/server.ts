@@ -3,6 +3,7 @@ import "./lib/error-capture";
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 import { fromLinkProxy } from "./lib/link-proxy";
+import { siteGate } from "./lib/site-gate";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -48,6 +49,9 @@ function isH3SwallowedErrorBody(body: string): boolean {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      // Before the app's modules load: they read the site's address (lib/site-gate.ts).
+      const setup = siteGate(request);
+      if (setup) return setup;
       const handler = await getServerEntry();
       const response = await handler.fetch(fromLinkProxy(request), env, ctx);
       return await normalizeCatastrophicSsrResponse(response);

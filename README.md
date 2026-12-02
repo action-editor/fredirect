@@ -70,7 +70,7 @@ In AI Studio, open the secrets form (or ask the chat to "add a secret") and add:
 
 | Secret | Needed | What it is |
 |---|---|---|
-| `SITE_URL` | Yes | Your app's address, the domain you connect in step 5, e.g. `https://links.example.com`. The MCP address, postback and invite links, QR codes, Connect Cloudflare and the free `yourname.<domain>` link names all use it. Until it is set the app calls itself fredirect.com. |
+| `SITE_URL` | Yes, once your domain is connected (step 5) | Your app's address, e.g. `https://links.example.com`. The MCP address, postback and invite links, QR codes, Connect Cloudflare and the free `yourname.<domain>` link names all use it. Until it is set, the app uses its `<project>.vibepreview.app` address on its own; opened on any other domain without it, the app shows a page saying to add it. |
 | `LINK_ZONE` | Optional | Make free link names under another domain than `SITE_URL`'s (`yourname.<LINK_ZONE>`). Forwarded domains then go to `fwd.<LINK_ZONE>`. |
 | `SESSION_SECRET` | Yes | Signs the session cookie and encrypts saved tokens. Make one with `openssl rand -hex 32`. |
 | `LINK_PROXY_SECRET` | Yes | Shared with the link Worker (step 6). Another `openssl rand -hex 32`. |
@@ -85,6 +85,7 @@ In AI Studio, open the secrets form (or ask the chat to "add a secret") and add:
 2. **Publish → Add domain**, enter your domain, and choose **Add record manually**. AI Studio shows two records, typically an `A` record for `@` and a `CNAME` for `www`.
 3. In Cloudflare → your domain → **DNS → Records**, add or edit those two records exactly as shown, with the proxy **off** (grey cloud, "DNS only"). AI Studio serves them and issues the certificate.
 4. Back in AI Studio, press **Verify DNS**. After a few minutes the app answers on your domain, and the `vibepreview.app` address redirects to it.
+5. Add the secret `SITE_URL` with your domain's address, e.g. `https://links.example.com`. Until you do, the app on your domain shows a "Finish setting up this site" page that says exactly this. Reload; if the page still shows, press **Publish → Update**.
 
 The app now works on your domain. Links need step 6.
 
@@ -180,7 +181,7 @@ Paste it as a custom connector in Claude, ChatGPT or Gemini. The tools create, e
 
 ```sh
 bun install
-bun run dev        # local server; needs the Cloud values in .env
+bun run dev        # local server; needs the Cloud values in .env. It uses localhost as the site's address unless SITE_URL is set
 bun run build
 bunx tsc --noEmit
 ```
