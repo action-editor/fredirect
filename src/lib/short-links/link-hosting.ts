@@ -25,18 +25,21 @@ const RESERVED_LABELS = new Set([
 	"billing", "invite", "go", "domain", "new", "l", "s", "link",
 ]);
 
-/** Pure: whether a hostname is a subdomain of fredirect.com. */
+/** Pure: whether a hostname is a subdomain of the link zone. */
 export function isLinkZoneHost(hostname: string): boolean {
 	return hostname.toLowerCase().endsWith(`.${LINK_ZONE}`);
 }
 
-/** Pure: why a fredirect.com subdomain cannot be claimed, or null when it can. */
-export function linkZoneHostProblem(hostname: string): string | null {
+/**
+ * Pure: why a subdomain of the link zone cannot be claimed, or null when it
+ * can. The install's admins (ADMIN_EMAILS) may take reserved names.
+ */
+export function linkZoneHostProblem(hostname: string, opts: { allowReserved?: boolean } = {}): string | null {
 	const label = hostname.toLowerCase().slice(0, -(LINK_ZONE.length + 1));
 	if (label.includes(".")) return `Use one word before .${LINK_ZONE}, such as yourname.${LINK_ZONE}`;
 	if (!/^[a-z0-9](?:[a-z0-9-]{1,30}[a-z0-9])$/.test(label))
 		return "Use 3 to 32 letters, numbers or hyphens, not starting or ending with a hyphen";
-	if (RESERVED_LABELS.has(label)) return `${hostname} is reserved. Pick another name.`;
+	if (RESERVED_LABELS.has(label) && !opts.allowReserved) return `${hostname} is reserved. Pick another name.`;
 	return null;
 }
 

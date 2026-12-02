@@ -24,6 +24,7 @@ import {
 	saasHostnameState,
 } from "@/lib/short-links/saas";
 import { getServiceSupabase } from "@/lib/supabase/service";
+import { isAppAdmin } from "@/lib/auth/admin";
 
 const DENY =
 	"That domain is in another Cloudflare account. Ask them for an invite.";
@@ -540,7 +541,12 @@ async function claimLinkZoneHost(
 	| { ok: true; domain: unknown; records: []; dns: null }
 	| { ok: false; error: string; status: number }
 > {
-	const problem = linkZoneHostProblem(hostname);
+	let problem = linkZoneHostProblem(hostname);
+	if (problem && !linkZoneHostProblem(hostname, { allowReserved: true })) {
+		// A reserved name: only the install's admins may take it.
+		const { data: who } = await supabase.auth.admin.getUserById(userId);
+		if (isAppAdmin(who?.user)) problem = null;
+	}
 	if (problem) return { ok: false, error: problem, status: 400 };
 	const { data, error } = await supabase
 		.from("link_domains")

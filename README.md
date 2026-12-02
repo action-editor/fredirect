@@ -78,7 +78,7 @@ In AI Studio, open the secrets form (or ask the chat to "add a secret") and add:
 | `CLOUDFLARE_OAUTH_CLIENT_ID`, `CLOUDFLARE_OAUTH_CLIENT_SECRET` | For "Connect Cloudflare" | See [Forwarding domains automatically](#forwarding-domains-automatically). |
 | `CLOUDFLARE_SAAS_ZONE_ID`, `CLOUDFLARE_SAAS_API_TOKEN`, `SAAS_CNAME_TARGET` | For SaaS mode | See [SaaS mode](#saas-mode-customers-own-domains). |
 | `BEEHIIV_API_KEY`, `BEEHIIV_PUBLICATION_ID` | Optional | The "email me news" box on sign-up adds people to your beehiiv publication. |
-| `ADMIN_EMAILS` | Optional | Comma-separated emails with admin access. |
+| `ADMIN_EMAILS` | Optional | Comma-separated emails with admin access. Admins may also claim reserved link names such as `go.<your domain>`. |
 
 ### 5. Publish and connect your domain
 
