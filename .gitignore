@@ -31,3 +31,6 @@ src/tailwind.config.vibe.json
 *.njsproj
 *.sln
 *.sw?
+
+# Written by workers/link-proxy/deploy.mjs
+workers/link-proxy/wrangler.generated.jsonc

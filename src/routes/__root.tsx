@@ -15,6 +15,7 @@ import type { Locale } from "@/lib/i18n/locales";
 import { DEFAULT_ACCENT, rebrandMessages } from "@/lib/site-settings";
 import { getSiteBrand } from "@/lib/site-settings.server";
 import { reportVibeError } from "@/lib/vibe-error-reporting";
+import { siteGlobalScript } from "@/site.config";
 import appCss from "../styles.css?url";
 
 /** A language's messages: text, in groups by name. */
@@ -72,6 +73,9 @@ function RootComponent() {
   return (
     <html lang={locale} className="dark">
       <head>
+        {/* The site's domain for code in the browser (site.config.ts). First, before any script. */}
+        {/* biome-ignore lint/security/noDangerouslySetInnerHtml: our own JSON of two checked domain names */}
+        <script dangerouslySetInnerHTML={{ __html: siteGlobalScript() }} />
         <HeadContent />
         {site.logoUrl ? <link rel="icon" href={site.logoUrl} /> : null}
         {accent ? <style>{accent}</style> : null}

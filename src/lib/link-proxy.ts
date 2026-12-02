@@ -2,7 +2,7 @@ import { timingSafeEqual } from "node:crypto";
 
 /**
  * Requests from the link Worker (workers/link-proxy). It serves
- * *.fredirect.com and forwarded domains, fetching this app with:
+ * *.<LINK_ZONE> and forwarded domains, fetching this app with:
  *   x-fr-host     the link domain the visitor asked for
  *   x-fr-ip       the visitor's address
  *   x-fr-country  the visitor's country (Cloudflare's guess)

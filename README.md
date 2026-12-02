@@ -46,17 +46,11 @@ git merge upstream/main --allow-unrelated-histories -X theirs -m "Start from fRe
 git show ORIG_HEAD:.env > .env && git add .env && git commit -m "Keep this project's Cloud settings"
 ```
 
-Then set your domain in **`src/site.config.ts`**:
-
-```ts
-export const SITE_DOMAIN = "links.example.com"; // the domain you will connect in AI Studio
-```
-
-Free link names are subdomains of `LINK_ZONE` (by default the same domain), and forwarded domains redirect to `fwd.<LINK_ZONE>`. Rebrand the home page in `src/lib/home.html` and the copy in `src/lib/i18n/messages/*.json` as you like.
-
 ```sh
-git commit -am "My domain" && git push
+git push
 ```
+
+There is no code to edit for your domain: the app reads it from the `SITE_URL` secret (step 4). To change more than the name, logo, colour and links that Site settings covers (step 7), edit the home page in `src/lib/home.html` and the copy in `src/lib/i18n/messages/*.json`.
 
 Later, to pick up fixes from this repository: `git fetch upstream && git merge upstream/main`.
 
@@ -76,6 +70,8 @@ In AI Studio, open the secrets form (or ask the chat to "add a secret") and add:
 
 | Secret | Needed | What it is |
 |---|---|---|
+| `SITE_URL` | Yes | Your app's address, the domain you connect in step 5, e.g. `https://links.example.com`. The MCP address, postback and invite links, QR codes, Connect Cloudflare and the free `yourname.<domain>` link names all use it. Until it is set the app calls itself fredirect.com. |
+| `LINK_ZONE` | Optional | Make free link names under another domain than `SITE_URL`'s (`yourname.<LINK_ZONE>`). Forwarded domains then go to `fwd.<LINK_ZONE>`. |
 | `SESSION_SECRET` | Yes | Signs the session cookie and encrypts saved tokens. Make one with `openssl rand -hex 32`. |
 | `LINK_PROXY_SECRET` | Yes | Shared with the link Worker (step 6). Another `openssl rand -hex 32`. |
 | `CLOUDFLARE_OAUTH_CLIENT_ID`, `CLOUDFLARE_OAUTH_CLIENT_SECRET` | For "Connect Cloudflare" | See [Forwarding domains automatically](#forwarding-domains-automatically). |
@@ -97,17 +93,16 @@ The app now works on your domain. Links need step 6.
 AI Studio serves one domain per project, so the link domains go through a small Worker on your Cloudflare zone that passes each request to the app and tells it which domain was asked for.
 
 1. In Cloudflare → DNS → Records, add: type `AAAA`, name `*`, address `100::`, proxy **on** (orange cloud). `100::` is a placeholder: the Worker answers before anything would be sent there.
-2. Edit `workers/link-proxy/wrangler.toml`: replace `fredirect.com` with your domain (routes, `APP_ORIGIN`, `LINK_ZONE`, `FORWARD_HOST`).
-3. Deploy it:
+2. Deploy it, giving the same address as `SITE_URL`. Nothing to edit: the script makes the Worker's settings from the address, deploys it, and asks for `LINK_PROXY_SECRET` (paste the same value as the app's secret).
 
    ```sh
-   cd workers/link-proxy
    npx wrangler login
-   npx wrangler deploy
-   printf %s 'the same value as LINK_PROXY_SECRET' | npx wrangler secret put LINK_PROXY_SECRET
+   node workers/link-proxy/deploy.mjs https://links.example.com
    ```
 
-4. Test: in the link manager add `test.<your domain>`, create a link on it, and open it. `node workers/link-proxy/test.mjs` tests the Worker's routing on its own.
+   If you set `LINK_ZONE`, add `--link-zone <that domain>`. If the link domain is a subdomain inside a Cloudflare zone (`links.example.com` in the zone `example.com`), add `--zone example.com`. `--dry-run` shows what it would deploy. Run the same command again after pulling a newer version of this repository.
+
+3. Test: in the link manager add `test.<your domain>`, create a link on it, and open it. `node workers/link-proxy/test.mjs` tests the Worker's routing on its own.
 
 The Workers free plan allows 100,000 requests a day; Workers Paid ($5/month) raises that to 10 million.
 
@@ -163,7 +158,7 @@ For users who want their own domain to stay in the address bar, or whose DNS is 
 
 1. Cloudflare → your domain → **SSL/TLS → Custom Hostnames → Enable Cloudflare for SaaS**.
 2. Add a proxied record for the fallback origin, for example `AAAA` `links` `100::`, and set **Fallback Origin** to `links.<your domain>`.
-3. In `workers/link-proxy/wrangler.toml`, uncomment the `*/*` route and deploy again, so the Worker also answers for custom hostnames.
+3. Deploy the Worker again with `--saas` (`node workers/link-proxy/deploy.mjs https://links.example.com --saas`), so it also answers for custom hostnames.
 4. Create an API token for that zone only, with **SSL and Certificates: Edit**.
 5. Add the secrets `CLOUDFLARE_SAAS_ZONE_ID` (the zone id from the domain's Overview page), `CLOUDFLARE_SAAS_API_TOKEN`, and `SAAS_CNAME_TARGET` (`links.<your domain>`).
 
