@@ -1,4 +1,5 @@
 import { isPrivateImportHost } from "@/lib/sites/private-import-host";
+import { SITE_DOMAIN } from "@/site.config";
 import type { ExpireUnit } from "@/lib/short-links/expiry";
 
 export const RESERVED_SLUGS = new Set([
@@ -120,7 +121,7 @@ export function isKnownNonLinkHost(host: string): boolean {
 	if (h.endsWith(".vercel.app")) return true;
 	if (h.includes("contentrewardsai.com") || h.includes("contentrewardsapp.com"))
 		return true;
-	if (h === "fredirect.com" || h === "www.fredirect.com") return true;
+	if (h === SITE_DOMAIN || h === `www.${SITE_DOMAIN}`) return true;
 	if (h === "actioneditor.com" || h === "www.actioneditor.com") return true;
 	if (h.endsWith(".whop.com")) return true;
 	return false;

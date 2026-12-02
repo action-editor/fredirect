@@ -4,6 +4,7 @@ import {
 	audienceStatus,
 	saveAudienceKey,
 } from "@/lib/short-links/audience";
+import { FORWARD_HOST, LINK_ZONE } from "@/site.config";
 import { PIXEL_PROVIDERS } from "@/lib/short-links/rules";
 import { SOCIAL_PLATFORMS } from "@/lib/short-links/social";
 import {
@@ -463,7 +464,7 @@ export const linkTools: ToolDef[] = [
 	{
 		name: "link_add_domain",
 		description:
-			"Add a hostname this account can publish links on. A free name such as yourname.fredirect.com is live at once. Any other domain is forwarded: in a connected Cloudflare zone (or one shared as editor) the redirect rule is written for you; otherwise records says what redirect to set up. A hostname in someone else's Cloudflare account is refused until they share it.",
+			`Add a hostname this account can publish links on. A free name such as yourname.${LINK_ZONE} is live at once. Any other domain is forwarded: in a connected Cloudflare zone (or one shared as editor) the redirect rule is written for you; otherwise records says what to set up. A hostname in someone else's Cloudflare account is refused until they share it.`,
 		runtime: "server",
 		inputSchema: {
 			type: "object",
@@ -496,7 +497,7 @@ export const linkTools: ToolDef[] = [
 	{
 		name: "link_check_domain",
 		description:
-			"Check whether a domain this account owns is answering: a forwarded domain is active once it redirects to fwd.fredirect.com. Returns status active or pending, plus the redirect still required.",
+			`Check whether a domain this account owns is answering: a forwarded domain is active once it redirects to ${FORWARD_HOST}. Returns status active or pending, plus what is still required.`,
 		runtime: "server",
 		inputSchema: {
 			type: "object",
@@ -537,7 +538,7 @@ export const linkTools: ToolDef[] = [
 	{
 		name: "link_publish_dns",
 		description:
-			"Set up (or repair) forwarding for a domain in a connected or shared Cloudflare account: a proxied placeholder record and one redirect rule to fwd.fredirect.com. A name that already points somewhere else is left unchanged.",
+			`Set up (or repair) forwarding for a domain in a connected or shared Cloudflare account: a proxied placeholder record and one redirect rule to ${FORWARD_HOST}. A name that already points somewhere else is left unchanged.`,
 		runtime: "server",
 		inputSchema: {
 			type: "object",

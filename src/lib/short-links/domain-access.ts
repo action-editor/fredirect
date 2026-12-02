@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { SITE_ORIGIN } from "@/site.config";
 import {
 	type CloudflareZone,
 	cloudflareTokenForConnection,
@@ -17,6 +18,11 @@ import {
 	isLinkZoneHost,
 	linkZoneHostProblem,
 } from "@/lib/short-links/link-hosting";
+import {
+	attachSaasHostname,
+	detachSaasHostname,
+	saasHostnameState,
+} from "@/lib/short-links/saas";
 import { getServiceSupabase } from "@/lib/supabase/service";
 
 const DENY =
@@ -503,6 +509,25 @@ export async function addCustomDomain(input: {
 		rememberCustomHost(hostname, hostname);
 		return { ok: true, domain: { ...data, status: "active" }, records: [], dns };
 	}
+	// SaaS mode (when configured): the owner adds one CNAME instead of a redirect.
+	const saas = await attachSaasHostname(hostname).catch(() => null);
+	if (saas && "records" in saas) {
+		await supabase
+			.from("link_domains")
+			.update({
+				status: saas.active ? "active" : "pending",
+				verification: saas.records,
+				updated_at: new Date().toISOString(),
+			})
+			.eq("id", data.id);
+		if (saas.active) rememberCustomHost(hostname, hostname);
+		return {
+			ok: true,
+			domain: { ...data, status: saas.active ? "active" : "pending", verification: saas.records },
+			records: saas.records,
+			dns,
+		};
+	}
 	return { ok: true, domain: data, records, dns };
 }
 
@@ -543,6 +568,11 @@ export async function checkDomainForwarding(
 	hostname: string,
 ): Promise<{ verified: boolean; records: Array<{ type: string; name: string; value: string }> }> {
 	if (isLinkZoneHost(hostname)) return { verified: true, records: [] };
+	const saas = await saasHostnameState(hostname);
+	if (saas) {
+		const verified = saas.active || (await domainForwards(hostname));
+		return { verified, records: verified ? [] : saas.records };
+	}
 	const verified = await domainForwards(hostname);
 	return { verified, records: verified ? [] : forwardInstructions(hostname) };
 }
@@ -575,6 +605,7 @@ export async function removeCustomDomain(input: {
 	if (!isLinkZoneHost(hostname)) {
 		const connectionId = await dnsConnectionFor(input.userId, hostname).catch(() => null);
 		if (connectionId) await unforwardLinkDomainForConnection(connectionId, hostname);
+		await detachSaasHostname(hostname);
 	}
 	return { ok: true };
 }
@@ -583,7 +614,7 @@ function inviteUrl(
 	kind: "domain" | "cloudflare" | "zone" | "link",
 	token: string,
 ): string {
-	return `https://fredirect.com/invite/${kind}/${token}`;
+	return `${SITE_ORIGIN}/invite/${kind}/${token}`;
 }
 
 export async function mintDomainInvite(

@@ -1,16 +1,23 @@
-# fRedirect link proxy: serves *.fredirect.com short links through the app.
-# Deploy: npx wrangler deploy   (from this folder, after npx wrangler login)
-# Secret:  npx wrangler secret put LINK_PROXY_SECRET   (same value as the app's Cloud secret)
+# fRedirect link proxy: serves short links on <name>.<your zone>, forwarded domains
+# (fwd.<your zone>/<domain>/...) and, in SaaS mode, customers' own domains.
+#
+#   npx wrangler login
+#   npx wrangler deploy
+#   printf %s '<same value as the app's LINK_PROXY_SECRET>' | npx wrangler secret put LINK_PROXY_SECRET
+#
+# Running your own copy: change fredirect.com below to your domain (three places),
+# and APP_ORIGIN to your app's address.
 name = "fredirect-link-proxy"
 main = "src/index.js"
 compatibility_date = "2026-11-01"
-account_id = "d8e4bd01ffd947620f4911b0e41602e6"
 workers_dev = false
 routes = [
   { pattern = "*.fredirect.com/*", zone_name = "fredirect.com" },
+  # SaaS mode: also serve customers' custom hostnames on this zone.
+  # { pattern = "*/*", zone_name = "fredirect.com" },
 ]
 
 [vars]
-# Where the app runs. Switch to https://fredirect.com once that domain is connected in AI Studio.
-APP_ORIGIN = "https://fredirect.vibepreview.app"
+APP_ORIGIN = "https://fredirect.com"
+LINK_ZONE = "fredirect.com"
 FORWARD_HOST = "fwd.fredirect.com"

@@ -1,5 +1,7 @@
-/** Postbacks on fredirect.com hit the same handler as the other public host. */
-export const FREDIRECT_POSTBACK_ORIGIN = "https://fredirect.com";
+import { SITE_DOMAIN, SITE_ORIGIN } from "@/site.config";
+
+/** The app's public origin: postbacks, QR images, the MCP connector. */
+export const FREDIRECT_POSTBACK_ORIGIN = SITE_ORIGIN;
 
 export function postbackUrlForHost(postbackUrl: string, host: string): string {
 	if (!isFredirectHost(host)) return postbackUrl;
@@ -42,7 +44,7 @@ export function isFredirectHost(host: string): boolean {
 		.trim()
 		.toLowerCase()
 		.replace(/\.$/, "");
-	return normalized === "fredirect.com" || normalized === "www.fredirect.com";
+	return normalized === SITE_DOMAIN || normalized === `www.${SITE_DOMAIN}`;
 }
 
 /**

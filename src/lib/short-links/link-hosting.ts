@@ -14,10 +14,10 @@
 
 export type DnsRecord = { type: string; name: string; value: string };
 
-export const LINK_ZONE = "fredirect.com";
-export const FORWARD_HOST = "fwd.fredirect.com";
+export { FORWARD_HOST, LINK_ZONE } from "@/site.config";
+import { FORWARD_HOST, LINK_ZONE } from "@/site.config";
 
-/** Subdomains of fredirect.com nobody can claim. */
+/** Subdomains of the link zone nobody can claim. */
 const RESERVED_LABELS = new Set([
 	"www", "fwd", "links", "app", "api", "admin", "mail", "email", "smtp", "imap", "pop",
 	"ftp", "ns1", "ns2", "dns", "cdn", "static", "assets", "help", "support", "status",
@@ -57,8 +57,9 @@ export function forwardInstructions(hostname: string): DnsRecord[] {
 }
 
 /**
- * Whether the domain already forwards: asks it for a made-up path and checks
- * where it redirects. Works whichever DNS host set the redirect up.
+ * Whether the domain reaches fRedirect: asks it for a made-up path and checks
+ * that it redirects to the forward host, or that the link Worker answered.
+ * Works whichever DNS host set it up.
  */
 export async function domainForwards(hostname: string): Promise<boolean> {
 	const probe = `/fr-check-${Date.now().toString(36)}`;
@@ -69,6 +70,8 @@ export async function domainForwards(hostname: string): Promise<boolean> {
 				redirect: "manual",
 				signal: AbortSignal.timeout(8000),
 			});
+			// Served by the link Worker directly (SaaS mode, or a DNS host that proxies).
+			if (res.headers.get("x-fredirect") === "link-proxy") return true;
 			const location = res.headers.get("location") ?? "";
 			if (res.status >= 300 && res.status < 400 && location.toLowerCase().startsWith(expected.toLowerCase()))
 				return true;

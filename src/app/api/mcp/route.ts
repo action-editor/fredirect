@@ -1,4 +1,5 @@
 import type { NextRequest } from "@/compat/next-server";
+import { LINK_ZONE } from "@/site.config";
 import { getUserForApiKey } from "@/lib/mcp/api-key";
 import { linkTools, McpToolError } from "@/lib/mcp/tools";
 import { getServiceSupabase } from "@/lib/supabase/service";
@@ -7,7 +8,7 @@ import { getServiceSupabase } from "@/lib/supabase/service";
  * The f(Redirect) MCP server: Streamable HTTP, stateless, JSON responses.
  * Authenticated by the account's API token, as `Authorization: Bearer ec_…`
  * or `?key=ec_…` (for clients that only take a URL). Connector address:
- * https://fredirect.com/api/mcp?key=<token>.
+ * <SITE_ORIGIN>/api/mcp?key=<token>.
  */
 
 export const dynamic = "force-dynamic";
@@ -15,7 +16,7 @@ export const dynamic = "force-dynamic";
 const PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 
 const INSTRUCTIONS =
-	"f(Redirect) short links. Call link_domains for a domainId (a free name such as yourname.fredirect.com can be added with link_add_domain), then link_create. link_stats reads clicks and sales; link_qr gives the QR code.";
+	`f(Redirect) short links. Call link_domains for a domainId (a free name such as yourname.${LINK_ZONE} can be added with link_add_domain), then link_create. link_stats reads clicks and sales; link_qr gives the QR code.`;
 
 type RpcRequest = { jsonrpc?: string; id?: string | number | null; method?: string; params?: Record<string, unknown> };
 

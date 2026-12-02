@@ -7,6 +7,7 @@ import {
 	useState,
 } from "react";
 import { FREDIRECT_POSTBACK_ORIGIN } from "@/lib/sites/fredirect-host";
+import { FORWARD_HOST, LINK_ZONE } from "@/site.config";
 import { Link2 } from "lucide-react";
 import { useTranslations } from "use-intl";
 
@@ -770,7 +771,7 @@ function AccountTokenSection({
 	return (
 		<PanelSection
 			title={t("token.title")}
-			hint={t("token.hint")}
+			hint={t("token.hint", { origin: FREDIRECT_POSTBACK_ORIGIN })}
 		>
 			<div className="space-y-3">
 				{error ? <p className="text-2 text-red-11">{error}</p> : null}
@@ -1046,7 +1047,7 @@ export function ShortLinksPanel({
 		"/api/auth/cloudflare?next=/app",
 	);
 	const [connectUrl, setConnectUrl] = useState(
-		"https://fredirect.com/api/auth/cloudflare?next=%2Fapp",
+		`${FREDIRECT_POSTBACK_ORIGIN}/api/auth/cloudflare?next=%2Fapp`,
 	);
 
 	const load = useCallback(async () => {
@@ -2403,7 +2404,7 @@ export function ShortLinksPanel({
 							: t("domain.addHostname")}
 					</p>
 					<p className="text-2 text-text-muted">
-						{t("domain.fullNameHint")}
+						{t("domain.fullNameHint", { zone: LINK_ZONE })}
 					</p>
 					<div className="flex gap-2">
 						<input
@@ -2425,6 +2426,7 @@ export function ShortLinksPanel({
 				{domains.every((domain) => domain.kind !== "custom") ? (
 					<p className="text-2 text-text-secondary">
 						{t.rich("domain.buyDomain", {
+							zone: LINK_ZONE,
 							shop: (chunks) => (
 								<a
 									href={DOMAIN_SHOP_URL}
@@ -2446,7 +2448,7 @@ export function ShortLinksPanel({
 						{t("domain.notCloudflare")}
 					</p>
 					<p>
-						{t("domain.notCloudflareRecords")}
+						{t("domain.notCloudflareRecords", { forwardHost: FORWARD_HOST })}
 					</p>
 					<p>
 						{t("domain.notCloudflareOpen")}
