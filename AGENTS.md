@@ -19,4 +19,10 @@ This app is fRedirect (fredirect.com): short links on the owner's own domains, b
 - Sign-in is Cloud's Supabase Auth (email code or password) on the server; the session is the signed `fr_session` cookie (`src/lib/auth/signing.ts`). The browser never queries the database: every table has RLS on with no policies and is read with the service-role key (`src/lib/supabase/service.ts`).
 - Text is translated (use-intl) in `src/lib/i18n/messages/<locale>.json` for en, es, fr, it, pt, hi, ja, zh. Add a key to all eight.
 - The schema is `supabase/migrations/20261202170000_fredirect_schema.sql`. It holds no data.
-- Cloud secrets the app reads: `SESSION_SECRET` (required), `CLOUDFLARE_OAUTH_CLIENT_ID` / `CLOUDFLARE_OAUTH_CLIENT_SECRET`, `BEEHIIV_API_KEY` / `BEEHIIV_PUBLICATION_ID` (newsletter box), `ADMIN_EMAILS`.
+- Cloud secrets the app reads: `SESSION_SECRET` (required), `CLOUDFLARE_OAUTH_CLIENT_ID` / `CLOUDFLARE_OAUTH_CLIENT_SECRET`, `BEEHIIV_API_KEY` / `BEEHIIV_PUBLICATION_ID` (newsletter box), `ADMIN_EMAILS`, `LINK_PROXY_SECRET` (same value as the link Worker's secret).
+
+### Link domains (no Vercel)
+
+- `name.fredirect.com`: free, unlimited. A proxied wildcard `*.fredirect.com` (AAAA `100::`) in the fredirect.com zone sends every subdomain to the Worker in `workers/link-proxy`, which fetches the app at `APP_ORIGIN` with `x-fr-host` and the visitor's IP and country. `src/lib/link-proxy.ts` (called from `src/server.ts`) trusts those headers only with `LINK_PROXY_SECRET`.
+- Own domains are forwarded: `go.example.com/<path>` redirects (302, query kept) to `fwd.fredirect.com/go.example.com/<path>`, which the Worker serves as go.example.com. With the zone in a connected Cloudflare account, `integrations/cloudflare/forward.ts` writes a proxied placeholder record and a Single Redirect rule (OAuth scope `dynamic-redirect.write`); otherwise the user sets the redirect up by hand. Check DNS probes the domain for that redirect (`domainForwards` in `lib/short-links/link-hosting.ts`).
+- Deploy the Worker from `workers/link-proxy` with `npx wrangler deploy`; `node workers/link-proxy/test.mjs` tests its routing. Set `APP_ORIGIN` to https://fredirect.com once that domain is connected in AI Studio.

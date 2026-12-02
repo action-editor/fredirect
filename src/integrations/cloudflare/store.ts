@@ -3,7 +3,6 @@ import {
 	type CloudflareZone,
 	cloudflareAccountName,
 	listCloudflareZones,
-	publishCloudflareRecords,
 } from "./dns";
 import {
 	decryptCloudflareSecret,
@@ -11,7 +10,7 @@ import {
 	refreshCloudflareToken,
 	revokeCloudflareToken,
 } from "./oauth";
-import type { DnsRecord } from "@/lib/short-links/vercel";
+import { type ForwardResult, forwardDomain, unforwardDomain } from "./forward";
 import { getServiceSupabase } from "@/lib/supabase/service";
 
 type TokenBundle = {
@@ -281,24 +280,20 @@ export async function cloudflareAccessToken(
 	return tokens[0]?.token ?? null;
 }
 
-export async function publishLinkDns(
-	userId: string,
-	hostname: string,
-	records: DnsRecord[],
-): Promise<{ published: boolean; error?: string; written: number } | null> {
-	const token = await cloudflareAccessToken(userId);
-	if (!token) return null;
-	return publishCloudflareRecords(token, hostname, records);
-}
-
-export async function publishLinkDnsForConnection(
+/** Forwards a hostname to fRedirect through this connection's zone. Null without a usable token. */
+export async function forwardLinkDomainForConnection(
 	connectionId: string,
 	hostname: string,
-	records: DnsRecord[],
-): Promise<{ published: boolean; error?: string; written: number } | null> {
+): Promise<ForwardResult | null> {
 	const token = await cloudflareTokenForConnection(connectionId);
 	if (!token) return null;
-	return publishCloudflareRecords(token, hostname, records);
+	return forwardDomain(token, hostname);
+}
+
+/** Removes the forwarding rule this app wrote for a hostname. */
+export async function unforwardLinkDomainForConnection(connectionId: string, hostname: string): Promise<void> {
+	const token = await cloudflareTokenForConnection(connectionId);
+	if (token) await unforwardDomain(token, hostname).catch(() => null);
 }
 
 export async function labelForNewConnection(

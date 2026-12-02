@@ -250,10 +250,10 @@
 			"cloudflareFailed": "Cloudflare could not be connected.",
 			"savedPendingDns": "Saved. It is in Your links and starts answering after DNS is active. New link starts another.",
 			"saved": "Saved. It is in Your links. New link starts another.",
-			"cloudflarePublished": "Cloudflare published the DNS records.",
-			"cloudflareAlreadyHad": "Cloudflare already had these records.",
-			"recordsSent": "These records were sent to Cloudflare.",
-			"createRecordsElsewhere": "Create these records where this domain’s DNS is managed.",
+			"cloudflarePublished": "Cloudflare now forwards this domain to fRedirect.",
+			"cloudflareAlreadyHad": "Cloudflare already forwards this domain.",
+			"recordsSent": "The redirect was set up in Cloudflare.",
+			"createRecordsElsewhere": "Set up this redirect where this domain’s DNS is managed.",
 			"domainRemoved": "{hostname} was removed.",
 			"cloudflareDisconnected": "Cloudflare was disconnected."
 		},
@@ -316,13 +316,13 @@
 			"sharedZoneManager": "You can manage every redirect already on this domain. This invite does not include other domains.",
 			"addHostnameOther": "Add a hostname that is not in these Cloudflare accounts",
 			"addHostname": "Add a hostname",
-			"fullNameHint": "Type the full name: example.com, or a subdomain such as go.example.com.",
+			"fullNameHint": "Type a free name such as yourname.fredirect.com, or a domain you own: example.com or go.example.com.",
 			"fullHostname": "Full hostname",
 			"addDomain": "Add domain",
-			"buyDomain": "Links use a domain you connect, or one shared with you. <shop>Buy a domain</shop> if you need one, then add it here.",
+			"buyDomain": "Links use a free yourname.fredirect.com, a domain you connect, or one shared with you. <shop>Buy a domain</shop> if you want your own, then add it here.",
 			"notCloudflare": "If you are not using Cloudflare",
-			"notCloudflareRecords": "Add the record where this domain’s DNS is managed, then click Check DNS. A subdomain such as go.example.com is a CNAME named go pointing at cname.vercel-dns.com. The domain itself, example.com, is an A record named @ pointing at 76.76.21.21. Leave it unproxied if that host offers a proxy.",
-			"notCloudflareOpen": "Open DNS settings on a hostname to see the exact records. With Cloudflare connected, that also sends the records to Cloudflare."
+			"notCloudflareRecords": "Set up a redirect where this domain’s DNS is managed, then click Check DNS. Every address on the domain should redirect (302) to https://fwd.fredirect.com/ followed by the domain and the path, keeping the query string: go.example.com/sale goes to https://fwd.fredirect.com/go.example.com/sale.",
+			"notCloudflareOpen": "Open DNS settings on a hostname to see the redirect it needs. With Cloudflare connected, that sets the redirect up in Cloudflare for you."
 		},
 		"links": {
 			"title": "Links",

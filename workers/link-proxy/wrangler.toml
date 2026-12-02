@@ -1,0 +1,16 @@
+# fRedirect link proxy: serves *.fredirect.com short links through the app.
+# Deploy: npx wrangler deploy   (from this folder, after npx wrangler login)
+# Secret:  npx wrangler secret put LINK_PROXY_SECRET   (same value as the app's Cloud secret)
+name = "fredirect-link-proxy"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+account_id = "d8e4bd01ffd947620f4911b0e41602e6"
+workers_dev = false
+routes = [
+  { pattern = "*.fredirect.com/*", zone_name = "fredirect.com" },
+]
+
+[vars]
+# Where the app runs. Switch to https://fredirect.com once that domain is connected in AI Studio.
+APP_ORIGIN = "https://fredirect.vibepreview.app"
+FORWARD_HOST = "fwd.fredirect.com"

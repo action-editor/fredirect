@@ -1,11 +1,12 @@
 import type { NextRequest } from "@/compat/next-server";
 import { authorizeLinks } from "@/lib/short-links/auth";
+import { checkDomainForwarding } from "@/lib/short-links/domain-access";
 import { rememberCustomHost } from "@/lib/short-links/hosts";
-import { verifyVercelDomain } from "@/lib/short-links/vercel";
 import { getServiceSupabase } from "@/lib/supabase/service";
 
 export const dynamic = "force-dynamic";
 
+/** Checks whether a domain forwards to fRedirect yet, and marks it live when it does. */
 export async function POST(
 	request: NextRequest,
 	context: { params: Promise<{ id: string }> },
@@ -23,9 +24,7 @@ export async function POST(
 	if (!data || data.kind !== "custom")
 		return Response.json({ error: "Domain not found" }, { status: 404 });
 	const hostname = String(data.hostname);
-	const checked = await verifyVercelDomain(hostname);
-	if (!checked.ok)
-		return Response.json({ error: checked.error }, { status: 503 });
+	const checked = await checkDomainForwarding(hostname);
 	const status = checked.verified ? "active" : "pending";
 	await supabase
 		.from("link_domains")

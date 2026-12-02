@@ -301,8 +301,8 @@ export async function renderVisit(
 	}
 
 	const incoming = request.nextUrl.searchParams;
-	const country = headerList.get("x-vercel-ip-country");
-	const ip = clientIp(headerList.get("x-forwarded-for"));
+	const country = headerList.get("cf-ipcountry");
+	const ip = clientIp(headerList.get("cf-connecting-ip") ?? headerList.get("x-forwarded-for"));
 	const userAgent = headerList.get("user-agent") ?? "";
 	const cid = await recordClick({
 		linkId: link.row.id,

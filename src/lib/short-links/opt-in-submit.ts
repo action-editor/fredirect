@@ -68,7 +68,7 @@ export async function completeOptIn(
 	if (optIn.mode !== "form" || !optIn.provider || !optIn.targetId)
 		return page("This link is not collecting an opt-in");
 	const ip =
-		request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "";
+		(request.headers.get("cf-connecting-ip") ?? request.headers.get("x-forwarded-for"))?.split(",")[0]?.trim() ?? "";
 	if (!allowed(`${link.row.id}|${ip}`))
 		return page("Too many tries. Wait a few minutes.");
 	const email = text(form, "email", 200);
@@ -118,8 +118,8 @@ export async function completeOptIn(
 			linkId: link.row.id,
 			cid: null,
 			device: classifyDevice(request.headers.get("user-agent") ?? ""),
-			country: request.headers.get("x-vercel-ip-country"),
-			ip: clientIp(request.headers.get("x-forwarded-for")),
+			country: request.headers.get("cf-ipcountry"),
+			ip: clientIp(request.headers.get("cf-connecting-ip") ?? request.headers.get("x-forwarded-for")),
 			referrer: null,
 			source: null,
 			destination: link.row.destination_url,

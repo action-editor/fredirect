@@ -5,15 +5,18 @@ import {
 	connectionTokens,
 	findCloudflareZone,
 	listCloudflareZones,
-	publishLinkDnsForConnection,
+	forwardLinkDomainForConnection,
+	unforwardLinkDomainForConnection,
 } from "@/integrations/cloudflare";
 import { generateInviteToken } from "@/lib/auth/invite-token";
 import { rememberCustomHost } from "@/lib/short-links/hosts";
 import { cleanHostname } from "@/lib/short-links/rules";
 import {
-	attachVercelDomain,
-	detachVercelDomain,
-} from "@/lib/short-links/vercel";
+	domainForwards,
+	forwardInstructions,
+	isLinkZoneHost,
+	linkZoneHostProblem,
+} from "@/lib/short-links/link-hosting";
 import { getServiceSupabase } from "@/lib/supabase/service";
 
 const DENY =
@@ -344,7 +347,7 @@ async function canAddHostname(
 	);
 }
 
-/** Connection whose token may write the Vercel redirect records for this hostname. */
+/** Connection whose token may write the forwarding rule for this hostname. */
 export async function dnsConnectionFor(
 	callerId: string,
 	hostname: string,
@@ -378,6 +381,7 @@ export async function addCustomDomain(input: {
 			status: 400,
 		};
 	const supabase = getServiceSupabase();
+	if (isLinkZoneHost(hostname)) return claimLinkZoneHost(supabase, input.userId, hostname);
 	try {
 		await claimVisibleZones(input.userId);
 	} catch (err) {
@@ -456,17 +460,18 @@ export async function addCustomDomain(input: {
 		}
 	}
 
-	const attached = await attachVercelDomain(hostname);
-	if (!attached.ok) return { ok: false, error: attached.error, status: 503 };
+	// Forwarding through the user's Cloudflare when it holds the zone; otherwise
+	// the redirect is shown for them to set up wherever the domain's DNS lives.
+	const records = forwardInstructions(hostname);
 	const { data, error } = await supabase
 		.from("link_domains")
 		.insert({
 			hostname,
 			kind: "custom",
-			status: attached.verified ? "active" : "pending",
+			status: "pending",
 			group_key: hostname,
 			owner_user_id: domainOwnerId,
-			verification: attached.records,
+			verification: records,
 		})
 		.select("id, hostname, kind, status, group_key, verification")
 		.single();
@@ -475,29 +480,74 @@ export async function addCustomDomain(input: {
 			return { ok: false, error: "That domain is already added", status: 409 };
 		return { ok: false, error: error.message, status: 500 };
 	}
-	if (attached.verified) rememberCustomHost(hostname, hostname);
 	let dns: { published: boolean; error?: string; written: number } | null =
 		null;
 	try {
 		dns = dnsConnection
-			? await publishLinkDnsForConnection(
-					dnsConnection,
-					hostname,
-					attached.records,
-				)
+			? await forwardLinkDomainForConnection(dnsConnection, hostname)
 			: null;
 	} catch (err) {
-		console.error("[cloudflare] publish dns", err);
+		console.error("[cloudflare] forward domain", err);
 		dns = {
 			published: false,
-			error: "Could not publish DNS in Cloudflare",
+			error: "Could not set up forwarding in Cloudflare",
 			written: 0,
 		};
 	}
-	return { ok: true, domain: data, records: attached.records, dns };
+	// The rule works as soon as Cloudflare saves it, so the domain is live now.
+	if (dns?.published) {
+		await supabase
+			.from("link_domains")
+			.update({ status: "active", updated_at: new Date().toISOString() })
+			.eq("id", data.id);
+		rememberCustomHost(hostname, hostname);
+		return { ok: true, domain: { ...data, status: "active" }, records: [], dns };
+	}
+	return { ok: true, domain: data, records, dns };
 }
 
-/** Owner removes a hostname. Links on it go with it. DNS records are left in place. */
+/** A free name.fredirect.com: live at once, served by the wildcard. */
+async function claimLinkZoneHost(
+	supabase: SupabaseClient,
+	userId: string,
+	hostname: string,
+): Promise<
+	| { ok: true; domain: unknown; records: []; dns: null }
+	| { ok: false; error: string; status: number }
+> {
+	const problem = linkZoneHostProblem(hostname);
+	if (problem) return { ok: false, error: problem, status: 400 };
+	const { data, error } = await supabase
+		.from("link_domains")
+		.insert({
+			hostname,
+			kind: "custom",
+			status: "active",
+			group_key: hostname,
+			owner_user_id: userId,
+			verification: [],
+		})
+		.select("id, hostname, kind, status, group_key, verification")
+		.single();
+	if (error) {
+		if (error.code === "23505")
+			return { ok: false, error: `${hostname} is taken. Pick another name.`, status: 409 };
+		return { ok: false, error: error.message, status: 500 };
+	}
+	rememberCustomHost(hostname, hostname);
+	return { ok: true, domain: data, records: [], dns: null };
+}
+
+/** Re-checks a forwarded domain: live once it redirects to fRedirect. */
+export async function checkDomainForwarding(
+	hostname: string,
+): Promise<{ verified: boolean; records: Array<{ type: string; name: string; value: string }> }> {
+	if (isLinkZoneHost(hostname)) return { verified: true, records: [] };
+	const verified = await domainForwards(hostname);
+	return { verified, records: verified ? [] : forwardInstructions(hostname) };
+}
+
+/** Owner removes a hostname. Links on it go with it, and so does the forwarding rule this app wrote. */
 export async function removeCustomDomain(input: {
 	userId: string;
 	domainId: string;
@@ -522,7 +572,10 @@ export async function removeCustomDomain(input: {
 		.eq("id", input.domainId);
 	if (error) return { ok: false, error: error.message, status: 500 };
 	rememberCustomHost(hostname, null);
-	await detachVercelDomain(hostname);
+	if (!isLinkZoneHost(hostname)) {
+		const connectionId = await dnsConnectionFor(input.userId, hostname).catch(() => null);
+		if (connectionId) await unforwardLinkDomainForConnection(connectionId, hostname);
+	}
 	return { ok: true };
 }
 

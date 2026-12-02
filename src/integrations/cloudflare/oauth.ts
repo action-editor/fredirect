@@ -9,10 +9,11 @@ const AUTH_URL = "https://dash.cloudflare.com/oauth2/auth";
 const TOKEN_URL = "https://dash.cloudflare.com/oauth2/token";
 const REVOKE_URL = "https://dash.cloudflare.com/oauth2/revoke";
 
-/** Zone list plus DNS edit. offline_access keeps a refresh token. */
+/** Zone list, DNS edit and Single Redirects (to forward a domain). offline_access keeps a refresh token. */
 export const CLOUDFLARE_OAUTH_SCOPES = [
 	"zone.read",
 	"dns.write",
+	"dynamic-redirect.write",
 	"offline_access",
 ];
 
