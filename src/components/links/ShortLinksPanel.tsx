@@ -6,6 +6,7 @@ import {
 	useRef,
 	useState,
 } from "react";
+import { FREDIRECT_POSTBACK_ORIGIN } from "@/lib/sites/fredirect-host";
 import { Link2 } from "lucide-react";
 import { useTranslations } from "use-intl";
 
@@ -530,6 +531,24 @@ const PIXELS: Array<{ id: PixelProvider; label: string }> = [
 ];
 
 const RAW_KEYS_STORAGE = "ec_mcp_raw_keys";
+const MCP_ORIGIN = `${FREDIRECT_POSTBACK_ORIGIN}/api/mcp`;
+const MCP_CONNECTORS = [
+	{
+		id: "claude",
+		label: "Claude",
+		href: "https://claude.ai/new?modal=add-custom-connector#settings/customize-connectors",
+	},
+	{
+		id: "chatgpt",
+		label: "ChatGPT",
+		href: "https://chatgpt.com/plugins#settings/Connectors?create-connector=true&redirectAfter=%2Fplugins",
+	},
+	{
+		id: "gemini",
+		label: "Gemini",
+		href: "https://gemini.google.com/u/6/apps",
+	},
+] as const;
 
 type DeviceExpire = {
 	on: boolean;
@@ -779,6 +798,7 @@ function AccountTokenSection({
 								{t("token.revoke")}
 							</button>
 						</div>
+						<McpConnectors rawKey={shownRaw} />
 					</div>
 				) : keys && keys.length > 0 ? (
 					<div className="space-y-2">
@@ -813,6 +833,43 @@ function AccountTokenSection({
 				)}
 			</div>
 		</PanelSection>
+	);
+}
+
+function McpConnectors({ rawKey }: { rawKey: string }) {
+	const connectUrl = `${MCP_ORIGIN}?key=${encodeURIComponent(rawKey)}`;
+	const t = useTranslations("shortLinks");
+	const [copied, setCopied] = useState<string | null>(null);
+	const copyAndOpen = (id: string, href: string) => {
+		void navigator.clipboard.writeText(connectUrl).then(() => {
+			setCopied(id);
+			window.open(href, "_blank", "noopener,noreferrer");
+		});
+	};
+	return (
+		<div className="space-y-2 border-t border-border pt-3">
+			<p className="text-3 font-medium text-text-primary">
+				{t("mcp.title")}
+			</p>
+			<p className="text-2 text-text-muted">
+				{t("mcp.body")}
+			</p>
+			<code className="block text-2 break-all text-text-primary">
+				{connectUrl}
+			</code>
+			<div className="flex flex-wrap gap-2">
+				{MCP_CONNECTORS.map((client) => (
+					<button
+						key={client.id}
+						type="button"
+						className="rounded-md border border-border px-3 py-2 text-2 text-text-primary"
+						onClick={() => copyAndOpen(client.id, client.href)}
+					>
+						{copied === client.id ? t("mcp.copied", { client: client.label }) : client.label}
+					</button>
+				))}
+			</div>
+		</div>
 	);
 }
 

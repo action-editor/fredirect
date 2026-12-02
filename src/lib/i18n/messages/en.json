@@ -218,7 +218,7 @@
 		},
 		"mcp": {
 			"title": "Add to Claude, ChatGPT, or Gemini",
-			"body": "Paste this address as a custom connector. The key is already in it. A f(Redirect) account can create and edit links, including a different address per device, an expiry, and a second address after it expires. A Content Rewards AI account can do that and the rest of the product.",
+			"body": "Paste this address as a custom connector. The key is already in it. A f(Redirect) account can create and edit links, including a different address per device, an expiry, and a second address after it expires.",
 			"copied": "Copied · {client}"
 		},
 		"errors": {

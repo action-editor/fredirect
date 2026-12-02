@@ -18,6 +18,7 @@ import { Route as TermsRouteImport } from './routes/terms'
 import { Route as SlugIndexRouteImport } from './routes/$slug/index'
 import { Route as ApiAffiliateLinksIndexRouteImport } from './routes/api/affiliate-links/index'
 import { Route as ApiApiKeysIndexRouteImport } from './routes/api/api-keys/index'
+import { Route as ApiMcpIndexRouteImport } from './routes/api/mcp/index'
 import { Route as InviteCloudflareTokenRouteImport } from './routes/invite/cloudflare/$token'
 import { Route as InviteDomainTokenRouteImport } from './routes/invite/domain/$token'
 import { Route as InviteLinkTokenRouteImport } from './routes/invite/link/$token'
@@ -98,6 +99,11 @@ const ApiAffiliateLinksIndexRoute = ApiAffiliateLinksIndexRouteImport.update({
 const ApiApiKeysIndexRoute = ApiApiKeysIndexRouteImport.update({
   id: '/api/api-keys/',
   path: '/api/api-keys/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiMcpIndexRoute = ApiMcpIndexRouteImport.update({
+  id: '/api/mcp/',
+  path: '/api/mcp/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InviteCloudflareTokenRoute = InviteCloudflareTokenRouteImport.update({
@@ -305,6 +311,7 @@ export interface FileRoutesByFullPath {
   '/invite/zone/$token': typeof InviteZoneTokenRoute
   '/api/affiliate-links/': typeof ApiAffiliateLinksIndexRoute
   '/api/api-keys/': typeof ApiApiKeysIndexRoute
+  '/api/mcp/': typeof ApiMcpIndexRoute
   '/api/affiliate-links/$id/': typeof ApiAffiliateLinksIdIndexRoute
   '/api/auth/callback/': typeof ApiAuthCallbackIndexRoute
   '/api/auth/cloudflare/': typeof ApiAuthCloudflareIndexRoute
@@ -352,6 +359,7 @@ export interface FileRoutesByTo {
   '/invite/zone/$token': typeof InviteZoneTokenRoute
   '/api/affiliate-links': typeof ApiAffiliateLinksIndexRoute
   '/api/api-keys': typeof ApiApiKeysIndexRoute
+  '/api/mcp': typeof ApiMcpIndexRoute
   '/api/affiliate-links/$id': typeof ApiAffiliateLinksIdIndexRoute
   '/api/auth/callback': typeof ApiAuthCallbackIndexRoute
   '/api/auth/cloudflare': typeof ApiAuthCloudflareIndexRoute
@@ -400,6 +408,7 @@ export interface FileRoutesById {
   '/invite/zone/$token': typeof InviteZoneTokenRoute
   '/api/affiliate-links/': typeof ApiAffiliateLinksIndexRoute
   '/api/api-keys/': typeof ApiApiKeysIndexRoute
+  '/api/mcp/': typeof ApiMcpIndexRoute
   '/api/affiliate-links/$id/': typeof ApiAffiliateLinksIdIndexRoute
   '/api/auth/callback/': typeof ApiAuthCallbackIndexRoute
   '/api/auth/cloudflare/': typeof ApiAuthCloudflareIndexRoute
@@ -449,6 +458,7 @@ export interface FileRouteTypes {
     | '/invite/zone/$token'
     | '/api/affiliate-links/'
     | '/api/api-keys/'
+    | '/api/mcp/'
     | '/api/affiliate-links/$id/'
     | '/api/auth/callback/'
     | '/api/auth/cloudflare/'
@@ -496,6 +506,7 @@ export interface FileRouteTypes {
     | '/invite/zone/$token'
     | '/api/affiliate-links'
     | '/api/api-keys'
+    | '/api/mcp'
     | '/api/affiliate-links/$id'
     | '/api/auth/callback'
     | '/api/auth/cloudflare'
@@ -543,6 +554,7 @@ export interface FileRouteTypes {
     | '/invite/zone/$token'
     | '/api/affiliate-links/'
     | '/api/api-keys/'
+    | '/api/mcp/'
     | '/api/affiliate-links/$id/'
     | '/api/auth/callback/'
     | '/api/auth/cloudflare/'
@@ -591,6 +603,7 @@ export interface RootRouteChildren {
   InviteZoneTokenRoute: typeof InviteZoneTokenRoute
   ApiAffiliateLinksIndexRoute: typeof ApiAffiliateLinksIndexRoute
   ApiApiKeysIndexRoute: typeof ApiApiKeysIndexRoute
+  ApiMcpIndexRoute: typeof ApiMcpIndexRoute
   ApiAffiliateLinksIdIndexRoute: typeof ApiAffiliateLinksIdIndexRoute
   ApiAuthCallbackIndexRoute: typeof ApiAuthCallbackIndexRoute
   ApiAuthCloudflareIndexRoute: typeof ApiAuthCloudflareIndexRoute
@@ -688,6 +701,13 @@ declare module '@tanstack/react-router' {
       path: '/api/api-keys'
       fullPath: '/api/api-keys/'
       preLoaderRoute: typeof ApiApiKeysIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/mcp/': {
+      id: '/api/mcp/'
+      path: '/api/mcp'
+      fullPath: '/api/mcp/'
+      preLoaderRoute: typeof ApiMcpIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/invite/cloudflare/$token': {
@@ -959,6 +979,7 @@ const rootRouteChildren: RootRouteChildren = {
   InviteZoneTokenRoute: InviteZoneTokenRoute,
   ApiAffiliateLinksIndexRoute: ApiAffiliateLinksIndexRoute,
   ApiApiKeysIndexRoute: ApiApiKeysIndexRoute,
+  ApiMcpIndexRoute: ApiMcpIndexRoute,
   ApiAffiliateLinksIdIndexRoute: ApiAffiliateLinksIdIndexRoute,
   ApiAuthCallbackIndexRoute: ApiAuthCallbackIndexRoute,
   ApiAuthCloudflareIndexRoute: ApiAuthCloudflareIndexRoute,
