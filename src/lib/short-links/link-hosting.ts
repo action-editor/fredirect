@@ -39,7 +39,7 @@ export function linkZoneHostProblem(hostname: string, opts: { allowReserved?: bo
 	if (label.includes(".")) return `Use one word before .${LINK_ZONE}, such as yourname.${LINK_ZONE}`;
 	if (!/^[a-z0-9](?:[a-z0-9-]{1,30}[a-z0-9])$/.test(label))
 		return "Use 3 to 32 letters, numbers or hyphens, not starting or ending with a hyphen";
-	if (RESERVED_LABELS.has(label) && !opts.allowReserved) return `${hostname} is reserved. Pick another name.`;
+	if (RESERVED_LABELS.has(label) && !opts.allowReserved) return `${hostname} is reserved for this site's admins. Pick another name.`;
 	return null;
 }
 
