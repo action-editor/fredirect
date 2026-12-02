@@ -544,8 +544,8 @@ async function claimLinkZoneHost(
 	let problem = linkZoneHostProblem(hostname);
 	if (problem && !linkZoneHostProblem(hostname, { allowReserved: true })) {
 		// A reserved name: only the install's admins may take it.
-		const { data: who } = await supabase.auth.admin.getUserById(userId);
-		if (isAppAdmin(who?.user)) problem = null;
+		const { data: who } = await supabase.from("users").select("email").eq("id", userId).maybeSingle();
+		if (isAppAdmin(who as { email?: string | null } | null)) problem = null;
 	}
 	if (problem) return { ok: false, error: problem, status: 400 };
 	const { data, error } = await supabase
