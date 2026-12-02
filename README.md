@@ -8,11 +8,12 @@ Short links you own, on your own domain. The ad's query string (utm tags, click 
 - Click, sale and subscriber stats; postback URL per link; webhooks
 - Connect Cloudflare to forward a domain in one click
 - An MCP server, so Claude, ChatGPT or Gemini can create and edit links
+- A site settings page for admins: your name, logo, colour, recommended (affiliate) links, privacy policy and terms
 - Accessible (Radix, React Aria) and translated into 8 languages
 
 It runs on [HighLevel's AI Studio](https://www.gohighlevel.com/?fp_ref=actioneditor) (TanStack Start on Cloudflare Workers, with AI Studio Cloud for the database and sign-in), plus a small Cloudflare Worker for the link domains.
 
-> **Affiliate link.** The HighLevel links in this README are affiliate links: if you sign up through them, the author of fRedirect may earn a commission, at no cost to you.
+> **Affiliate links.** The HighLevel links in this README are affiliate links: if you sign up through them, the author of fRedirect may earn a commission, at no cost to you. The app also recommends HighLevel, beehiiv, SparkLoop and a domain registrar through the author's affiliate links until you put your own in on its settings page (step 7).
 
 MIT licensed. See [LICENSE](LICENSE).
 
@@ -63,9 +64,11 @@ Later, to pick up fixes from this repository: `git fetch upstream && git merge u
 
 AI Studio does not run migration files by itself. Ask its chat:
 
-> Run the SQL in `supabase/migrations/20261202170000_fredirect_schema.sql` on Cloud, as written.
+> Run the SQL in `supabase/migrations/20261202170000_fredirect_schema.sql` and then `supabase/migrations/20261203090000_site_settings.sql` on Cloud, as written.
 
-It creates the tables with row-level security on and no public access: only the server reads and writes them.
+When you pull a newer version of this repository later, check `supabase/migrations/` for files you have not run yet and ask the chat to run those the same way.
+
+They create the tables with row-level security on and no public access: only the server reads and writes them.
 
 ### 4. Add the secrets
 
@@ -78,7 +81,7 @@ In AI Studio, open the secrets form (or ask the chat to "add a secret") and add:
 | `CLOUDFLARE_OAUTH_CLIENT_ID`, `CLOUDFLARE_OAUTH_CLIENT_SECRET` | For "Connect Cloudflare" | See [Forwarding domains automatically](#forwarding-domains-automatically). |
 | `CLOUDFLARE_SAAS_ZONE_ID`, `CLOUDFLARE_SAAS_API_TOKEN`, `SAAS_CNAME_TARGET` | For SaaS mode | See [SaaS mode](#saas-mode-customers-own-domains). |
 | `BEEHIIV_API_KEY`, `BEEHIIV_PUBLICATION_ID` | Optional | The "email me news" box on sign-up adds people to your beehiiv publication. |
-| `ADMIN_EMAILS` | Optional | Comma-separated emails with admin access. Admins may also claim reserved link names such as `go.<your domain>`. |
+| `ADMIN_EMAILS` | Yes, for settings | Comma-separated emails of the site's admins. They get the **Site settings** page (step 7) and may claim reserved link names such as `go.<your domain>`. |
 
 ### 5. Publish and connect your domain
 
@@ -111,6 +114,16 @@ The Workers free plan allows 100,000 requests a day; Workers Paid ($5/month) rai
 That's the **simple setup**: everyone gets free `name.<your domain>` link domains, with no limit and nothing to configure per name.
 
 ---
+
+### 7. Brand it: Site settings
+
+Sign in with an address from `ADMIN_EMAILS` and open **Site settings** in the link manager's header (or go to `/settings`). There you set:
+
+- **Brand:** the site's name, a logo (an image address or an upload under 200 KB, also used as the tab icon) and the accent colour. They apply to the home page, the app, the sign-in pages and the translated text.
+- **Recommended links:** the HighLevel, HighLevel affiliate program, beehiiv, SparkLoop and domain-registrar links the app and home page recommend, and the offer the home page shows in its example frame. Empty fields use this repository's defaults, which are the author's affiliate links, so put in your own to earn the referrals.
+- **Privacy policy and terms:** who runs the site and a support email, which fill in the built-in pages at `/privacy` and `/terms`, or your own text in Markdown. The built-in text describes what this code collects; it is not legal advice.
+
+Settings are stored in the `site_settings` table and can take up to a minute to reach every page. The home page's words are in `src/lib/home.html`; edit that file if you want to change more than the name, logo, colour and links.
 
 ## More: other people's domains
 

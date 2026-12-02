@@ -8,36 +8,37 @@ import {
 	formatAffiliateCommission,
 } from "@/lib/affiliate/link-fields";
 import type { AffiliateLinkInput } from "@/lib/affiliate/link-fields";
+import { useSiteBrand } from "@/components/site/brand";
+import type { SiteLinks } from "@/lib/site-settings";
 
 export type AffiliateLink = AffiliateLinkRecord;
 
-const HIGHLEVEL_HREF = "https://www.gohighlevel.com/?fp_ref=actioneditor";
-const BEEHIIV_HREF = "https://www.beehiiv.com?via=dd172d";
-const SPARKLOOP_HREF = "https://dash.sparkloop.app/signup?aff=287a53f7";
-
-/** Program copy lives in messages under monetization.programs.<id>. */
-const RECOMMENDED_PROGRAMS = [
-	{
-		id: "highlevel",
-		name: "HighLevel",
-		learnMoreHref: HIGHLEVEL_HREF,
-		joinHref: "https://affiliate.gohighlevel.com?sref=35riiqc",
-	},
-	{
-		id: "beehiiv",
-		name: "beehiiv",
-		domainShopHref:
-			"https://namecheap.pxf.io/c/3933295/386170/5618?u=https%3A%2F%2Fwww.namecheap.com%2Fdomains%2Fregistration%2Fresults.aspx",
-		learnMoreHref: BEEHIIV_HREF,
-		joinHref: BEEHIIV_HREF,
-	},
-	{
-		id: "sparkloop",
-		name: "SparkLoop",
-		learnMoreHref: "",
-		joinHref: SPARKLOOP_HREF,
-	},
-] as const;
+/** Program copy lives in messages under monetization.programs.<id>; the links come from /settings. */
+function recommendedPrograms(links: SiteLinks) {
+	return [
+		{
+			id: "highlevel",
+			name: "HighLevel",
+			domainShopHref: "",
+			learnMoreHref: links.highlevel,
+			joinHref: links.highlevelAffiliate,
+		},
+		{
+			id: "beehiiv",
+			name: "beehiiv",
+			domainShopHref: links.domainShop,
+			learnMoreHref: links.beehiiv,
+			joinHref: links.beehiiv,
+		},
+		{
+			id: "sparkloop",
+			name: "SparkLoop",
+			domainShopHref: "",
+			learnMoreHref: "",
+			joinHref: links.sparkloop,
+		},
+	] as const;
+}
 
 function brandLink(href: string) {
 	return (chunks: ReactNode) => (
@@ -49,17 +50,18 @@ function brandLink(href: string) {
 
 function RecommendedPrograms() {
 	const t = useTranslations("monetization.programs");
+	const links = useSiteBrand().links;
 	const brands = {
-		highlevel: brandLink(HIGHLEVEL_HREF),
-		beehiiv: brandLink(BEEHIIV_HREF),
-		sparkloop: brandLink(SPARKLOOP_HREF),
+		highlevel: brandLink(links.highlevel),
+		beehiiv: brandLink(links.beehiiv),
+		sparkloop: brandLink(links.sparkloop),
 	};
 	return (
 		<section className="space-y-2">
 			<h2 className="text-2 font-semibold text-text-primary">
 				{t("heading")}
 			</h2>
-			{RECOMMENDED_PROGRAMS.map((program) => (
+			{recommendedPrograms(links).map((program) => (
 				<article
 					key={program.name}
 					className="space-y-3 rounded-lg border border-border bg-background-secondary p-3"

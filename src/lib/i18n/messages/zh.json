@@ -34,6 +34,7 @@
 		},
 		"fredirectApp": {
 			"signOut": "退出登录",
+			"siteSettings": "站点设置",
 			"notFound": "找不到该页面。",
 			"home": "返回首页",
 			"tabsLabel": "链接管理",
@@ -202,7 +203,7 @@
 		},
 		"token": {
 			"title": "API 令牌",
-			"hint": "将其作为 Authorization: Bearer 发送到 https://fredirect.com/api/v1/links。它属于此账号，可用于 fredirect.com 和 Content Rewards AI。",
+			"hint": "以 Authorization: Bearer 的方式发送到 {origin}/api/v1/links。它属于此账户。",
 			"loadError": "无法加载令牌",
 			"loadErrorStatus": "无法加载令牌（{status}）",
 			"createError": "无法创建令牌",
@@ -316,12 +317,12 @@
 			"sharedZoneManager": "你可以管理此域名上现有的所有重定向。此邀请不包括其他域名。",
 			"addHostnameOther": "添加不在这些 Cloudflare 账号中的主机名",
 			"addHostname": "添加主机名",
-			"fullNameHint": "请输入完整名称：example.com，或子域名，例如 go.example.com。",
+			"fullNameHint": "输入一个免费名称，例如 yourname.{zone}，或你自己的域名：example.com 或 go.example.com。",
 			"fullHostname": "完整主机名",
 			"addDomain": "添加域名",
-			"buyDomain": "链接使用你连接的域名或共享给你的域名。如有需要，请<shop>购买域名</shop>，然后在此添加。",
+			"buyDomain": "链接可使用免费的 yourname.{zone}、你连接的域名或与你共享的域名。如果想要自己的域名，请<shop>购买域名</shop>，然后在这里添加。",
 			"notCloudflare": "如果你没有使用 Cloudflare",
-			"notCloudflareRecords": "在管理此域名 DNS 的地方添加记录，然后点击“检查 DNS”。像 go.example.com 这样的子域名是一条名为 go、指向 cname.vercel-dns.com 的 CNAME 记录。域名本身 example.com 是一条名为 @、指向 76.76.21.21 的 A 记录。如果该服务商提供代理，请保持不代理。",
+			"notCloudflareRecords": "在管理此域名 DNS 的地方设置重定向，然后点击“检查 DNS”。该域名的每个地址都应 (302) 重定向到 https://{forwardHost}/ 后接域名和路径，并保留查询字符串：go.example.com/sale 会转到 https://{forwardHost}/go.example.com/sale。",
 			"notCloudflareOpen": "在主机名上打开“DNS 设置”即可查看确切的记录。连接 Cloudflare 后，还会将记录发送到 Cloudflare。"
 		},
 		"links": {

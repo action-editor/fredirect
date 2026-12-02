@@ -2,8 +2,8 @@
 /**
  * Writes a TanStack Start server route under src/routes for every Next.js
  * route handler file (app/**\/route.ts), so the handlers answer on Start
- * without being touched while the move off Next.js is under way
- * (docs/plans/tanstack-start.md). Each written file is a few lines that load
+ * without being touched while the move off Next.js is under way.
+ * Each written file is a few lines that load
  * the handler file on first request.
  *
  *   node scripts/generate-server-routes.mjs          write

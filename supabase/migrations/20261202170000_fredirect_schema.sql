@@ -1,7 +1,6 @@
 -- fRedirect's own tables: accounts, short links, link domains, Cloudflare
--- connections, affiliate programs, audiences and API keys. Same shapes as the
--- tables fredirect.com used in Action Editor's database (copied from its
--- catalog 2026-12-02), plus a minimal `users` table.
+-- connections, affiliate programs, audiences and API keys, plus a minimal
+-- `users` table.
 --
 -- Only the server reads and writes these, with the service-role key
 -- (src/lib/supabase/service.ts). Row level security is on with no policies,

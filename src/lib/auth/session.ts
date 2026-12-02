@@ -1,6 +1,6 @@
 import { cookies } from "@/compat/next-headers";
 import type { NextRequest } from "@/compat/next-server";
-import { isAppAdmin, isInstallOwner } from "@/lib/auth/admin";
+import { isAppAdmin } from "@/lib/auth/admin";
 import { readSessionCookie, SESSION_COOKIE } from "@/lib/auth/signing";
 import { getServiceSupabase } from "@/lib/supabase/service";
 
@@ -33,14 +33,14 @@ export async function getSessionUserForRequest(
 }
 
 /**
- * The signed-in account when it is the install's owner (an `ADMIN_EMAILS`
- * address), else null. For the setup page and its actions.
+ * The signed-in account when it is a site admin (an `ADMIN_EMAILS` address),
+ * else null. For the site settings page and its API.
  */
 export async function getSessionOwner(): Promise<{ internalUserId: string } | null> {
 	const internalUserId = readSessionCookie((await cookies()).get(SESSION_COOKIE)?.value);
 	if (!internalUserId) return null;
 	const { data: user } = await getServiceSupabase().from("users").select("id, email").eq("id", internalUserId).maybeSingle();
-	if (!user || !isInstallOwner(user as { email?: string | null })) return null;
+	if (!user || !isAppAdmin(user as { email?: string | null })) return null;
 	return { internalUserId: user.id as string };
 }
 

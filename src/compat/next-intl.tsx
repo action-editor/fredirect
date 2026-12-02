@@ -1,7 +1,7 @@
 /**
  * `next-intl` is use-intl with Next.js wiring around it. Off Next.js the hooks
  * come straight from use-intl; this file is only here while the old import
- * name is still in the code (docs/plans/tanstack-start.md).
+ * name is still in the code.
  */
 import type { ComponentProps } from "react";
 import { IntlProvider, useLocale, useMessages, useTimeZone } from "use-intl";

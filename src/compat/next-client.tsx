@@ -1,6 +1,6 @@
 /**
  * `next/link`, `next/dynamic`, `next/image` and `next/script`
- * for the length of the move off Next.js (docs/plans/tanstack-start.md).
+ * for the length of the move off Next.js.
  * vite.config.ts points each import at the matching export here.
  */
 import { Link as RouterLink } from "@tanstack/react-router";

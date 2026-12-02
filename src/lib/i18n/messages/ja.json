@@ -34,6 +34,7 @@
 		},
 		"fredirectApp": {
 			"signOut": "サインアウト",
+			"siteSettings": "サイト設定",
 			"notFound": "このページは見つかりません。",
 			"home": "ホームへ",
 			"tabsLabel": "リンク管理",
@@ -202,7 +203,7 @@
 		},
 		"token": {
 			"title": "API トークン",
-			"hint": "Authorization: Bearer として https://fredirect.com/api/v1/links に送信してください。このトークンは fredirect.com と Content Rewards AI のこのアカウントに属します。",
+			"hint": "Authorization: Bearer として {origin}/api/v1/links に送信してください。このトークンはこのアカウントに属します。",
 			"loadError": "トークンを読み込めませんでした",
 			"loadErrorStatus": "トークンを読み込めませんでした（{status}）",
 			"createError": "トークンを作成できませんでした",
@@ -316,12 +317,12 @@
 			"sharedZoneManager": "このドメインにすでにあるすべてのリダイレクトを管理できます。この招待に他のドメインは含まれません。",
 			"addHostnameOther": "これらの Cloudflare アカウントにないホスト名を追加",
 			"addHostname": "ホスト名を追加",
-			"fullNameHint": "example.com、または go.example.com のようなサブドメインの完全な名前を入力してください。",
+			"fullNameHint": "yourname.{zone} のような無料の名前、または自分のドメイン（example.com や go.example.com）を入力してください。",
 			"fullHostname": "完全なホスト名",
 			"addDomain": "ドメインを追加",
-			"buyDomain": "リンクには、接続したドメインか共有されたドメインを使用します。必要な場合は<shop>ドメインを購入</shop>してから、ここに追加してください。",
+			"buyDomain": "リンクには無料の yourname.{zone}、接続したドメイン、または共有されたドメインを使用します。自分のドメインが必要な場合は<shop>ドメインを購入</shop>してから、ここに追加してください。",
 			"notCloudflare": "Cloudflare を使用していない場合",
-			"notCloudflareRecords": "このドメインの DNS を管理している場所でレコードを追加してから、「DNS を確認」をクリックしてください。go.example.com のようなサブドメインは、名前が go で cname.vercel-dns.com を指す CNAME です。ドメイン自体（example.com）は、名前が @ で 76.76.21.21 を指す A レコードです。ホストにプロキシ機能がある場合は、プロキシなしのままにしてください。",
+			"notCloudflareRecords": "このドメインの DNS を管理している場所でリダイレクトを設定してから、「DNS を確認」をクリックしてください。ドメインのすべてのアドレスを、クエリ文字列を保ったまま https://{forwardHost}/ にドメインとパスを続けた URL へ (302) リダイレクトします：go.example.com/sale は https://{forwardHost}/go.example.com/sale に移動します。",
 			"notCloudflareOpen": "正確なレコードを確認するには、ホスト名の「DNS 設定」を開いてください。Cloudflare が接続されている場合は、レコードが Cloudflare にも送信されます。"
 		},
 		"links": {

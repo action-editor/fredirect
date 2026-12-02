@@ -34,6 +34,7 @@
 		},
 		"fredirectApp": {
 			"signOut": "Sign out",
+			"siteSettings": "Site settings",
 			"notFound": "That page isn't here.",
 			"home": "Go home",
 			"tabsLabel": "Link manager",

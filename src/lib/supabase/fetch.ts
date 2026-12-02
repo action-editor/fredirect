@@ -2,9 +2,8 @@
  * fetch for our server-side Supabase clients, with a deadline.
  *
  * When Supabase is mid-outage a PostgREST or Auth call can hang rather than
- * fail, and a Vercel function then holds the request open for its whole
- * 300-second budget: presence, worker heartbeat and cron routes timed out
- * that way 130 times. REST and Auth calls now give up after
+ * fail, and the server would hold the request open until the host gives up.
+ * REST and Auth calls give up after
  * {@link SUPABASE_REST_TIMEOUT_MS}; Storage calls keep no deadline, because
  * media uploads are legitimately slow. A caller's own abort signal still
  * applies.

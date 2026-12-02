@@ -34,6 +34,7 @@
 		},
 		"fredirectApp": {
 			"signOut": "Se déconnecter",
+			"siteSettings": "Paramètres du site",
 			"notFound": "Cette page n'existe pas.",
 			"home": "Accueil",
 			"tabsLabel": "Gestionnaire de liens",
@@ -202,7 +203,7 @@
 		},
 		"token": {
 			"title": "Jeton d’API",
-			"hint": "Envoyez-le en tant qu’Authorization: Bearer à https://fredirect.com/api/v1/links. Il appartient à ce compte sur fredirect.com et Content Rewards AI.",
+			"hint": "Envoyez-le comme Authorization: Bearer à {origin}/api/v1/links. Il appartient à ce compte.",
 			"loadError": "Impossible de charger le jeton",
 			"loadErrorStatus": "Impossible de charger le jeton ({status})",
 			"createError": "Impossible de créer un jeton",
@@ -316,12 +317,12 @@
 			"sharedZoneManager": "Vous pouvez gérer toutes les redirections déjà présentes sur ce domaine. Cette invitation n’inclut pas d’autres domaines.",
 			"addHostnameOther": "Ajouter un nom d’hôte absent de ces comptes Cloudflare",
 			"addHostname": "Ajouter un nom d’hôte",
-			"fullNameHint": "Saisissez le nom complet : example.com, ou un sous-domaine comme go.example.com.",
+			"fullNameHint": "Saisissez un nom gratuit comme votrenom.{zone}, ou un domaine à vous : example.com ou go.example.com.",
 			"fullHostname": "Nom d’hôte complet",
 			"addDomain": "Ajouter le domaine",
-			"buyDomain": "Les liens utilisent un domaine que vous connectez, ou un domaine partagé avec vous. <shop>Achetez un domaine</shop> si nécessaire, puis ajoutez-le ici.",
+			"buyDomain": "Les liens utilisent un votrenom.{zone} gratuit, un domaine que vous connectez ou un domaine partagé avec vous. <shop>Achetez un domaine</shop> si vous voulez le vôtre, puis ajoutez-le ici.",
 			"notCloudflare": "Si vous n’utilisez pas Cloudflare",
-			"notCloudflareRecords": "Ajoutez l’enregistrement là où le DNS de ce domaine est géré, puis cliquez sur Vérifier le DNS. Un sous-domaine comme go.example.com est un CNAME nommé go pointant vers cname.vercel-dns.com. Le domaine lui-même, example.com, est un enregistrement A nommé @ pointant vers 76.76.21.21. Laissez-le sans proxy si cet hébergeur en propose un.",
+			"notCloudflareRecords": "Configurez une redirection là où le DNS de ce domaine est géré, puis cliquez sur Vérifier le DNS. Chaque adresse du domaine doit rediriger (302) vers https://{forwardHost}/ suivi du domaine et du chemin, en conservant la chaîne de requête : go.example.com/sale va vers https://{forwardHost}/go.example.com/sale.",
 			"notCloudflareOpen": "Ouvrez les paramètres DNS d’un nom d’hôte pour voir les enregistrements exacts. Avec Cloudflare connecté, cela envoie aussi les enregistrements à Cloudflare."
 		},
 		"links": {

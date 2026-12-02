@@ -6,36 +6,49 @@ import { type ReactNode, useEffect } from "react";
 import { IntlProvider, useTranslations } from "use-intl";
 import { getRequestIntl } from "@/compat/next-intl-server";
 import type { Locale } from "@/lib/i18n/locales";
+import { DEFAULT_ACCENT, rebrandMessages } from "@/lib/site-settings";
+import { getSiteBrand } from "@/lib/site-settings.server";
 import { reportVibeError } from "@/lib/vibe-error-reporting";
 import appCss from "../styles.css?url";
 
 /** A language's messages: text, in groups by name. */
 type Messages = { [key: string]: string | Messages };
 
-/** The reader's language and its messages (lib/i18n/request.ts). */
+/**
+ * The reader's language and its messages (lib/i18n/request.ts), and the site's
+ * branding from /settings (lib/site-settings.ts), which every page reads
+ * through useSiteBrand().
+ */
 const getRootData = createServerFn({ method: "GET" }).handler(async () => {
-	const { locale, messages } = await getRequestIntl();
+	const [{ locale, messages }, site] = await Promise.all([getRequestIntl(), getSiteBrand()]);
 	return {
 		locale: locale as Locale,
-		messages: messages as Messages,
+		messages: rebrandMessages(messages as Messages, site.siteName),
 		timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+		site,
 	};
 });
+
+/** CSS that puts the site's accent colour in place of the default sky blue. */
+function accentCss(accent: string): string | null {
+	if (accent === DEFAULT_ACCENT || !/^#[0-9a-f]{6}$/i.test(accent)) return null;
+	return `html:root, html.dark { --brand: ${accent}; --sky-9: ${accent}; --sky-11: ${accent}; }`;
+}
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
 	loader: () => getRootData(),
 	// The language does not change between pages of one visit.
 	staleTime: Number.POSITIVE_INFINITY,
-	head: () => ({
+	head: ({ loaderData }) => ({
 		meta: [
 			{ charSet: "utf-8" },
 			{ name: "viewport", content: "width=device-width, initial-scale=1" },
-			{ title: "f(Redirect): short links you own" },
+			{ title: `${loaderData?.site.siteName ?? "f(Redirect)"}: short links you own` },
 			{
 				name: "description",
 				content: "Short links on your own domain, with click and conversion stats, bonus pages and Cloudflare DNS set up for you.",
 			},
-			{ property: "og:title", content: "f(Redirect)" },
+			{ property: "og:title", content: loaderData?.site.siteName ?? "f(Redirect)" },
 			{ property: "og:type", content: "website" },
 		],
 		links: [{ rel: "stylesheet", href: appCss }],
@@ -47,11 +60,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootComponent() {
 	const { queryClient } = Route.useRouteContext();
-	const { locale, messages, timeZone } = Route.useLoaderData();
+	const { locale, messages, timeZone, site } = Route.useLoaderData();
+	const accent = accentCss(site.accentColor);
 	return (
 		<html lang={locale} className="dark">
 			<head>
 				<HeadContent />
+				{site.logoUrl ? <link rel="icon" href={site.logoUrl} /> : null}
+				{accent ? <style>{accent}</style> : null}
 			</head>
 			<body className="antialiased">
 				<IntlProvider locale={locale} messages={messages} timeZone={timeZone}>

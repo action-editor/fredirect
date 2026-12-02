@@ -1,6 +1,6 @@
 /**
  * `next-intl/server` on TanStack Start, for the length of the move off
- * Next.js (docs/plans/tanstack-start.md). Server only. The language and its
+ * Next.js. Server only. The language and its
  * messages come from lib/i18n/request.ts, as they do under Next.js.
  */
 import { createTranslator } from "use-intl";

@@ -1,6 +1,6 @@
 /**
  * `next/navigation` on TanStack Router, for the length of the move off
- * Next.js (docs/plans/tanstack-start.md). Only what this repo uses.
+ * Next.js. Only what this repo uses.
  */
 import {
 	isNotFound,

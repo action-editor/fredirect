@@ -2,6 +2,7 @@
 
 import { useTranslations } from "use-intl";
 import { useState } from "react";
+import { SiteMark } from "@/components/site/brand";
 
 const SIGN_IN_HREF = "/login?next=%2Fapp";
 
@@ -22,8 +23,9 @@ export function FredirectSignup() {
 		<div className="dark min-h-screen bg-gray-1 text-gray-12 antialiased">
 			<div className="max-w-md mx-auto px-4 py-24">
 				<p className="text-6 font-extrabold tracking-tight mb-3 text-center">
-					f<span className="text-sky-11">(</span>Redirect
-					<span className="text-sky-11">)</span>
+					<a href="/">
+						<SiteMark />
+					</a>
 				</p>
 				<h1 className="text-7 font-extrabold tracking-tight mb-3 text-center">
 					{t("title")}

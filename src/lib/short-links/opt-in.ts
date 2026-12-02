@@ -3,11 +3,6 @@ import { DEFAULT_PAGE_THEME, type PageTheme, pageChrome } from "@/lib/short-link
 import { STANDALONE_DARK, STANDALONE_FONT } from "@/lib/theme/standalone-page";
 import { cleanHttpUrl, isUnsafeFetchHost } from "@/lib/short-links/rules";
 
-export const AUDIENCE_LINKS = {
-	highlevel: "https://www.gohighlevel.com/?fp_ref=actioneditor",
-	beehiiv: "https://www.beehiiv.com?via=dd172d",
-} as const;
-
 export type OptInMode = "off" | "form" | "embed";
 export type OptInProvider = "highlevel" | "beehiiv";
 

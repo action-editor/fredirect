@@ -1,7 +1,7 @@
 /**
  * Runs a Next.js route handler file (`export async function GET(request,
  * { params })`) as a TanStack Start server route, for the length of the move
- * off Next.js (docs/plans/tanstack-start.md). The files under src/routes that
+ * off Next.js. The files under src/routes that
  * call this are written by scripts/tanstack/generate-server-routes.mjs.
  */
 import { NextRequest } from "./next-server";

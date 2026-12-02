@@ -1,6 +1,6 @@
 /**
- * `next/server` on TanStack Start, for the length of the move off Next.js
- * (docs/plans/tanstack-start.md). vite.config.ts points the `next/server`
+ * `next/server` on TanStack Start, for the length of the move off Next.js.
+ * vite.config.ts points the `next/server`
  * import here, so the route handlers and proxy.ts run unchanged. Only what
  * this repo uses is here. Once Next.js is gone a codemod replaces these with
  * plain Request / Response and this file is deleted.
@@ -218,8 +218,8 @@ export class NextResponse<_Body = unknown> extends Response {
 
 /**
  * Work that runs after the response is sent. The host keeps the request alive
- * for a promise handed to its waitUntil: Vercel's own, or on Workers the one
- * src/server.ts puts in the same place (30 seconds there). On a plain Node
+ * for a promise handed to its waitUntil: on Workers, the one src/server.ts
+ * puts under this symbol (30 seconds there). On a plain Node
  * server there is none and the promise just runs.
  */
 export function after(task: Promise<unknown> | (() => unknown | Promise<unknown>)): void {

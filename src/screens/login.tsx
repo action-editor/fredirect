@@ -8,6 +8,7 @@ import { updatesBoxStartsTicked } from "@/lib/newsletter";
 import { internalUserHasShortLinkAccess } from "@/lib/short-links/product-access";
 import { safeNextPath } from "@/lib/sites/next-path";
 import { searchText } from "@/search";
+import { SiteMark } from "@/components/site/brand";
 
 /** Error codes in `?error=` that have their own copy under login.page.errors. */
 const ERROR_CODES = new Set([
@@ -60,7 +61,7 @@ export function LoginPage({ data }: { data: LoginPageData }) {
 			<div className="max-w-md mx-auto px-4 py-24 text-center">
 				<p className="text-6 font-extrabold tracking-tight mb-3">
 					<a href="/">
-						f<span className="text-sky-11">(</span>Redirect<span className="text-sky-11">)</span>
+						<SiteMark />
 					</a>
 				</p>
 				<h1 className="text-7 font-extrabold tracking-tight mb-3">{t("signIn")}</h1>

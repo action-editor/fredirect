@@ -34,6 +34,7 @@
 		},
 		"fredirectApp": {
 			"signOut": "साइन आउट करें",
+			"siteSettings": "साइट सेटिंग्स",
 			"notFound": "यह पेज यहाँ नहीं है।",
 			"home": "होम पर जाएँ",
 			"tabsLabel": "लिंक मैनेजर",
@@ -202,7 +203,7 @@
 		},
 		"token": {
 			"title": "API टोकन",
-			"hint": "इसे Authorization: Bearer के रूप में https://fredirect.com/api/v1/links पर भेजें। यह fredirect.com और Content Rewards AI पर इसी अकाउंट का है।",
+			"hint": "इसे Authorization: Bearer के रूप में {origin}/api/v1/links पर भेजें। यह इस खाते का है।",
 			"loadError": "टोकन लोड नहीं हो सका",
 			"loadErrorStatus": "टोकन लोड नहीं हो सका ({status})",
 			"createError": "टोकन नहीं बनाया जा सका",
@@ -316,12 +317,12 @@
 			"sharedZoneManager": "आप इस डोमेन पर पहले से मौजूद हर रीडायरेक्ट प्रबंधित कर सकते हैं। इस इनवाइट में दूसरे डोमेन शामिल नहीं हैं।",
 			"addHostnameOther": "ऐसा होस्टनेम जोड़ें जो इन Cloudflare अकाउंट में नहीं है",
 			"addHostname": "होस्टनेम जोड़ें",
-			"fullNameHint": "पूरा नाम लिखें: example.com, या go.example.com जैसा सबडोमेन।",
+			"fullNameHint": "yourname.{zone} जैसा मुफ़्त नाम लिखें, या अपना डोमेन: example.com या go.example.com।",
 			"fullHostname": "पूरा होस्टनेम",
 			"addDomain": "डोमेन जोड़ें",
-			"buyDomain": "लिंक आपके कनेक्ट किए डोमेन, या आपके साथ शेयर किए डोमेन का उपयोग करते हैं। ज़रूरत हो तो <shop>डोमेन खरीदें</shop>, फिर उसे यहाँ जोड़ें।",
+			"buyDomain": "लिंक मुफ़्त yourname.{zone}, आपका जोड़ा हुआ डोमेन, या आपके साथ साझा किया गया डोमेन इस्तेमाल करते हैं। अपना डोमेन चाहिए तो <shop>डोमेन खरीदें</shop>, फिर उसे यहाँ जोड़ें।",
 			"notCloudflare": "अगर आप Cloudflare का उपयोग नहीं कर रहे",
-			"notCloudflareRecords": "रिकॉर्ड वहाँ जोड़ें जहाँ इस डोमेन का DNS प्रबंधित होता है, फिर DNS जाँचें पर क्लिक करें। go.example.com जैसा सबडोमेन go नाम का CNAME है जो cname.vercel-dns.com की ओर इशारा करता है। खुद डोमेन, example.com, @ नाम का A रिकॉर्ड है जो 76.76.21.21 की ओर इशारा करता है। अगर वह होस्ट प्रॉक्सी देता है तो इसे बिना प्रॉक्सी के छोड़ें।",
+			"notCloudflareRecords": "जहाँ इस डोमेन का DNS प्रबंधित होता है वहाँ एक रीडायरेक्ट सेट करें, फिर DNS जाँचें पर क्लिक करें। डोमेन का हर पता https://{forwardHost}/ के बाद डोमेन और पाथ पर (302) रीडायरेक्ट होना चाहिए, क्वेरी स्ट्रिंग बनाए रखते हुए: go.example.com/sale, https://{forwardHost}/go.example.com/sale पर जाता है।",
 			"notCloudflareOpen": "सटीक रिकॉर्ड देखने के लिए किसी होस्टनेम पर DNS सेटिंग्स खोलें। Cloudflare कनेक्ट होने पर, इससे रिकॉर्ड Cloudflare को भी भेज दिए जाते हैं।"
 		},
 		"links": {

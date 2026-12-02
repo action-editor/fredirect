@@ -34,6 +34,7 @@
 		},
 		"fredirectApp": {
 			"signOut": "Sair",
+			"siteSettings": "Configurações do site",
 			"notFound": "Essa página não está aqui.",
 			"home": "Ir para o início",
 			"tabsLabel": "Gerenciador de links",
@@ -202,7 +203,7 @@
 		},
 		"token": {
 			"title": "Token de API",
-			"hint": "Envie como Authorization: Bearer para https://fredirect.com/api/v1/links. Ele pertence a esta conta no fredirect.com e na Content Rewards AI.",
+			"hint": "Envie como Authorization: Bearer para {origin}/api/v1/links. Ele pertence a esta conta.",
 			"loadError": "Não foi possível carregar o token",
 			"loadErrorStatus": "Não foi possível carregar o token ({status})",
 			"createError": "Não foi possível criar um token",
@@ -316,12 +317,12 @@
 			"sharedZoneManager": "Você pode gerenciar todos os redirecionamentos que já estão neste domínio. Este convite não inclui outros domínios.",
 			"addHostnameOther": "Adicionar um hostname que não está nestas contas do Cloudflare",
 			"addHostname": "Adicionar um hostname",
-			"fullNameHint": "Digite o nome completo: example.com, ou um subdomínio como go.example.com.",
+			"fullNameHint": "Digite um nome gratuito como seunome.{zone}, ou um domínio seu: example.com ou go.example.com.",
 			"fullHostname": "Hostname completo",
 			"addDomain": "Adicionar domínio",
-			"buyDomain": "Os links usam um domínio que você conecta, ou um compartilhado com você. <shop>Compre um domínio</shop> se precisar e depois adicione aqui.",
+			"buyDomain": "Os links usam um seunome.{zone} gratuito, um domínio que você conecta ou um compartilhado com você. <shop>Compre um domínio</shop> se quiser um seu e depois adicione-o aqui.",
 			"notCloudflare": "Se você não usa o Cloudflare",
-			"notCloudflareRecords": "Adicione o registro onde o DNS deste domínio é gerenciado e clique em Verificar DNS. Um subdomínio como go.example.com é um CNAME chamado go apontando para cname.vercel-dns.com. O próprio domínio, example.com, é um registro A chamado @ apontando para 76.76.21.21. Deixe sem proxy se esse provedor oferecer proxy.",
+			"notCloudflareRecords": "Configure um redirecionamento onde o DNS deste domínio é gerenciado e clique em Verificar DNS. Cada endereço do domínio deve redirecionar (302) para https://{forwardHost}/ seguido do domínio e do caminho, mantendo a query string: go.example.com/sale vai para https://{forwardHost}/go.example.com/sale.",
 			"notCloudflareOpen": "Abra as Configurações de DNS de um hostname para ver os registros exatos. Com o Cloudflare conectado, isso também envia os registros ao Cloudflare."
 		},
 		"links": {

@@ -26,7 +26,7 @@ import {
 } from "@/lib/short-links/social";
 
 import { ConfirmRemoveButton, RemovalUndoBar, useUndoableRemoval } from "./collaborator-removal";
-import { HIGHLEVEL_REFERRAL_URL } from "@/lib/ghl/referral";
+import { useSiteBrand } from "@/components/site/brand";
 
 type PixelProvider =
 	| "meta"
@@ -42,11 +42,6 @@ type PixelProvider =
 const DEVICE_NAMES = ["mobile", "tablet", "desktop", "agent"] as const;
 type DeviceName = (typeof DEVICE_NAMES)[number];
 
-const DOMAIN_SHOP_URL =
-	"https://namecheap.pxf.io/c/3933295/386170/5618?u=https%3A%2F%2Fwww.namecheap.com%2Fdomains%2Fregistration%2Fresults.aspx";
-const HIGHLEVEL_URL = HIGHLEVEL_REFERRAL_URL;
-const BEEHIIV_URL = "https://www.beehiiv.com?via=dd172d";
-const SPARKLOOP_URL = "https://dash.sparkloop.app/signup?aff=287a53f7";
 
 function ProductLink({ href, children }: { href: string; children: ReactNode }) {
 	return (
@@ -893,6 +888,12 @@ export function ShortLinksPanel({
 }) {
 	const t = useTranslations("shortLinks");
 	const tDomainError = useTranslations("appPages.domainErrors");
+	// Recommended sign-up links, set by the site's admins on /settings.
+	const siteLinks = useSiteBrand().links;
+	const DOMAIN_SHOP_URL = siteLinks.domainShop;
+	const HIGHLEVEL_URL = siteLinks.highlevel;
+	const BEEHIIV_URL = siteLinks.beehiiv;
+	const SPARKLOOP_URL = siteLinks.sparkloop;
 	const ready = true;
 	const [links, setLinks] = useState<LinkView[]>([]);
 	const [domains, setDomains] = useState<DomainRow[]>([]);

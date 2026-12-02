@@ -1,8 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-import TermsPage, { metadata } from "@/app/(marketing)/terms/page";
-import { headFromMetadata } from "@/compat/metadata";
+import { getLegalText, LegalPage, TITLES } from "@/screens/legal";
 
 export const Route = createFileRoute("/terms")({
-	head: () => headFromMetadata(metadata),
-	component: TermsPage,
+	loader: () => getLegalText({ data: "terms" }),
+	head: () => ({ meta: [{ title: TITLES.terms }] }),
+	component: Page,
 });
+
+function Page() {
+	const { custom } = Route.useLoaderData();
+	return <LegalPage kind="terms" custom={custom} />;
+}

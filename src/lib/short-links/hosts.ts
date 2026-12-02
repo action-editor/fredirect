@@ -1,9 +1,7 @@
 import {
 	dedicatedHostSet,
 	isKnownNonLinkHost,
-	isPlatformLinkHost,
 	normalizeHost,
-	platformGroupKey,
 } from "@/lib/short-links/rules";
 import { getServiceSupabase } from "@/lib/supabase/service";
 
@@ -19,13 +17,11 @@ export function singleSlugPath(pathname: string): boolean {
 
 /**
  * Group key for a public host, or null when this host is not a short-link host.
- * Known product hosts return null without a database query.
+ * The site's own hosts return null without a database query.
  */
 export async function linkGroupForHost(host: string): Promise<string | null> {
 	const normalized = normalizeHost(host);
 	if (!normalized || isKnownNonLinkHost(normalized)) return null;
-	const platform = platformGroupKey(normalized);
-	if (platform) return platform;
 	const hit = cache.get(normalized);
 	if (hit && hit.exp > Date.now()) return hit.groupKey;
 	let groupKey: string | null = null;
@@ -66,7 +62,6 @@ export async function customDomainBlock(
 		if (pathname === "/") return false;
 		return !singleSlugPath(pathname);
 	}
-	if (isPlatformLinkHost(normalized)) return false;
 	const group = await linkGroupForHost(normalized);
 	if (!group) return false;
 	if (pathname === "/") return false;

@@ -88,28 +88,8 @@ const PIXEL_ID: Record<PixelProvider, RegExp> = {
 	reddit: /^[A-Z0-9_]{4,30}$/i,
 };
 
-const PLATFORM_HOSTS = new Set([
-	"extensiblecontent.com",
-	"www.extensiblecontent.com",
-	"extendcontent.com",
-	"www.extendcontent.com",
-]);
-
 export function normalizeHost(host: string): string {
 	return host.replace(/:\d+$/, "").trim().toLowerCase().replace(/\.$/, "");
-}
-
-export function isPlatformLinkHost(host: string): boolean {
-	return PLATFORM_HOSTS.has(normalizeHost(host));
-}
-
-export function platformGroupKey(host: string): string | null {
-	const h = normalizeHost(host);
-	if (h === "extensiblecontent.com" || h === "www.extensiblecontent.com")
-		return "extensiblecontent.com";
-	if (h === "extendcontent.com" || h === "www.extendcontent.com")
-		return "extendcontent.com";
-	return null;
 }
 
 /** Hosts that must never query the short-link tables for a slug. */
@@ -118,12 +98,9 @@ export function isKnownNonLinkHost(host: string): boolean {
 	if (!h) return true;
 	if (h === "localhost" || h === "127.0.0.1" || h === "[::1]" || h === "::1")
 		return true;
-	if (h.endsWith(".vercel.app")) return true;
-	if (h.includes("contentrewardsai.com") || h.includes("contentrewardsapp.com"))
-		return true;
+	// AI Studio's preview address, and the site itself.
+	if (h.endsWith(".vibepreview.app")) return true;
 	if (h === SITE_DOMAIN || h === `www.${SITE_DOMAIN}`) return true;
-	if (h === "actioneditor.com" || h === "www.actioneditor.com") return true;
-	if (h.endsWith(".whop.com")) return true;
 	return false;
 }
 
@@ -343,6 +320,7 @@ export function cleanHostname(raw: unknown): string | null {
 	if (!/^[a-z0-9.-]+$/.test(host)) return null;
 	if (!host.includes(".")) return null;
 	if (isUnsafeFetchHost(host)) return null;
-	if (isPlatformLinkHost(host)) return null;
+	// The site itself cannot be added as a link domain.
+	if (host === SITE_DOMAIN || host === `www.${SITE_DOMAIN}`) return null;
 	return host;
 }

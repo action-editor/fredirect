@@ -1,6 +1,6 @@
 /**
- * `next/headers` on TanStack Start, for the length of the move off Next.js
- * (docs/plans/tanstack-start.md). Server only: it reads the request Start is
+ * `next/headers` on TanStack Start, for the length of the move off Next.js.
+ * Server only: it reads the request Start is
  * answering, so it works wherever Next's did (a server function, a server
  * route, anything they call).
  */

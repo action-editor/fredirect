@@ -27,7 +27,7 @@ async function readHeaders(
 			method: "GET",
 			redirect: "manual",
 			signal: controller.signal,
-			headers: { "User-Agent": "ExtensibleContentLinkCheck/1.0" },
+			headers: { "User-Agent": "fRedirectLinkCheck/1.0" },
 		});
 		if (res.status >= 300 && res.status < 400) {
 			const location = res.headers.get("location");
