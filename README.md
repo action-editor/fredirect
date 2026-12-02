@@ -60,7 +60,7 @@ AI Studio does not run migration files by itself. Ask its chat:
 
 > Run the SQL in `supabase/migrations/20261202170000_fredirect_schema.sql` and then `supabase/migrations/20261203090000_site_settings.sql` on Cloud, as written.
 
-When you pull a newer version of this repository later, check `supabase/migrations/` for files you have not run yet and ask the chat to run those the same way.
+When you pull a newer version of this repository later, check the list in [`supabase/migrations/README.md`](supabase/migrations/README.md) for files you have not run yet and ask the chat to run those the same way. The other `.sql` files in that folder are AI Studio's copies of SQL it ran for fredirect.com; don't run them.
 
 They create the tables with row-level security on and no public access: only the server reads and writes them.
 
