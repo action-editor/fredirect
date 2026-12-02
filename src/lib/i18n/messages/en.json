@@ -202,7 +202,7 @@
 		},
 		"token": {
 			"title": "API token",
-			"hint": "Send it as Authorization: Bearer to https://fredirect.com/api/v1/links. It belongs to this account on fredirect.com and Content Rewards AI.",
+			"hint": "Send it as Authorization: Bearer to https://fredirect.com/api/v1/links. It belongs to this account.",
 			"loadError": "Could not load the token",
 			"loadErrorStatus": "Could not load the token ({status})",
 			"createError": "Could not create a token",
@@ -430,7 +430,7 @@
 			"sparkloopScriptPlaceholder": "Paste the Settings → Script snippet",
 			"sparkloopRedirect": "Redirect already set in <sparkloop>SparkLoop</sparkloop>",
 			"styleThisPage": "Style this page",
-			"styleHint": "Set the fonts, colors, and sizes for the bonus page and for the opt-in form on this link. Choosing a Content Rewards AI brand guide copies its colors and fonts here. Changes you make after that stay on this page. An embedded <highlevel>HighLevel</highlevel> or <beehiiv>beehiiv</beehiiv> form keeps that form’s own design.",
+			"styleHint": "Set the fonts, colors, and sizes for the bonus page and for the opt-in form on this link. An embedded <highlevel>HighLevel</highlevel> or <beehiiv>beehiiv</beehiiv> form keeps that form’s own design.",
 			"startFromBrandGuide": "Start from a brand guide",
 			"chooseBrandGuide": "Choose a brand guide",
 			"noBrandGuides": "No brand guides yet",

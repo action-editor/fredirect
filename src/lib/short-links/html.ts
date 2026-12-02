@@ -137,12 +137,12 @@ ${socials}
     var item = el.getAttribute("data-item");
     var title = el.getAttribute("data-title") || "";
     if (item) {
-      fetch("https://www.extensiblecontent.com/api/v1/card-clicks", {
+      fetch("/api/v1/card-clicks", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ cid: cid, itemId: item }),
         keepalive: true,
-        mode: "cors"
+        mode: "same-origin"
       }).catch(function(){});
     }
     if (window.fbq) window.fbq("trackCustom", "BonusClick", { card: title });

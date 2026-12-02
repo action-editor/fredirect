@@ -55,7 +55,7 @@ import {
 } from "@/lib/short-links/webhooks";
 import { getServiceSupabase } from "@/lib/supabase/service";
 
-const POSTBACK_ORIGIN = "https://www.extensiblecontent.com";
+import { FREDIRECT_POSTBACK_ORIGIN as POSTBACK_ORIGIN } from "@/lib/sites/fredirect-host";
 const CREATE_LIMIT = 30;
 
 export type LinkItem = {

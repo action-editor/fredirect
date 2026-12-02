@@ -1,4 +1,4 @@
-const QR_ORIGIN = "https://www.extensiblecontent.com";
+import { FREDIRECT_POSTBACK_ORIGIN as QR_ORIGIN } from "@/lib/sites/fredirect-host";
 
 /** Address encoded in the code. Visits with src=qr are counted as QR scans. */
 export function qrTarget(publicUrl: string): string {
