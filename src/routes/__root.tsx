@@ -1,137 +1,126 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import {
-  Outlet,
-  Link,
-  createRootRouteWithContext,
-  useRouter,
-  HeadContent,
-  Scripts,
-} from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
-import { supabase } from "../integrations/supabase/client";
-
+import type { QueryClient } from "@tanstack/react-query";
+import { QueryClientProvider } from "@tanstack/react-query";
+import { createRootRouteWithContext, HeadContent, Outlet, Scripts, useRouter } from "@tanstack/react-router";
+import { createServerFn } from "@tanstack/react-start";
+import { type ReactNode, useEffect } from "react";
+import { IntlProvider, useTranslations } from "use-intl";
+import { getRequestIntl } from "@/compat/next-intl-server";
+import type { Locale } from "@/lib/i18n/locales";
+import { reportVibeError } from "@/lib/vibe-error-reporting";
 import appCss from "../styles.css?url";
-import { reportVibeError } from "../lib/vibe-error-reporting";
 
-function NotFoundComponent() {
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
-          </Link>
-        </div>
-      </div>
-    </div>
-  );
-}
+/** A language's messages: text, in groups by name. */
+type Messages = { [key: string]: string | Messages };
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
-  console.error(error);
-  const router = useRouter();
-  useEffect(() => {
-    reportVibeError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
-
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
-        </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <button
-            onClick={() => {
-              router.invalidate();
-              reset();
-            }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Try again
-          </button>
-          <a
-            href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          >
-            Go home
-          </a>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
-    meta: [
-      { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "AI Studio App" },
-      { name: "description", content: "AI Studio Generated Project" },
-      { name: "author", content: "AI Studio" },
-      { property: "og:title", content: "AI Studio App" },
-      { property: "og:description", content: "AI Studio Generated Project" },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [
-      {
-        rel: "stylesheet",
-        href: appCss,
-      },
-    ],
-  }),
-  shellComponent: RootShell,
-  component: RootComponent,
-  notFoundComponent: NotFoundComponent,
-  errorComponent: ErrorComponent,
+/** The reader's language and its messages (lib/i18n/request.ts). */
+const getRootData = createServerFn({ method: "GET" }).handler(async () => {
+	const { locale, messages } = await getRequestIntl();
+	return {
+		locale: locale as Locale,
+		messages: messages as Messages,
+		timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+	};
 });
 
-function RootShell({ children }: { children: ReactNode }) {
-  return (
-    <html lang="en">
-      <head>
-        <HeadContent />
-      </head>
-      <body>
-        {children}
-        <Scripts />
-      </body>
-    </html>
-  );
-}
+export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+	loader: () => getRootData(),
+	// The language does not change between pages of one visit.
+	staleTime: Number.POSITIVE_INFINITY,
+	head: () => ({
+		meta: [
+			{ charSet: "utf-8" },
+			{ name: "viewport", content: "width=device-width, initial-scale=1" },
+			{ title: "f(Redirect): short links you own" },
+			{
+				name: "description",
+				content: "Short links on your own domain, with click and conversion stats, bonus pages and Cloudflare DNS set up for you.",
+			},
+			{ property: "og:title", content: "f(Redirect)" },
+			{ property: "og:type", content: "website" },
+		],
+		links: [{ rel: "stylesheet", href: appCss }],
+	}),
+	component: RootComponent,
+	notFoundComponent: NotFound,
+	errorComponent: RootError,
+});
 
 function RootComponent() {
-  const { queryClient } = Route.useRouteContext();
-  const router = useRouter();
+	const { queryClient } = Route.useRouteContext();
+	const { locale, messages, timeZone } = Route.useLoaderData();
+	return (
+		<html lang={locale} className="dark">
+			<head>
+				<HeadContent />
+			</head>
+			<body className="antialiased">
+				<IntlProvider locale={locale} messages={messages} timeZone={timeZone}>
+					<QueryClientProvider client={queryClient}>
+						<Outlet />
+					</QueryClientProvider>
+				</IntlProvider>
+				<Scripts />
+			</body>
+		</html>
+	);
+}
 
-  useEffect(() => {
-    const { data } = supabase.auth.onAuthStateChange((event) => {
-      if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") {
-        return;
-      }
-      router.invalidate();
-      if (event !== "SIGNED_OUT") queryClient.invalidateQueries();
-    });
-    return () => data.subscription.unsubscribe();
-  }, [queryClient, router]);
+function NotFound() {
+	const t = useTranslations("appPages.fredirectApp");
+	return (
+		<main className="min-h-screen bg-gray-1 text-gray-12 flex items-center justify-center px-4">
+			<div className="max-w-md text-center">
+				<h1 className="text-8 font-bold">404</h1>
+				<p className="mt-2 text-gray-11">{t("notFound")}</p>
+				<a href="/" className="mt-6 inline-block text-sky-11 font-semibold">
+					{t("home")}
+				</a>
+			</div>
+		</main>
+	);
+}
 
-  return (
-    <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
-    </QueryClientProvider>
-  );
+/**
+ * The last boundary: the root's own data could not be read, or an error got
+ * past every page. A document of its own, with inline colours and English text,
+ * because neither the stylesheet nor the messages can be counted on here.
+ */
+function RootError({ error, reset }: { error: Error; reset: () => void }) {
+	const router = useRouter();
+	useEffect(() => {
+		console.error(error);
+		reportVibeError(error, { boundary: "tanstack_root_error_component" });
+	}, [error]);
+	return (
+		<html lang="en" style={{ backgroundColor: "#111", color: "#eee", colorScheme: "dark" }}>
+			<head>
+				<meta charSet="utf-8" />
+				<meta name="viewport" content="width=device-width, initial-scale=1" />
+				<title>Something went wrong</title>
+			</head>
+			<body style={{ margin: 0, fontFamily: "system-ui, sans-serif" }}>
+				<main style={{ minHeight: "100vh", display: "grid", placeItems: "center", padding: 16 }}>
+					<div style={{ textAlign: "center", maxWidth: 420 }}>
+						<h1 style={{ fontSize: 20 }}>This page didn't load</h1>
+						<p style={{ color: "#aaa" }}>Something went wrong on our end. Try again, or go back home.</p>
+						<p>
+							<button
+								type="button"
+								onClick={() => {
+									void router.invalidate();
+									reset();
+								}}
+							>
+								Try again
+							</button>{" "}
+							<a href="/" style={{ color: "#7cc7f5" }}>
+								Go home
+							</a>
+						</p>
+					</div>
+				</main>
+				<Scripts />
+			</body>
+		</html>
+	);
 }

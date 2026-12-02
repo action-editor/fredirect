@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>f(Redirect) — Short links, bonus pages, and postbacks</title>
+    <link rel="icon" href="/fredirect-mark.svg" type="image/svg+xml">
+    <meta name="description" content="Free short links on your domain. Redirect, fire pixels, or open a bonus page. The click’s query string stays on the destination, and the sale posts back to that visit.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #07090e;
+            --card: #141922;
+            --line: #2a3344;
+            --text: #f8fafc;
+            --muted: #d5deea;
+            --cyan: #7dd3fc;
+            --amber: #fcd34d;
+            --green: #86efac;
+        }
+        * { box-sizing: border-box; }
+        html, body { margin: 0; background: var(--bg); color: var(--text); }
+        body {
+            font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+            line-height: 1.55;
+            min-height: 100vh;
+        }
+        a { color: var(--cyan); }
+        a:hover { color: #e0f2fe; }
+        code, .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+        .wrap { width: min(1080px, calc(100% - 2rem)); margin: 0 auto; }
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            background: rgba(7, 9, 14, 0.94);
+            border-bottom: 1px solid var(--line);
+        }
+        .bar {
+            min-height: 4.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+        .brand { display: flex; align-items: center; gap: 0.75rem; color: var(--text); text-decoration: none; }
+        .mark {
+            height: 2.5rem;
+            padding: 0 0.65rem;
+            border-radius: 0.7rem;
+            display: inline-flex;
+            align-items: center;
+            background: #0c1220;
+            border: 1px solid #3d4d68;
+            font-family: "JetBrains Mono", ui-monospace, monospace;
+            font-weight: 700;
+            color: #fff;
+            white-space: nowrap;
+        }
+        .mark span { color: var(--cyan); }
+        .brand strong { display: block; font-size: 1.05rem; }
+        .brand small { display: block; color: var(--cyan); font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.75rem; }
+        nav { display: flex; gap: 1.1rem; align-items: center; }
+        nav a { color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+        nav a:hover { color: var(--cyan); }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.7rem 1rem;
+            border-radius: 0.75rem;
+            background: var(--cyan);
+            color: #041018;
+            font-weight: 800;
+            text-decoration: none;
+        }
+        .btn:hover { background: #e0f2fe; color: #041018; }
+        .btn.ghost {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--line);
+        }
+        .btn.ghost:hover { border-color: var(--cyan); color: var(--text); }
+        h1 { font-size: clamp(2.1rem, 5vw, 3.6rem); line-height: 1.12; letter-spacing: -0.03em; margin: 0.6rem 0 0; }
+        h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.2; margin: 0 0 0.6rem; }
+        h3 { margin: 0 0 0.4rem; font-size: 1.15rem; }
+        p { color: var(--muted); }
+        .hero { padding: 3.2rem 0 3rem; }
+        .nameplay {
+            position: relative;
+            margin: 0 0 1.6rem;
+            min-height: 3.2rem;
+            font-family: "JetBrains Mono", ui-monospace, monospace;
+            font-weight: 700;
+            font-size: clamp(1.7rem, 5.4vw, 3.5rem);
+            line-height: 1;
+            color: #f8fafc;
+            cursor: pointer;
+        }
+        .nameplay .still { margin: 0; font: inherit; color: inherit; }
+        .nameplay .still .paren { color: var(--cyan); }
+        .nameplay.is-live .still { display: none; }
+        .nameplay .live { position: relative; height: 1.15em; }
+        .nameplay .ch {
+            position: absolute;
+            top: 0;
+            left: 0;
+            line-height: 1;
+        }
+        .nameplay .ch.paren { color: var(--cyan); }
+        .nameplay .ch.drop { color: var(--amber); }
+        @media (prefers-reduced-motion: reduce) {
+            .nameplay { cursor: default; }
+            .nameplay .live { display: none !important; }
+            .nameplay.is-live .still { display: block; }
+        }
+        .kicker {
+            display: inline-block;
+            color: var(--amber);
+            font-family: "JetBrains Mono", ui-monospace, monospace;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+        .lede { font-size: 1.15rem; max-width: 42rem; }
+        .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+        section { padding: 3rem 0; }
+        .grid { display: grid; gap: 1rem; }
+        .grid.three { grid-template-columns: repeat(3, 1fr); }
+        .grid.two { grid-template-columns: 1fr 1fr; }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 1rem;
+            padding: 1.15rem 1.2rem;
+        }
+        .card p:last-child { margin-bottom: 0; }
+        .label { color: var(--cyan); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+        .grid > *, .split > *, .benefits > *, .steps > *, .card, pre { min-width: 0; }
+        pre {
+            margin: 0;
+            padding: 1rem;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            background: #0c1018;
+            border: 1px solid var(--line);
+            border-radius: 0.8rem;
+            color: #e8eef7;
+            font-size: 0.82rem;
+            line-height: 1.6;
+        }
+        ul { margin: 0.4rem 0 0; padding-left: 1.1rem; color: var(--muted); }
+        li + li { margin-top: 0.35rem; }
+        .split { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 1.5rem; align-items: start; }
+        .benefits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2.2rem; }
+        .benefits strong { display: block; color: var(--text); font-size: 1.05rem; margin-bottom: 0.25rem; }
+        .benefits p { margin: 0; }
+        .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem; }
+        .step-n {
+            font-family: "JetBrains Mono", ui-monospace, monospace;
+            color: var(--amber);
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+        .closer {
+            text-align: center;
+            background: #101820;
+            border: 1px solid var(--line);
+            border-radius: 1rem;
+            padding: 2.2rem 1.4rem;
+        }
+        .closer h2 { margin-bottom: 0.45rem; }
+        .closer .actions { justify-content: center; }
+        .stage {
+            margin-top: 1rem;
+            background: #0f1115;
+            border: 1px solid #27272a;
+            border-radius: 1rem;
+            padding: 1.25rem;
+        }
+        .stage-title { margin: 0 0 0.35rem; font-size: 1.5rem; color: #f4f4f5; }
+        .stage-intro { margin: 0; color: #d4d4d8; }
+        .stage-cards { display: flex; flex-direction: column; gap: 0.75rem; margin: 1rem 0; }
+        .offer-card {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 1rem;
+            border: 1px solid #27272a;
+            border-radius: 1rem;
+            background: #18181b;
+            color: inherit;
+            text-decoration: none;
+            font: inherit;
+            cursor: pointer;
+        }
+        button.offer-card { color: #f4f4f5; }
+        .offer-card strong { display: block; color: #f4f4f5; }
+        .offer-card span { display: block; margin-top: 0.35rem; color: #a1a1aa; }
+        .offer-card.is-on { border-color: var(--cyan); }
+        .stage-note { margin: 0 0 1rem; color: #a1a1aa; font-size: 0.85rem; }
+        .stage-frame {
+            position: relative;
+            height: min(70vh, 640px);
+            min-height: 420px;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            background: #18181b;
+        }
+        .stage-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 1.5rem 0 2rem;
+            color: var(--muted);
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+        }
+        footer a { color: var(--text); text-decoration: none; font-weight: 600; }
+        footer a:hover { color: var(--cyan); }
+        @media (max-width: 800px) {
+            nav .quiet { display: none; }
+            .grid.three, .grid.two, .split, .benefits, .steps { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="wrap bar">
+            <a class="brand" href="#top">
+                <div class="mark">f<span>(</span>r<span>)</span></div>
+                <div>
+                    <strong>f(Redirect)</strong>
+                    <small>fredirect.com</small>
+                </div>
+            </a>
+            <nav>
+                <a class="quiet" href="#visit">The click</a>
+                <a class="quiet" href="#routing">Devices</a>
+                <a class="quiet" href="#opt-in">Opt-in</a>
+                <a class="quiet" href="#postbacks">The sale</a>
+                <a class="quiet" href="#mcp">MCP</a>
+                <a class="quiet" href="/login?next=/app&amp;site=fredirect">Sign in</a>
+                <a class="btn" href="/signup?site=fredirect">Start free</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="top">
+        <div class="wrap hero">
+            <div class="nameplay" id="nameplay" aria-label="f(Redirect)" title="Play the name again">
+                <p class="still">f<span class="paren">(</span>Redirect<span class="paren">)</span></p>
+                <div class="live" id="name-live" hidden></div>
+            </div>
+            <span class="kicker">Free link redirection</span>
+            <h1>Short links that keep the click, then bring the sale back.</h1>
+            <p class="lede">Put the link on your domain. People go straight to the offer, pause long enough for your pixels, or land on a bonus page. The query string from the ad stays on the destination. When the network reports a sale, it matches that visit.</p>
+            <div class="actions">
+                <a class="btn" href="/signup?site=fredirect">Start free</a>
+                <a class="btn ghost" href="/login?next=/app&amp;site=fredirect">Sign in</a>
+            </div>
+            <div class="benefits">
+                <div>
+                    <strong>Your hostname</strong>
+                    <p>go.yourbrand.com</p>
+                </div>
+                <div>
+                    <strong>The ad parameters survive</strong>
+                    <p>utm tags, affiliate ids, and repeated keys are copied onto the offer.</p>
+                </div>
+                <div>
+                    <strong>The sale has a receipt</strong>
+                    <p>Each link has a postback URL and its own webhooks. The same transaction is stored once.</p>
+                </div>
+            </div>
+        </div>
+
+        <section id="visit">
+            <div class="wrap">
+                <h2>Choose what the visitor sees</h2>
+                <p>A plain redirect does not stop on an interstitial. Add pixels or a bonus page only when you want that stop.</p>
+                <div class="grid three" style="margin-top:1rem">
+                    <article class="card">
+                        <div class="label">Redirect</div>
+                        <h3>302 to the destination</h3>
+                        <p>No pixels means a direct 302. The browser lands on the offer with the click’s parameters already on the URL. A disabled, blocked, or expired link stops on a short unavailable page.</p>
+                    </article>
+                    <article class="card">
+                        <div class="label">Pixels</div>
+                        <h3>A bridge, then continue</h3>
+                        <p>Add a pixel and the visit pauses on a bridge page, fires it, then continues. Meta, GA4, Google Ads, TikTok, LinkedIn, X, Pinterest, Snapchat, and Reddit.</p>
+                    </article>
+                    <article class="card">
+                        <div class="label">Bonus page</div>
+                        <h3>Cards, then the offer</h3>
+                        <p>Show a title, intro, share image, up to eight cards, and a disclosure before the offer. A card opens in a frame, in this page, or in a new tab. If a site refuses to be framed, “This page” still lets that site set cookies. Style the page with fonts, colors, background, text color, and sizes, or start from a brand guide in Content Rewards AI. That look also covers the opt-in form on the link. An embedded <a href="https://www.gohighlevel.com/?fp_ref=actioneditor" target="_blank" rel="noopener noreferrer">HighLevel</a> or <a href="https://www.beehiiv.com?via=dd172d" target="_blank" rel="noopener noreferrer">beehiiv</a> form keeps that form’s own design.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="cards">
+            <div class="wrap">
+                <h2>What the cards look like</h2>
+                <p>A bonus page is the title, a stack of cards, and a frame. The framed sites load with the page. Clicking a card reveals that one.</p>
+                <div class="stage">
+                    <h3 class="stage-title">Your offer</h3>
+                    <p class="stage-intro">Three cards. The first opens the site in the frame. The second is only text. The third leaves this page.</p>
+                    <div class="stage-cards">
+                        <button type="button" class="offer-card is-on" id="frame-card" data-frame="https://www.actioneditor.com/">
+                            <strong>Action Editor</strong>
+                            <span>Opens in the frame</span>
+                        </button>
+                        <article class="offer-card">
+                            <strong>What you get</strong>
+                            <span>A text card. No link, just the details you want on the page.</span>
+                        </article>
+                        <a class="offer-card" href="https://www.actioneditor.com/" target="_blank" rel="noopener noreferrer">
+                            <strong>Open the full site</strong>
+                            <span>This card leaves the page in a new tab.</span>
+                        </a>
+                    </div>
+                    <p class="stage-note">Example disclosure. The frame is actioneditor.com.</p>
+                    <div class="stage-frame">
+                        <iframe id="offer-frame" src="https://www.actioneditor.com/" title="Action Editor"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="query">
+            <div class="wrap split">
+                <div>
+                    <h2>Nothing from the ad gets dropped</h2>
+                    <p>Every parameter on the short link is copied onto the destination. If the offer already has that key, the click replaces it. Repeated keys stay repeated. The hash stays at the end. <code>ec_cid</code> is added so this visit can be matched later.</p>
+                    <ul>
+                        <li>Ask for a password before the visit counts.</li>
+                        <li>Every link has a QR code. Download it, and scans open the link with <code>?src=qr</code> and are stored as their own visits.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="label">Example</div>
+                    <pre>Saved
+https://partner.example/offer?aff_id=9920&amp;discount=spring#checkout
+
+Click
+https://go.example/summer-deal?utm_source=meta&amp;discount=80OFF&amp;ref=1&amp;ref=2
+
+Destination
+https://partner.example/offer?aff_id=9920&amp;discount=80OFF&amp;utm_source=meta&amp;ref=1&amp;ref=2&amp;ec_cid=…#checkout</pre>
+                </div>
+            </div>
+        </section>
+
+        <section id="routing">
+            <div class="wrap">
+                <h2>A different place for each device, and an end to the visit</h2>
+                <p>Mobile, tablet, desktop, and agents can each go to their own address. Leave a device unset and it uses the main destination.</p>
+                <div class="grid two" style="margin-top:1rem">
+                    <article class="card">
+                        <div class="label">After the first visit</div>
+                        <h3>Hours, days, weeks, or months</h3>
+                        <p>The clock starts the first time that person opens the link on that device. Until it runs out, they keep landing on the same address. After that, later visits go to the address you set for when the link expires.</p>
+                    </article>
+                    <article class="card">
+                        <div class="label">On a date</div>
+                        <h3>A set day and time</h3>
+                        <p>Turn the link off at a date and time. That can cover every device, or only one of them. After it expires, traffic can go to a second address.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="opt-in">
+            <div class="wrap">
+                <p>Disclosure: Some of the links on this page are affiliate links. This means that, at zero cost to you, I will earn an affiliate commission if you click through and finalize a purchase.</p>
+                <h2>Ask for an email before they reach the offer</h2>
+                <p>Collect an email before the offer. Connect a <a href="https://www.gohighlevel.com/?fp_ref=actioneditor" target="_blank" rel="noopener noreferrer">HighLevel</a> account, or paste a <a href="https://www.beehiiv.com?via=dd172d" target="_blank" rel="noopener noreferrer">beehiiv</a> API key, and the form lists the fields already saved on that sub-account or publication. You choose which ones to ask. Email is always included. The person is added in <a href="https://www.gohighlevel.com/?fp_ref=actioneditor" target="_blank" rel="noopener noreferrer">HighLevel</a> or <a href="https://www.beehiiv.com?via=dd172d" target="_blank" rel="noopener noreferrer">beehiiv</a> after the signup is accepted. Ad utm tags on the visit are passed through with them. Each subscriber is tagged <code>fredirect</code> and <code>fredirect-</code> plus the link they came through.</p>
+                <div class="grid two" style="margin-top:1rem">
+                    <article class="card">
+                        <div class="label"><a href="https://www.gohighlevel.com/?fp_ref=actioneditor" target="_blank" rel="noopener noreferrer">HighLevel</a></div>
+                        <h3>The contact lands in your CRM</h3>
+                        <p><a href="https://www.gohighlevel.com/?fp_ref=actioneditor" target="_blank" rel="noopener noreferrer">HighLevel</a> keeps the pipeline, email, text, calendar, and automations with the person who just opted in. Connect the account, or paste a private integration token and sub-account id. The fields already saved there are the ones you can ask for: first name, last name, phone, and custom fields. A signup on a link adds them to that sub-account, or you can embed a page you already use there, and they are tagged with that link so the follow-up knows where they came from.</p>
+                        <p><a href="https://www.gohighlevel.com/?fp_ref=actioneditor" target="_blank" rel="noopener noreferrer">Start with HighLevel</a></p>
+                    </article>
+                    <article class="card">
+                        <div class="label"><a href="https://www.beehiiv.com?via=dd172d" target="_blank" rel="noopener noreferrer">beehiiv</a></div>
+                        <h3>A newsletter on your own domain</h3>
+                        <p>A free <a href="https://www.beehiiv.com?via=dd172d" target="_blank" rel="noopener noreferrer">beehiiv</a> account includes the ability to use a <a href="https://namecheap.pxf.io/c/3933295/386170/5618?u=https%3A%2F%2Fwww.namecheap.com%2Fdomains%2Fregistration%2Fresults.aspx" target="_blank" rel="noopener noreferrer">custom domain</a> for your email newsletter and send to up to 2,500 subscribers. You bring the domain. Paste an API key and the custom fields already saved on that publication are the ones you can ask for. The form adds them to the publication you connect, or you can embed the <a href="https://www.beehiiv.com?via=dd172d" target="_blank" rel="noopener noreferrer">beehiiv</a> subscribe page. Their thank-you page still runs, the f(Redirect) destination opens after they subscribe, and they are tagged with the link they came through.</p>
+                        <p><a href="https://www.beehiiv.com?via=dd172d" target="_blank" rel="noopener noreferrer">Start with beehiiv</a></p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="social">
+            <div class="wrap split">
+                <div>
+                    <h2>Social links on the bonus page</h2>
+                    <p>Put your profiles above the offer. Show platform logos, logos with the account name, or the account image with the name.</p>
+                </div>
+                <article class="card">
+                    <div class="label">Profiles</div>
+                    <p>YouTube, Facebook, Instagram, TikTok, Snapchat, Pinterest, LinkedIn, Google Business, Reddit, Quora, X, Threads, WhatsApp, Telegram, Discord, Twitch, and a website.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="postbacks">
+            <div class="wrap grid two">
+                <article class="card">
+                    <div class="label">Postback</div>
+                    <h2>The sale is tied to the click</h2>
+                    <p>Paste the link’s postback URL into the network. It calls that URL with <code>GET</code> or <code>POST</code>: <code>cid</code> is the <code>ec_cid</code> from the visit, plus <code>amount</code>, <code>currency</code>, and <code>txid</code>. The same <code>txid</code> on that link is stored once, and the sale shows on the link.</p>
+                    <p>Each link also has webhooks. On that link, paste an https address for all traffic, for one device, for a subscription, or for conversions. A click, a signup, or a sale POSTs JSON there, with the click id, device, country, and IP address. A subscription also includes the fields they entered, so Zapier, Make, <a href="https://www.gohighlevel.com/?fp_ref=actioneditor" target="_blank" rel="noopener noreferrer">HighLevel</a>, or your own app can start from that visit.</p>
+                    <pre>https://fredirect.com/api/v1/postbacks/&lt;token&gt;?cid=&lt;ec_cid&gt;&amp;amount=48&amp;currency=USD&amp;txid=TX_908212</pre>
+                </article>
+                <article class="card">
+                    <div class="label">Bonus cards</div>
+                    <h3>Up to eight frames, loaded with the page</h3>
+                    <p>A card can be text or a link. A link can include a title, body, image, and video. Frame targets are loaded when the visitor arrives, up to eight URLs, and a click reveals that frame and records the card click. “This page” and “New tab” navigate instead of using the frame.</p>
+                    <p>A click on a card is stored with that visit, so you can see which card people opened.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="domains">
+            <div class="wrap split">
+                <div>
+                    <h2>Live on a domain you own</h2>
+                    <p>Add an apex or a subdomain. Connect Cloudflare in the portal and those records are published for you. You can also add them at your DNS host, then check DNS. The hostname serves links once that check passes. The slug is 2–40 letters, numbers, or hyphens, or leave it empty and the hostname itself is the link. The destination starts with <code>http://</code> or <code>https://</code>.</p>
+                </div>
+                <article class="card">
+                    <div class="label">Start</div>
+                    <div class="steps" style="grid-template-columns: 1fr">
+                        <div>
+                            <div class="step-n">01</div>
+                            <h3>Create the account</h3>
+                            <p>Start free. An email or Google sign-in is the whole signup.</p>
+                        </div>
+                        <div>
+                            <div class="step-n">02</div>
+                            <h3>Add the domain</h3>
+                            <p>Enter the hostname. Connect Cloudflare and the records are published, then check DNS.</p>
+                        </div>
+                        <div>
+                            <div class="step-n">03</div>
+                            <h3>Make the link</h3>
+                            <p>Set the destination. Share it. Put the postback URL in the network.</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="mcp">
+            <div class="wrap split">
+                <div>
+                    <h2>Edit the links from Claude, ChatGPT, or Gemini</h2>
+                    <p>Under API in the portal, create a token. The connector address already includes the key. Paste it into Claude, ChatGPT, or Gemini.</p>
+                    <p>A f(Redirect) account can create and edit links from there, including a different address per device, an expiry, and a second address after it expires. A Content Rewards AI account can do that and the rest of the product.</p>
+                </div>
+                <article class="card">
+                    <div class="label">Connector</div>
+                    <pre>https://www.actioneditor.com/api/mcp?key=&lt;your token&gt;</pre>
+                </article>
+            </div>
+        </section>
+
+        <section>
+            <div class="wrap">
+                <div class="closer">
+                    <span class="kicker">Free</span>
+                    <h2>Make the first link today.</h2>
+                    <p>Sign up, add a domain, and send traffic. The click keeps its parameters. The sale posts back to that visit.</p>
+                    <div class="actions">
+                        <a class="btn" href="/signup?site=fredirect">Start free</a>
+                        <a class="btn ghost" href="/login?next=/app&amp;site=fredirect">Sign in</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="wrap">
+        <footer>
+            <div>f(Redirect) · fredirect.com</div>
+            <div>
+                <a href="/signup?site=fredirect">Start free</a>
+                <a href="/terms" style="margin-left:1rem">Terms</a>
+            </div>
+        </footer>
+    </div>
+    <script>
+        (function () {
+            const card = document.getElementById("frame-card");
+            const frame = document.getElementById("offer-frame");
+            if (card && frame) {
+                card.addEventListener("click", function () {
+                    card.classList.add("is-on");
+                    const src = card.getAttribute("data-frame");
+                    if (src && frame.getAttribute("src") !== src) frame.setAttribute("src", src);
+                    frame.parentElement.scrollIntoView({ behavior: "smooth", block: "nearest" });
+                });
+            }
+        })();
+    </script>
+    <script>
+        (function () {
+            const root = document.getElementById("nameplay");
+            const live = document.getElementById("name-live");
+            if (!root || !live) return;
+            const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            if (reduce) return;
+
+            const specs = [
+                { id: "F", glyph: "F", kind: "keep" },
+                { id: "fr", glyph: "r", kind: "merge", onto: "rr" },
+                { id: "fe", glyph: "e", kind: "merge", onto: "re" },
+                { id: "lp", glyph: "(", kind: "open" },
+                { id: "ee", glyph: "e", kind: "drop" },
+                { id: "rp", glyph: ")", kind: "close" },
+                { id: "gap", glyph: "", kind: "gap" },
+                { id: "rr", glyph: "r", kind: "word" },
+                { id: "re", glyph: "e", kind: "word" },
+                { id: "d", glyph: "d", kind: "word" },
+                { id: "i", glyph: "i", kind: "word" },
+                { id: "r2", glyph: "r", kind: "word" },
+                { id: "e2", glyph: "e", kind: "word" },
+                { id: "c", glyph: "c", kind: "word" },
+                { id: "t", glyph: "t", kind: "word" },
+            ];
+            const byId = new Map();
+            for (const spec of specs) {
+                const el = document.createElement("span");
+                el.dataset.id = spec.id;
+                el.dataset.glyph = spec.glyph;
+                el.textContent = spec.glyph;
+                if (spec.kind === "gap") {
+                    el.className = "gap";
+                    el.style.display = "inline-block";
+                    el.style.width = "0.7em";
+                    el.setAttribute("aria-hidden", "true");
+                } else {
+                    el.className = "ch" + (spec.kind === "open" || spec.kind === "close" ? " paren" : spec.kind === "drop" ? " drop" : "");
+                }
+                el.style.position = "static";
+                live.appendChild(el);
+                byId.set(spec.id, el);
+            }
+
+            live.hidden = false;
+            root.classList.add("is-live");
+
+            function measureEnd() {
+                const row = document.createElement("div");
+                row.style.position = "absolute";
+                row.style.visibility = "hidden";
+                row.style.whiteSpace = "nowrap";
+                row.style.font = "inherit";
+                const chars = [..."f(Redirect)"].map((ch) => {
+                    const span = document.createElement("span");
+                    span.textContent = ch;
+                    row.appendChild(span);
+                    return span;
+                });
+                live.appendChild(row);
+                const base = row.getBoundingClientRect().left;
+                const pos = chars.map((span) => span.getBoundingClientRect().left - base);
+                row.remove();
+                return pos;
+            }
+
+            let finishTimer = 0;
+            function play() {
+                window.clearTimeout(finishTimer);
+                live.hidden = false;
+                root.classList.add("is-live");
+                const gap = byId.get("gap");
+                for (const spec of specs) {
+                    const el = byId.get(spec.id);
+                    el.getAnimations().forEach((anim) => anim.cancel());
+                    el.style.position = "static";
+                    el.style.left = "";
+                    el.style.top = "";
+                    el.style.opacity = "";
+                    el.style.transform = "";
+                    if (spec.kind !== "gap") el.textContent = spec.glyph;
+                }
+                gap.style.display = "inline-block";
+                live.style.height = "";
+
+                const origin = live.getBoundingClientRect();
+                const start = new Map();
+                for (const spec of specs) {
+                    if (spec.kind === "gap") continue;
+                    const rect = byId.get(spec.id).getBoundingClientRect();
+                    start.set(spec.id, { x: rect.left - origin.left, y: rect.top - origin.top });
+                }
+                const gapW = gap.getBoundingClientRect().width;
+                const end = measureEnd();
+                const endOf = {
+                    F: end[0],
+                    lp: end[1],
+                    rr: end[2],
+                    re: end[3],
+                    d: end[4],
+                    i: end[5],
+                    r2: end[6],
+                    e2: end[7],
+                    c: end[8],
+                    t: end[9],
+                    rp: end[10],
+                };
+                const height = byId.get("F").getBoundingClientRect().height;
+                live.style.height = height + "px";
+                gap.style.display = "none";
+                for (const spec of specs) {
+                    if (spec.kind === "gap") continue;
+                    const el = byId.get(spec.id);
+                    const at = start.get(spec.id);
+                    el.style.position = "absolute";
+                    el.style.left = at.x + "px";
+                    el.style.top = "0px";
+                }
+
+                const duration = 2800;
+                const ease = "cubic-bezier(.22,.8,.24,1)";
+                const wordIds = ["rr", "re", "d", "i", "r2", "e2", "c", "t"];
+                for (const id of wordIds) {
+                    const from = start.get(id).x;
+                    const beside = from - gapW;
+                    const finalX = endOf[id] - from;
+                    byId.get(id).animate(
+                        [
+                            { transform: "translateX(0px)", offset: 0 },
+                            { transform: "translateX(0px)", offset: 0.22 },
+                            { transform: `translateX(${beside - from}px)`, offset: 0.46, easing: ease },
+                            { transform: `translateX(${beside - from}px)`, offset: 0.58 },
+                            { transform: `translateX(${finalX}px)`, offset: 1, easing: ease },
+                        ],
+                        { duration, fill: "forwards" },
+                    );
+                }
+
+                for (const spec of specs.filter((row) => row.kind === "merge")) {
+                    const from = start.get(spec.id).x;
+                    const target = endOf[spec.onto] - from;
+                    const anim = byId.get(spec.id).animate(
+                        [
+                            { transform: "translateX(0px)", opacity: 1, offset: 0 },
+                            { transform: "translateX(0px)", opacity: 1, offset: 0.46 },
+                            { transform: `translateX(${target}px)`, opacity: 0, offset: 0.86, easing: ease },
+                            { transform: `translateX(${target}px)`, opacity: 0, offset: 1 },
+                        ],
+                        { duration, fill: "forwards" },
+                    );
+                    anim.onfinish = () => {
+                        byId.get(spec.id).style.visibility = "hidden";
+                    };
+                }
+
+                const openFrom = start.get("lp").x;
+                const closeFrom = start.get("rp").x;
+                byId.get("lp").animate(
+                    [
+                        { transform: "translateX(0px)", offset: 0 },
+                        { transform: "translateX(0px)", offset: 0.46 },
+                        { transform: `translateX(${endOf.lp - openFrom}px)`, offset: 1, easing: ease },
+                    ],
+                    { duration, fill: "forwards" },
+                );
+                byId.get("rp").animate(
+                    [
+                        { transform: "translateX(0px)", offset: 0 },
+                        { transform: "translateX(0px)", offset: 0.46 },
+                        { transform: `translateX(${endOf.rp - closeFrom}px)`, offset: 1, easing: ease },
+                    ],
+                    { duration, fill: "forwards" },
+                );
+
+                byId.get("ee").animate(
+                    [
+                        { transform: "translate(0, 0)", opacity: 1, offset: 0 },
+                        { transform: "translate(0, 0)", opacity: 1, offset: 0.42 },
+                        { transform: "translate(0, 0.85em)", opacity: 0, offset: 0.68, easing: ease },
+                        { transform: "translate(0, 0.85em)", opacity: 0, offset: 1 },
+                    ],
+                    { duration, fill: "forwards" },
+                );
+
+                const lead = byId.get("F");
+                const head = byId.get("rr");
+                finishTimer = window.setTimeout(() => {
+                    lead.textContent = "f";
+                    head.textContent = "R";
+                }, duration - 40);
+            }
+
+            const start = () => {
+                if (document.fonts && document.fonts.ready) {
+                    document.fonts.ready.then(play);
+                } else {
+                    play();
+                }
+            };
+            root.addEventListener("click", () => {
+                for (const spec of specs) {
+                    const el = byId.get(spec.id);
+                    if (spec.kind !== "gap") el.style.visibility = "";
+                }
+                play();
+            });
+            start();
+        })();
+    </script>
+</body>
+</html>

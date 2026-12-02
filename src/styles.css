@@ -1,144 +1,170 @@
-@import "tailwindcss" source(none);
-@source "../src";
-@import "tw-animate-css";
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./";
+@import "./styles/theme/colors.css" layer(theme_tokens);
+@import "./styles/theme/tokens.css" layer(theme_tokens);
+@import "./styles/theme/tailwind.css";
+@import "./styles/theme/marketing.css";
+@custom-variant dark (&:where(.dark, .dark *));
 
-@custom-variant dark (&:is(.dark *));
+body {
+	background: var(--color-page-background);
+	color: var(--gray-12);
+	/*
+	 * The base text size, scaled by the Text size setting. Pages set it again on
+	 * .app-theme; this one reaches what is portalled to <body> outside it (the
+	 * tours, overlays), which otherwise took the browser's unscaled 16px. On
+	 * <body>, not <html>, so rem units stay 16px.
+	 */
+	font-size: var(--font-size-3);
+	/* The app font (app/theme/tokens.css), so panels portalled to <body> match the page. */
+	font-family: var(--font-ui);
+}
 
 /*
- * Design system definition.
+ * ─── Editor colour tokens (--or-*) ─────────────────────────────
  *
- * The @theme inline block maps CSS custom properties to Tailwind utility
- * classes (e.g. --color-primary -> bg-primary, text-primary).
+ * The video editor's panels use these (bg-background, text-text-primary …,
+ * declared in app/theme/tailwind.css). They point at the theme's colours:
+ * grays from the Radix gray scale (app/theme/colors.css), red from red, and
+ * the green brand colour from --brand in app/theme/tokens.css. Change those
+ * to restyle the editor; nothing here holds a colour of its own.
  *
- * The :root and .dark blocks define the actual color values using oklch.
- * All colors MUST use oklch format.
+ * The same values go on every Radix portal container (Dialog, ContextMenu,
+ * Tooltip, Select, DropdownMenu, Popover render into <body>, outside
+ * .openreel-editor), so floating UI keeps the editor's colours.
  *
- * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
- * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ * Light and dark differ only in which gray step plays which part: in the
+ * dark theme a raised surface is lighter than the page, in the light theme
+ * it is white.
  */
 
-@theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-ring-offset-background: var(--background);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+/* ── Light mode ─────────────────────────────────────────────── */
+.openreel-editor,
+[data-radix-popper-content-wrapper],
+[data-radix-portal],
+[role="dialog"][data-state],
+.fixed[data-state="open"],
+div[data-radix-menu-content],
+div[data-radix-context-menu-content-wrapper] {
+	color-scheme: light;
+	--or-bg: var(--gray-2);
+	--or-bg-secondary: var(--gray-3);
+	--or-bg-tertiary: var(--gray-4);
+	--or-bg-elevated: var(--gray-1);
+	--or-secondary: var(--gray-4);
+	--or-muted: var(--gray-3);
+	--or-card: var(--gray-1);
+	--or-popover: var(--gray-1);
+	--or-accent: var(--gray-3);
+	--or-text-primary: var(--gray-12);
+	--or-text-secondary: var(--gray-11);
+	--or-text-muted: var(--gray-11);
+	--or-primary: var(--brand);
+	--or-primary-fg: var(--brand-contrast);
+	--or-secondary-fg: var(--gray-12);
+	--or-muted-fg: var(--gray-11);
+	--or-destructive: var(--red-9);
+	--or-destructive-fg: var(--on-solid);
+	--or-border: var(--gray-6);
+	--or-input: var(--gray-6);
+	--or-ring: var(--brand);
+	--or-card-fg: var(--gray-12);
+	--or-popover-fg: var(--gray-12);
+	--or-accent-fg: var(--gray-12);
 }
 
-:root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+/* ── Dark mode ──────────────────────────────────────────────── */
+.dark .openreel-editor,
+.dark [data-radix-popper-content-wrapper],
+.dark [data-radix-portal],
+.dark [role="dialog"][data-state],
+.dark .fixed[data-state="open"],
+.dark div[data-radix-menu-content],
+.dark div[data-radix-context-menu-content-wrapper] {
+	color-scheme: dark;
+	--or-bg: var(--gray-1);
+	--or-bg-secondary: var(--gray-2);
+	--or-bg-tertiary: var(--gray-4);
+	--or-bg-elevated: var(--gray-5);
+	--or-secondary: var(--gray-4);
+	--or-muted: var(--gray-4);
+	--or-card: var(--gray-2);
+	--or-popover: var(--gray-2);
+	--or-accent: var(--gray-4);
+	--or-text-primary: var(--gray-12);
+	--or-text-secondary: var(--gray-11);
+	--or-text-muted: var(--gray-11);
+	--or-primary: var(--brand);
+	--or-primary-fg: var(--brand-contrast);
+	--or-secondary-fg: var(--gray-12);
+	--or-muted-fg: var(--gray-11);
+	--or-destructive: var(--red-9);
+	--or-destructive-fg: var(--on-solid);
+	--or-border: var(--gray-6);
+	--or-input: var(--gray-6);
+	--or-ring: var(--brand);
+	--or-card-fg: var(--gray-12);
+	--or-popover-fg: var(--gray-12);
+	--or-accent-fg: var(--gray-12);
 }
 
-.dark {
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+/*
+ * Custom scrollbar styles for the OpenReel editor. The thumb colours are
+ * --scrollbar-thumb and --scrollbar-thumb-hover (app/theme/tokens.css),
+ * translucent grays that turn with the light and dark theme.
+ */
+.openreel-editor ::-webkit-scrollbar {
+	width: 8px;
+	height: 8px;
 }
 
-@layer base {
-  * {
-    border-color: var(--color-border);
-  }
+.openreel-editor ::-webkit-scrollbar-track {
+	background: transparent;
+}
 
-  body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
-  }
+.openreel-editor ::-webkit-scrollbar-thumb {
+	background: var(--scrollbar-thumb);
+	border-radius: var(--radius-2);
+	border: 2px solid transparent;
+	background-clip: padding-box;
+}
+
+.openreel-editor ::-webkit-scrollbar-thumb:hover {
+	background: var(--scrollbar-thumb-hover);
+	border: 2px solid transparent;
+	background-clip: padding-box;
+}
+
+.openreel-editor ::-webkit-scrollbar-corner {
+	background: transparent;
+}
+
+/* Firefox scrollbar styling */
+.openreel-editor * {
+	scrollbar-width: thin;
+	scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+/* A scroll area that draws its own arrows or fade instead of a scrollbar.
+   Unlayered and scoped like the rule above, which it has to override. */
+.openreel-editor .scrollbar-none {
+	scrollbar-width: none;
+}
+
+.openreel-editor .scrollbar-none::-webkit-scrollbar {
+	display: none;
+}
+
+/*
+ * iOS zooms the page when a focused field is under 16px, which looks like a
+ * reload and dismisses dialogs. Keep modal fields at 16px on phones.
+ */
+@media (max-width: 640px) {
+	[role="dialog"] input,
+	[role="dialog"] select,
+	[role="dialog"] textarea {
+		font-size: 16px;
+	}
 }

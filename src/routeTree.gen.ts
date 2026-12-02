@@ -10,75 +10,619 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as SlugRouteImport } from './routes/$slug'
-import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
-import { Route as AuthRouteImport } from './routes/auth'
-import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AppRouteImport } from './routes/app'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as SignupRouteImport } from './routes/signup'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as SlugIndexRouteImport } from './routes/$slug/index'
+import { Route as ApiAffiliateLinksIndexRouteImport } from './routes/api/affiliate-links/index'
+import { Route as ApiApiKeysIndexRouteImport } from './routes/api/api-keys/index'
+import { Route as InviteCloudflareTokenRouteImport } from './routes/invite/cloudflare/$token'
+import { Route as InviteDomainTokenRouteImport } from './routes/invite/domain/$token'
+import { Route as InviteLinkTokenRouteImport } from './routes/invite/link/$token'
+import { Route as InviteZoneTokenRouteImport } from './routes/invite/zone/$token'
+import { Route as ApiAffiliateLinksIdIndexRouteImport } from './routes/api/affiliate-links/$id/index'
+import { Route as ApiAuthCallbackIndexRouteImport } from './routes/api/auth/callback/index'
+import { Route as ApiAuthCloudflareIndexRouteImport } from './routes/api/auth/cloudflare/index'
+import { Route as ApiAuthLogoutIndexRouteImport } from './routes/api/auth/logout/index'
+import { Route as ApiAuthPasswordIndexRouteImport } from './routes/api/auth/password/index'
+import { Route as ApiV1AccessIndexRouteImport } from './routes/api/v1/access/index'
+import { Route as ApiV1AudienceIndexRouteImport } from './routes/api/v1/audience/index'
+import { Route as ApiV1CardClicksIndexRouteImport } from './routes/api/v1/card-clicks/index'
+import { Route as ApiV1CloudflareIndexRouteImport } from './routes/api/v1/cloudflare/index'
+import { Route as ApiV1DomainsIndexRouteImport } from './routes/api/v1/domains/index'
+import { Route as ApiV1LinksIndexRouteImport } from './routes/api/v1/links/index'
+import { Route as ApiV1ProgramsIndexRouteImport } from './routes/api/v1/programs/index'
+import { Route as ApiAuthCloudflareCallbackIndexRouteImport } from './routes/api/auth/cloudflare/callback/index'
+import { Route as ApiAuthOtpSendIndexRouteImport } from './routes/api/auth/otp/send/index'
+import { Route as ApiAuthOtpVerifyIndexRouteImport } from './routes/api/auth/otp/verify/index'
+import { Route as ApiAuthPasswordSetIndexRouteImport } from './routes/api/auth/password/set/index'
+import { Route as ApiV1CloudflareInvitesIndexRouteImport } from './routes/api/v1/cloudflare/invites/index'
+import { Route as ApiV1CloudflareSharesIndexRouteImport } from './routes/api/v1/cloudflare/shares/index'
+import { Route as ApiV1DomainsIdIndexRouteImport } from './routes/api/v1/domains/$id/index'
+import { Route as ApiV1LinksIdIndexRouteImport } from './routes/api/v1/links/$id/index'
+import { Route as ApiV1LinksFrameCheckIndexRouteImport } from './routes/api/v1/links/frame-check/index'
+import { Route as ApiV1PostbacksTokenIndexRouteImport } from './routes/api/v1/postbacks/$token/index'
+import { Route as ApiV1QrIdIndexRouteImport } from './routes/api/v1/qr/$id/index'
+import { Route as ApiV1ZonesInvitesIndexRouteImport } from './routes/api/v1/zones/invites/index'
+import { Route as ApiV1ZonesSharesIndexRouteImport } from './routes/api/v1/zones/shares/index'
+import { Route as ApiV1DomainsIdDnsIndexRouteImport } from './routes/api/v1/domains/$id/dns/index'
+import { Route as ApiV1DomainsIdInvitesIndexRouteImport } from './routes/api/v1/domains/$id/invites/index'
+import { Route as ApiV1DomainsIdSharesIndexRouteImport } from './routes/api/v1/domains/$id/shares/index'
+import { Route as ApiV1DomainsIdVerifyIndexRouteImport } from './routes/api/v1/domains/$id/verify/index'
+import { Route as ApiV1LinksIdInvitesIndexRouteImport } from './routes/api/v1/links/$id/invites/index'
+import { Route as ApiV1LinksIdSharesIndexRouteImport } from './routes/api/v1/links/$id/shares/index'
+import { Route as ApiV1LinksIdStatsIndexRouteImport } from './routes/api/v1/links/$id/stats/index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SlugRoute = SlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
+const AppRoute = AppRouteImport.update({
+  id: '/app',
+  path: '/app',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
-  id: '/_authenticated',
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthRoute = AuthRouteImport.update({
-  id: '/auth',
-  path: '/auth',
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => AuthenticatedRouteRoute,
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SlugIndexRoute = SlugIndexRouteImport.update({
+  id: '/$slug/',
+  path: '/$slug/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAffiliateLinksIndexRoute = ApiAffiliateLinksIndexRouteImport.update({
+  id: '/api/affiliate-links/',
+  path: '/api/affiliate-links/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiApiKeysIndexRoute = ApiApiKeysIndexRouteImport.update({
+  id: '/api/api-keys/',
+  path: '/api/api-keys/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InviteCloudflareTokenRoute = InviteCloudflareTokenRouteImport.update({
+  id: '/invite/cloudflare/$token',
+  path: '/invite/cloudflare/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InviteDomainTokenRoute = InviteDomainTokenRouteImport.update({
+  id: '/invite/domain/$token',
+  path: '/invite/domain/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InviteLinkTokenRoute = InviteLinkTokenRouteImport.update({
+  id: '/invite/link/$token',
+  path: '/invite/link/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InviteZoneTokenRoute = InviteZoneTokenRouteImport.update({
+  id: '/invite/zone/$token',
+  path: '/invite/zone/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAffiliateLinksIdIndexRoute =
+  ApiAffiliateLinksIdIndexRouteImport.update({
+    id: '/api/affiliate-links/$id/',
+    path: '/api/affiliate-links/$id/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiAuthCallbackIndexRoute = ApiAuthCallbackIndexRouteImport.update({
+  id: '/api/auth/callback/',
+  path: '/api/auth/callback/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthCloudflareIndexRoute = ApiAuthCloudflareIndexRouteImport.update({
+  id: '/api/auth/cloudflare/',
+  path: '/api/auth/cloudflare/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthLogoutIndexRoute = ApiAuthLogoutIndexRouteImport.update({
+  id: '/api/auth/logout/',
+  path: '/api/auth/logout/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthPasswordIndexRoute = ApiAuthPasswordIndexRouteImport.update({
+  id: '/api/auth/password/',
+  path: '/api/auth/password/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1AccessIndexRoute = ApiV1AccessIndexRouteImport.update({
+  id: '/api/v1/access/',
+  path: '/api/v1/access/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1AudienceIndexRoute = ApiV1AudienceIndexRouteImport.update({
+  id: '/api/v1/audience/',
+  path: '/api/v1/audience/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1CardClicksIndexRoute = ApiV1CardClicksIndexRouteImport.update({
+  id: '/api/v1/card-clicks/',
+  path: '/api/v1/card-clicks/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1CloudflareIndexRoute = ApiV1CloudflareIndexRouteImport.update({
+  id: '/api/v1/cloudflare/',
+  path: '/api/v1/cloudflare/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1DomainsIndexRoute = ApiV1DomainsIndexRouteImport.update({
+  id: '/api/v1/domains/',
+  path: '/api/v1/domains/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1LinksIndexRoute = ApiV1LinksIndexRouteImport.update({
+  id: '/api/v1/links/',
+  path: '/api/v1/links/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1ProgramsIndexRoute = ApiV1ProgramsIndexRouteImport.update({
+  id: '/api/v1/programs/',
+  path: '/api/v1/programs/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthCloudflareCallbackIndexRoute =
+  ApiAuthCloudflareCallbackIndexRouteImport.update({
+    id: '/api/auth/cloudflare/callback/',
+    path: '/api/auth/cloudflare/callback/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiAuthOtpSendIndexRoute = ApiAuthOtpSendIndexRouteImport.update({
+  id: '/api/auth/otp/send/',
+  path: '/api/auth/otp/send/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthOtpVerifyIndexRoute = ApiAuthOtpVerifyIndexRouteImport.update({
+  id: '/api/auth/otp/verify/',
+  path: '/api/auth/otp/verify/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthPasswordSetIndexRoute = ApiAuthPasswordSetIndexRouteImport.update({
+  id: '/api/auth/password/set/',
+  path: '/api/auth/password/set/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1CloudflareInvitesIndexRoute =
+  ApiV1CloudflareInvitesIndexRouteImport.update({
+    id: '/api/v1/cloudflare/invites/',
+    path: '/api/v1/cloudflare/invites/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiV1CloudflareSharesIndexRoute =
+  ApiV1CloudflareSharesIndexRouteImport.update({
+    id: '/api/v1/cloudflare/shares/',
+    path: '/api/v1/cloudflare/shares/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiV1DomainsIdIndexRoute = ApiV1DomainsIdIndexRouteImport.update({
+  id: '/api/v1/domains/$id/',
+  path: '/api/v1/domains/$id/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1LinksIdIndexRoute = ApiV1LinksIdIndexRouteImport.update({
+  id: '/api/v1/links/$id/',
+  path: '/api/v1/links/$id/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1LinksFrameCheckIndexRoute =
+  ApiV1LinksFrameCheckIndexRouteImport.update({
+    id: '/api/v1/links/frame-check/',
+    path: '/api/v1/links/frame-check/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiV1PostbacksTokenIndexRoute =
+  ApiV1PostbacksTokenIndexRouteImport.update({
+    id: '/api/v1/postbacks/$token/',
+    path: '/api/v1/postbacks/$token/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiV1QrIdIndexRoute = ApiV1QrIdIndexRouteImport.update({
+  id: '/api/v1/qr/$id/',
+  path: '/api/v1/qr/$id/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1ZonesInvitesIndexRoute = ApiV1ZonesInvitesIndexRouteImport.update({
+  id: '/api/v1/zones/invites/',
+  path: '/api/v1/zones/invites/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1ZonesSharesIndexRoute = ApiV1ZonesSharesIndexRouteImport.update({
+  id: '/api/v1/zones/shares/',
+  path: '/api/v1/zones/shares/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1DomainsIdDnsIndexRoute = ApiV1DomainsIdDnsIndexRouteImport.update({
+  id: '/api/v1/domains/$id/dns/',
+  path: '/api/v1/domains/$id/dns/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1DomainsIdInvitesIndexRoute =
+  ApiV1DomainsIdInvitesIndexRouteImport.update({
+    id: '/api/v1/domains/$id/invites/',
+    path: '/api/v1/domains/$id/invites/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiV1DomainsIdSharesIndexRoute =
+  ApiV1DomainsIdSharesIndexRouteImport.update({
+    id: '/api/v1/domains/$id/shares/',
+    path: '/api/v1/domains/$id/shares/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiV1DomainsIdVerifyIndexRoute =
+  ApiV1DomainsIdVerifyIndexRouteImport.update({
+    id: '/api/v1/domains/$id/verify/',
+    path: '/api/v1/domains/$id/verify/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiV1LinksIdInvitesIndexRoute =
+  ApiV1LinksIdInvitesIndexRouteImport.update({
+    id: '/api/v1/links/$id/invites/',
+    path: '/api/v1/links/$id/invites/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiV1LinksIdSharesIndexRoute = ApiV1LinksIdSharesIndexRouteImport.update({
+  id: '/api/v1/links/$id/shares/',
+  path: '/api/v1/links/$id/shares/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1LinksIdStatsIndexRoute = ApiV1LinksIdStatsIndexRouteImport.update({
+  id: '/api/v1/links/$id/stats/',
+  path: '/api/v1/links/$id/stats/',
+  getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/$slug': typeof SlugRoute
-  '/auth': typeof AuthRoute
-  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/app': typeof AppRoute
+  '/login': typeof LoginRoute
+  '/privacy': typeof PrivacyRoute
+  '/signup': typeof SignupRoute
+  '/terms': typeof TermsRoute
+  '/$slug/': typeof SlugIndexRoute
+  '/invite/cloudflare/$token': typeof InviteCloudflareTokenRoute
+  '/invite/domain/$token': typeof InviteDomainTokenRoute
+  '/invite/link/$token': typeof InviteLinkTokenRoute
+  '/invite/zone/$token': typeof InviteZoneTokenRoute
+  '/api/affiliate-links/': typeof ApiAffiliateLinksIndexRoute
+  '/api/api-keys/': typeof ApiApiKeysIndexRoute
+  '/api/affiliate-links/$id/': typeof ApiAffiliateLinksIdIndexRoute
+  '/api/auth/callback/': typeof ApiAuthCallbackIndexRoute
+  '/api/auth/cloudflare/': typeof ApiAuthCloudflareIndexRoute
+  '/api/auth/logout/': typeof ApiAuthLogoutIndexRoute
+  '/api/auth/password/': typeof ApiAuthPasswordIndexRoute
+  '/api/v1/access/': typeof ApiV1AccessIndexRoute
+  '/api/v1/audience/': typeof ApiV1AudienceIndexRoute
+  '/api/v1/card-clicks/': typeof ApiV1CardClicksIndexRoute
+  '/api/v1/cloudflare/': typeof ApiV1CloudflareIndexRoute
+  '/api/v1/domains/': typeof ApiV1DomainsIndexRoute
+  '/api/v1/links/': typeof ApiV1LinksIndexRoute
+  '/api/v1/programs/': typeof ApiV1ProgramsIndexRoute
+  '/api/auth/cloudflare/callback/': typeof ApiAuthCloudflareCallbackIndexRoute
+  '/api/auth/otp/send/': typeof ApiAuthOtpSendIndexRoute
+  '/api/auth/otp/verify/': typeof ApiAuthOtpVerifyIndexRoute
+  '/api/auth/password/set/': typeof ApiAuthPasswordSetIndexRoute
+  '/api/v1/cloudflare/invites/': typeof ApiV1CloudflareInvitesIndexRoute
+  '/api/v1/cloudflare/shares/': typeof ApiV1CloudflareSharesIndexRoute
+  '/api/v1/domains/$id/': typeof ApiV1DomainsIdIndexRoute
+  '/api/v1/links/$id/': typeof ApiV1LinksIdIndexRoute
+  '/api/v1/links/frame-check/': typeof ApiV1LinksFrameCheckIndexRoute
+  '/api/v1/postbacks/$token/': typeof ApiV1PostbacksTokenIndexRoute
+  '/api/v1/qr/$id/': typeof ApiV1QrIdIndexRoute
+  '/api/v1/zones/invites/': typeof ApiV1ZonesInvitesIndexRoute
+  '/api/v1/zones/shares/': typeof ApiV1ZonesSharesIndexRoute
+  '/api/v1/domains/$id/dns/': typeof ApiV1DomainsIdDnsIndexRoute
+  '/api/v1/domains/$id/invites/': typeof ApiV1DomainsIdInvitesIndexRoute
+  '/api/v1/domains/$id/shares/': typeof ApiV1DomainsIdSharesIndexRoute
+  '/api/v1/domains/$id/verify/': typeof ApiV1DomainsIdVerifyIndexRoute
+  '/api/v1/links/$id/invites/': typeof ApiV1LinksIdInvitesIndexRoute
+  '/api/v1/links/$id/shares/': typeof ApiV1LinksIdSharesIndexRoute
+  '/api/v1/links/$id/stats/': typeof ApiV1LinksIdStatsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/$slug': typeof SlugRoute
-  '/auth': typeof AuthRoute
-  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/app': typeof AppRoute
+  '/login': typeof LoginRoute
+  '/privacy': typeof PrivacyRoute
+  '/signup': typeof SignupRoute
+  '/terms': typeof TermsRoute
+  '/$slug': typeof SlugIndexRoute
+  '/invite/cloudflare/$token': typeof InviteCloudflareTokenRoute
+  '/invite/domain/$token': typeof InviteDomainTokenRoute
+  '/invite/link/$token': typeof InviteLinkTokenRoute
+  '/invite/zone/$token': typeof InviteZoneTokenRoute
+  '/api/affiliate-links': typeof ApiAffiliateLinksIndexRoute
+  '/api/api-keys': typeof ApiApiKeysIndexRoute
+  '/api/affiliate-links/$id': typeof ApiAffiliateLinksIdIndexRoute
+  '/api/auth/callback': typeof ApiAuthCallbackIndexRoute
+  '/api/auth/cloudflare': typeof ApiAuthCloudflareIndexRoute
+  '/api/auth/logout': typeof ApiAuthLogoutIndexRoute
+  '/api/auth/password': typeof ApiAuthPasswordIndexRoute
+  '/api/v1/access': typeof ApiV1AccessIndexRoute
+  '/api/v1/audience': typeof ApiV1AudienceIndexRoute
+  '/api/v1/card-clicks': typeof ApiV1CardClicksIndexRoute
+  '/api/v1/cloudflare': typeof ApiV1CloudflareIndexRoute
+  '/api/v1/domains': typeof ApiV1DomainsIndexRoute
+  '/api/v1/links': typeof ApiV1LinksIndexRoute
+  '/api/v1/programs': typeof ApiV1ProgramsIndexRoute
+  '/api/auth/cloudflare/callback': typeof ApiAuthCloudflareCallbackIndexRoute
+  '/api/auth/otp/send': typeof ApiAuthOtpSendIndexRoute
+  '/api/auth/otp/verify': typeof ApiAuthOtpVerifyIndexRoute
+  '/api/auth/password/set': typeof ApiAuthPasswordSetIndexRoute
+  '/api/v1/cloudflare/invites': typeof ApiV1CloudflareInvitesIndexRoute
+  '/api/v1/cloudflare/shares': typeof ApiV1CloudflareSharesIndexRoute
+  '/api/v1/domains/$id': typeof ApiV1DomainsIdIndexRoute
+  '/api/v1/links/$id': typeof ApiV1LinksIdIndexRoute
+  '/api/v1/links/frame-check': typeof ApiV1LinksFrameCheckIndexRoute
+  '/api/v1/postbacks/$token': typeof ApiV1PostbacksTokenIndexRoute
+  '/api/v1/qr/$id': typeof ApiV1QrIdIndexRoute
+  '/api/v1/zones/invites': typeof ApiV1ZonesInvitesIndexRoute
+  '/api/v1/zones/shares': typeof ApiV1ZonesSharesIndexRoute
+  '/api/v1/domains/$id/dns': typeof ApiV1DomainsIdDnsIndexRoute
+  '/api/v1/domains/$id/invites': typeof ApiV1DomainsIdInvitesIndexRoute
+  '/api/v1/domains/$id/shares': typeof ApiV1DomainsIdSharesIndexRoute
+  '/api/v1/domains/$id/verify': typeof ApiV1DomainsIdVerifyIndexRoute
+  '/api/v1/links/$id/invites': typeof ApiV1LinksIdInvitesIndexRoute
+  '/api/v1/links/$id/shares': typeof ApiV1LinksIdSharesIndexRoute
+  '/api/v1/links/$id/stats': typeof ApiV1LinksIdStatsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
-  '/$slug': typeof SlugRoute
-  '/auth': typeof AuthRoute
-  '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/app': typeof AppRoute
+  '/login': typeof LoginRoute
+  '/privacy': typeof PrivacyRoute
+  '/signup': typeof SignupRoute
+  '/terms': typeof TermsRoute
+  '/$slug/': typeof SlugIndexRoute
+  '/invite/cloudflare/$token': typeof InviteCloudflareTokenRoute
+  '/invite/domain/$token': typeof InviteDomainTokenRoute
+  '/invite/link/$token': typeof InviteLinkTokenRoute
+  '/invite/zone/$token': typeof InviteZoneTokenRoute
+  '/api/affiliate-links/': typeof ApiAffiliateLinksIndexRoute
+  '/api/api-keys/': typeof ApiApiKeysIndexRoute
+  '/api/affiliate-links/$id/': typeof ApiAffiliateLinksIdIndexRoute
+  '/api/auth/callback/': typeof ApiAuthCallbackIndexRoute
+  '/api/auth/cloudflare/': typeof ApiAuthCloudflareIndexRoute
+  '/api/auth/logout/': typeof ApiAuthLogoutIndexRoute
+  '/api/auth/password/': typeof ApiAuthPasswordIndexRoute
+  '/api/v1/access/': typeof ApiV1AccessIndexRoute
+  '/api/v1/audience/': typeof ApiV1AudienceIndexRoute
+  '/api/v1/card-clicks/': typeof ApiV1CardClicksIndexRoute
+  '/api/v1/cloudflare/': typeof ApiV1CloudflareIndexRoute
+  '/api/v1/domains/': typeof ApiV1DomainsIndexRoute
+  '/api/v1/links/': typeof ApiV1LinksIndexRoute
+  '/api/v1/programs/': typeof ApiV1ProgramsIndexRoute
+  '/api/auth/cloudflare/callback/': typeof ApiAuthCloudflareCallbackIndexRoute
+  '/api/auth/otp/send/': typeof ApiAuthOtpSendIndexRoute
+  '/api/auth/otp/verify/': typeof ApiAuthOtpVerifyIndexRoute
+  '/api/auth/password/set/': typeof ApiAuthPasswordSetIndexRoute
+  '/api/v1/cloudflare/invites/': typeof ApiV1CloudflareInvitesIndexRoute
+  '/api/v1/cloudflare/shares/': typeof ApiV1CloudflareSharesIndexRoute
+  '/api/v1/domains/$id/': typeof ApiV1DomainsIdIndexRoute
+  '/api/v1/links/$id/': typeof ApiV1LinksIdIndexRoute
+  '/api/v1/links/frame-check/': typeof ApiV1LinksFrameCheckIndexRoute
+  '/api/v1/postbacks/$token/': typeof ApiV1PostbacksTokenIndexRoute
+  '/api/v1/qr/$id/': typeof ApiV1QrIdIndexRoute
+  '/api/v1/zones/invites/': typeof ApiV1ZonesInvitesIndexRoute
+  '/api/v1/zones/shares/': typeof ApiV1ZonesSharesIndexRoute
+  '/api/v1/domains/$id/dns/': typeof ApiV1DomainsIdDnsIndexRoute
+  '/api/v1/domains/$id/invites/': typeof ApiV1DomainsIdInvitesIndexRoute
+  '/api/v1/domains/$id/shares/': typeof ApiV1DomainsIdSharesIndexRoute
+  '/api/v1/domains/$id/verify/': typeof ApiV1DomainsIdVerifyIndexRoute
+  '/api/v1/links/$id/invites/': typeof ApiV1LinksIdInvitesIndexRoute
+  '/api/v1/links/$id/shares/': typeof ApiV1LinksIdSharesIndexRoute
+  '/api/v1/links/$id/stats/': typeof ApiV1LinksIdStatsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/$slug' | '/auth' | '/dashboard'
+  fullPaths:
+    | '/'
+    | '/app'
+    | '/login'
+    | '/privacy'
+    | '/signup'
+    | '/terms'
+    | '/$slug/'
+    | '/invite/cloudflare/$token'
+    | '/invite/domain/$token'
+    | '/invite/link/$token'
+    | '/invite/zone/$token'
+    | '/api/affiliate-links/'
+    | '/api/api-keys/'
+    | '/api/affiliate-links/$id/'
+    | '/api/auth/callback/'
+    | '/api/auth/cloudflare/'
+    | '/api/auth/logout/'
+    | '/api/auth/password/'
+    | '/api/v1/access/'
+    | '/api/v1/audience/'
+    | '/api/v1/card-clicks/'
+    | '/api/v1/cloudflare/'
+    | '/api/v1/domains/'
+    | '/api/v1/links/'
+    | '/api/v1/programs/'
+    | '/api/auth/cloudflare/callback/'
+    | '/api/auth/otp/send/'
+    | '/api/auth/otp/verify/'
+    | '/api/auth/password/set/'
+    | '/api/v1/cloudflare/invites/'
+    | '/api/v1/cloudflare/shares/'
+    | '/api/v1/domains/$id/'
+    | '/api/v1/links/$id/'
+    | '/api/v1/links/frame-check/'
+    | '/api/v1/postbacks/$token/'
+    | '/api/v1/qr/$id/'
+    | '/api/v1/zones/invites/'
+    | '/api/v1/zones/shares/'
+    | '/api/v1/domains/$id/dns/'
+    | '/api/v1/domains/$id/invites/'
+    | '/api/v1/domains/$id/shares/'
+    | '/api/v1/domains/$id/verify/'
+    | '/api/v1/links/$id/invites/'
+    | '/api/v1/links/$id/shares/'
+    | '/api/v1/links/$id/stats/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/$slug' | '/auth' | '/dashboard'
+  to:
+    | '/'
+    | '/app'
+    | '/login'
+    | '/privacy'
+    | '/signup'
+    | '/terms'
+    | '/$slug'
+    | '/invite/cloudflare/$token'
+    | '/invite/domain/$token'
+    | '/invite/link/$token'
+    | '/invite/zone/$token'
+    | '/api/affiliate-links'
+    | '/api/api-keys'
+    | '/api/affiliate-links/$id'
+    | '/api/auth/callback'
+    | '/api/auth/cloudflare'
+    | '/api/auth/logout'
+    | '/api/auth/password'
+    | '/api/v1/access'
+    | '/api/v1/audience'
+    | '/api/v1/card-clicks'
+    | '/api/v1/cloudflare'
+    | '/api/v1/domains'
+    | '/api/v1/links'
+    | '/api/v1/programs'
+    | '/api/auth/cloudflare/callback'
+    | '/api/auth/otp/send'
+    | '/api/auth/otp/verify'
+    | '/api/auth/password/set'
+    | '/api/v1/cloudflare/invites'
+    | '/api/v1/cloudflare/shares'
+    | '/api/v1/domains/$id'
+    | '/api/v1/links/$id'
+    | '/api/v1/links/frame-check'
+    | '/api/v1/postbacks/$token'
+    | '/api/v1/qr/$id'
+    | '/api/v1/zones/invites'
+    | '/api/v1/zones/shares'
+    | '/api/v1/domains/$id/dns'
+    | '/api/v1/domains/$id/invites'
+    | '/api/v1/domains/$id/shares'
+    | '/api/v1/domains/$id/verify'
+    | '/api/v1/links/$id/invites'
+    | '/api/v1/links/$id/shares'
+    | '/api/v1/links/$id/stats'
   id:
     | '__root__'
     | '/'
-    | '/_authenticated'
-    | '/$slug'
-    | '/auth'
-    | '/_authenticated/dashboard'
+    | '/app'
+    | '/login'
+    | '/privacy'
+    | '/signup'
+    | '/terms'
+    | '/$slug/'
+    | '/invite/cloudflare/$token'
+    | '/invite/domain/$token'
+    | '/invite/link/$token'
+    | '/invite/zone/$token'
+    | '/api/affiliate-links/'
+    | '/api/api-keys/'
+    | '/api/affiliate-links/$id/'
+    | '/api/auth/callback/'
+    | '/api/auth/cloudflare/'
+    | '/api/auth/logout/'
+    | '/api/auth/password/'
+    | '/api/v1/access/'
+    | '/api/v1/audience/'
+    | '/api/v1/card-clicks/'
+    | '/api/v1/cloudflare/'
+    | '/api/v1/domains/'
+    | '/api/v1/links/'
+    | '/api/v1/programs/'
+    | '/api/auth/cloudflare/callback/'
+    | '/api/auth/otp/send/'
+    | '/api/auth/otp/verify/'
+    | '/api/auth/password/set/'
+    | '/api/v1/cloudflare/invites/'
+    | '/api/v1/cloudflare/shares/'
+    | '/api/v1/domains/$id/'
+    | '/api/v1/links/$id/'
+    | '/api/v1/links/frame-check/'
+    | '/api/v1/postbacks/$token/'
+    | '/api/v1/qr/$id/'
+    | '/api/v1/zones/invites/'
+    | '/api/v1/zones/shares/'
+    | '/api/v1/domains/$id/dns/'
+    | '/api/v1/domains/$id/invites/'
+    | '/api/v1/domains/$id/shares/'
+    | '/api/v1/domains/$id/verify/'
+    | '/api/v1/links/$id/invites/'
+    | '/api/v1/links/$id/shares/'
+    | '/api/v1/links/$id/stats/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
-  SlugRoute: typeof SlugRoute
-  AuthRoute: typeof AuthRoute
+  AppRoute: typeof AppRoute
+  LoginRoute: typeof LoginRoute
+  PrivacyRoute: typeof PrivacyRoute
+  SignupRoute: typeof SignupRoute
+  TermsRoute: typeof TermsRoute
+  SlugIndexRoute: typeof SlugIndexRoute
+  InviteCloudflareTokenRoute: typeof InviteCloudflareTokenRoute
+  InviteDomainTokenRoute: typeof InviteDomainTokenRoute
+  InviteLinkTokenRoute: typeof InviteLinkTokenRoute
+  InviteZoneTokenRoute: typeof InviteZoneTokenRoute
+  ApiAffiliateLinksIndexRoute: typeof ApiAffiliateLinksIndexRoute
+  ApiApiKeysIndexRoute: typeof ApiApiKeysIndexRoute
+  ApiAffiliateLinksIdIndexRoute: typeof ApiAffiliateLinksIdIndexRoute
+  ApiAuthCallbackIndexRoute: typeof ApiAuthCallbackIndexRoute
+  ApiAuthCloudflareIndexRoute: typeof ApiAuthCloudflareIndexRoute
+  ApiAuthLogoutIndexRoute: typeof ApiAuthLogoutIndexRoute
+  ApiAuthPasswordIndexRoute: typeof ApiAuthPasswordIndexRoute
+  ApiV1AccessIndexRoute: typeof ApiV1AccessIndexRoute
+  ApiV1AudienceIndexRoute: typeof ApiV1AudienceIndexRoute
+  ApiV1CardClicksIndexRoute: typeof ApiV1CardClicksIndexRoute
+  ApiV1CloudflareIndexRoute: typeof ApiV1CloudflareIndexRoute
+  ApiV1DomainsIndexRoute: typeof ApiV1DomainsIndexRoute
+  ApiV1LinksIndexRoute: typeof ApiV1LinksIndexRoute
+  ApiV1ProgramsIndexRoute: typeof ApiV1ProgramsIndexRoute
+  ApiAuthCloudflareCallbackIndexRoute: typeof ApiAuthCloudflareCallbackIndexRoute
+  ApiAuthOtpSendIndexRoute: typeof ApiAuthOtpSendIndexRoute
+  ApiAuthOtpVerifyIndexRoute: typeof ApiAuthOtpVerifyIndexRoute
+  ApiAuthPasswordSetIndexRoute: typeof ApiAuthPasswordSetIndexRoute
+  ApiV1CloudflareInvitesIndexRoute: typeof ApiV1CloudflareInvitesIndexRoute
+  ApiV1CloudflareSharesIndexRoute: typeof ApiV1CloudflareSharesIndexRoute
+  ApiV1DomainsIdIndexRoute: typeof ApiV1DomainsIdIndexRoute
+  ApiV1LinksIdIndexRoute: typeof ApiV1LinksIdIndexRoute
+  ApiV1LinksFrameCheckIndexRoute: typeof ApiV1LinksFrameCheckIndexRoute
+  ApiV1PostbacksTokenIndexRoute: typeof ApiV1PostbacksTokenIndexRoute
+  ApiV1QrIdIndexRoute: typeof ApiV1QrIdIndexRoute
+  ApiV1ZonesInvitesIndexRoute: typeof ApiV1ZonesInvitesIndexRoute
+  ApiV1ZonesSharesIndexRoute: typeof ApiV1ZonesSharesIndexRoute
+  ApiV1DomainsIdDnsIndexRoute: typeof ApiV1DomainsIdDnsIndexRoute
+  ApiV1DomainsIdInvitesIndexRoute: typeof ApiV1DomainsIdInvitesIndexRoute
+  ApiV1DomainsIdSharesIndexRoute: typeof ApiV1DomainsIdSharesIndexRoute
+  ApiV1DomainsIdVerifyIndexRoute: typeof ApiV1DomainsIdVerifyIndexRoute
+  ApiV1LinksIdInvitesIndexRoute: typeof ApiV1LinksIdInvitesIndexRoute
+  ApiV1LinksIdSharesIndexRoute: typeof ApiV1LinksIdSharesIndexRoute
+  ApiV1LinksIdStatsIndexRoute: typeof ApiV1LinksIdStatsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -90,53 +634,363 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/$slug': {
-      id: '/$slug'
+    '/app': {
+      id: '/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$slug/': {
+      id: '/$slug/'
       path: '/$slug'
-      fullPath: '/$slug'
-      preLoaderRoute: typeof SlugRouteImport
+      fullPath: '/$slug/'
+      preLoaderRoute: typeof SlugIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated': {
-      id: '/_authenticated'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+    '/api/affiliate-links/': {
+      id: '/api/affiliate-links/'
+      path: '/api/affiliate-links'
+      fullPath: '/api/affiliate-links/'
+      preLoaderRoute: typeof ApiAffiliateLinksIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
+    '/api/api-keys/': {
+      id: '/api/api-keys/'
+      path: '/api/api-keys'
+      fullPath: '/api/api-keys/'
+      preLoaderRoute: typeof ApiApiKeysIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/dashboard': {
-      id: '/_authenticated/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+    '/invite/cloudflare/$token': {
+      id: '/invite/cloudflare/$token'
+      path: '/invite/cloudflare/$token'
+      fullPath: '/invite/cloudflare/$token'
+      preLoaderRoute: typeof InviteCloudflareTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/invite/domain/$token': {
+      id: '/invite/domain/$token'
+      path: '/invite/domain/$token'
+      fullPath: '/invite/domain/$token'
+      preLoaderRoute: typeof InviteDomainTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/invite/link/$token': {
+      id: '/invite/link/$token'
+      path: '/invite/link/$token'
+      fullPath: '/invite/link/$token'
+      preLoaderRoute: typeof InviteLinkTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/invite/zone/$token': {
+      id: '/invite/zone/$token'
+      path: '/invite/zone/$token'
+      fullPath: '/invite/zone/$token'
+      preLoaderRoute: typeof InviteZoneTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/affiliate-links/$id/': {
+      id: '/api/affiliate-links/$id/'
+      path: '/api/affiliate-links/$id'
+      fullPath: '/api/affiliate-links/$id/'
+      preLoaderRoute: typeof ApiAffiliateLinksIdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/callback/': {
+      id: '/api/auth/callback/'
+      path: '/api/auth/callback'
+      fullPath: '/api/auth/callback/'
+      preLoaderRoute: typeof ApiAuthCallbackIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/cloudflare/': {
+      id: '/api/auth/cloudflare/'
+      path: '/api/auth/cloudflare'
+      fullPath: '/api/auth/cloudflare/'
+      preLoaderRoute: typeof ApiAuthCloudflareIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/logout/': {
+      id: '/api/auth/logout/'
+      path: '/api/auth/logout'
+      fullPath: '/api/auth/logout/'
+      preLoaderRoute: typeof ApiAuthLogoutIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/password/': {
+      id: '/api/auth/password/'
+      path: '/api/auth/password'
+      fullPath: '/api/auth/password/'
+      preLoaderRoute: typeof ApiAuthPasswordIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/access/': {
+      id: '/api/v1/access/'
+      path: '/api/v1/access'
+      fullPath: '/api/v1/access/'
+      preLoaderRoute: typeof ApiV1AccessIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/audience/': {
+      id: '/api/v1/audience/'
+      path: '/api/v1/audience'
+      fullPath: '/api/v1/audience/'
+      preLoaderRoute: typeof ApiV1AudienceIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/card-clicks/': {
+      id: '/api/v1/card-clicks/'
+      path: '/api/v1/card-clicks'
+      fullPath: '/api/v1/card-clicks/'
+      preLoaderRoute: typeof ApiV1CardClicksIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/cloudflare/': {
+      id: '/api/v1/cloudflare/'
+      path: '/api/v1/cloudflare'
+      fullPath: '/api/v1/cloudflare/'
+      preLoaderRoute: typeof ApiV1CloudflareIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/domains/': {
+      id: '/api/v1/domains/'
+      path: '/api/v1/domains'
+      fullPath: '/api/v1/domains/'
+      preLoaderRoute: typeof ApiV1DomainsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/links/': {
+      id: '/api/v1/links/'
+      path: '/api/v1/links'
+      fullPath: '/api/v1/links/'
+      preLoaderRoute: typeof ApiV1LinksIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/programs/': {
+      id: '/api/v1/programs/'
+      path: '/api/v1/programs'
+      fullPath: '/api/v1/programs/'
+      preLoaderRoute: typeof ApiV1ProgramsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/cloudflare/callback/': {
+      id: '/api/auth/cloudflare/callback/'
+      path: '/api/auth/cloudflare/callback'
+      fullPath: '/api/auth/cloudflare/callback/'
+      preLoaderRoute: typeof ApiAuthCloudflareCallbackIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/otp/send/': {
+      id: '/api/auth/otp/send/'
+      path: '/api/auth/otp/send'
+      fullPath: '/api/auth/otp/send/'
+      preLoaderRoute: typeof ApiAuthOtpSendIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/otp/verify/': {
+      id: '/api/auth/otp/verify/'
+      path: '/api/auth/otp/verify'
+      fullPath: '/api/auth/otp/verify/'
+      preLoaderRoute: typeof ApiAuthOtpVerifyIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/password/set/': {
+      id: '/api/auth/password/set/'
+      path: '/api/auth/password/set'
+      fullPath: '/api/auth/password/set/'
+      preLoaderRoute: typeof ApiAuthPasswordSetIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/cloudflare/invites/': {
+      id: '/api/v1/cloudflare/invites/'
+      path: '/api/v1/cloudflare/invites'
+      fullPath: '/api/v1/cloudflare/invites/'
+      preLoaderRoute: typeof ApiV1CloudflareInvitesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/cloudflare/shares/': {
+      id: '/api/v1/cloudflare/shares/'
+      path: '/api/v1/cloudflare/shares'
+      fullPath: '/api/v1/cloudflare/shares/'
+      preLoaderRoute: typeof ApiV1CloudflareSharesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/domains/$id/': {
+      id: '/api/v1/domains/$id/'
+      path: '/api/v1/domains/$id'
+      fullPath: '/api/v1/domains/$id/'
+      preLoaderRoute: typeof ApiV1DomainsIdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/links/$id/': {
+      id: '/api/v1/links/$id/'
+      path: '/api/v1/links/$id'
+      fullPath: '/api/v1/links/$id/'
+      preLoaderRoute: typeof ApiV1LinksIdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/links/frame-check/': {
+      id: '/api/v1/links/frame-check/'
+      path: '/api/v1/links/frame-check'
+      fullPath: '/api/v1/links/frame-check/'
+      preLoaderRoute: typeof ApiV1LinksFrameCheckIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/postbacks/$token/': {
+      id: '/api/v1/postbacks/$token/'
+      path: '/api/v1/postbacks/$token'
+      fullPath: '/api/v1/postbacks/$token/'
+      preLoaderRoute: typeof ApiV1PostbacksTokenIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/qr/$id/': {
+      id: '/api/v1/qr/$id/'
+      path: '/api/v1/qr/$id'
+      fullPath: '/api/v1/qr/$id/'
+      preLoaderRoute: typeof ApiV1QrIdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/zones/invites/': {
+      id: '/api/v1/zones/invites/'
+      path: '/api/v1/zones/invites'
+      fullPath: '/api/v1/zones/invites/'
+      preLoaderRoute: typeof ApiV1ZonesInvitesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/zones/shares/': {
+      id: '/api/v1/zones/shares/'
+      path: '/api/v1/zones/shares'
+      fullPath: '/api/v1/zones/shares/'
+      preLoaderRoute: typeof ApiV1ZonesSharesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/domains/$id/dns/': {
+      id: '/api/v1/domains/$id/dns/'
+      path: '/api/v1/domains/$id/dns'
+      fullPath: '/api/v1/domains/$id/dns/'
+      preLoaderRoute: typeof ApiV1DomainsIdDnsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/domains/$id/invites/': {
+      id: '/api/v1/domains/$id/invites/'
+      path: '/api/v1/domains/$id/invites'
+      fullPath: '/api/v1/domains/$id/invites/'
+      preLoaderRoute: typeof ApiV1DomainsIdInvitesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/domains/$id/shares/': {
+      id: '/api/v1/domains/$id/shares/'
+      path: '/api/v1/domains/$id/shares'
+      fullPath: '/api/v1/domains/$id/shares/'
+      preLoaderRoute: typeof ApiV1DomainsIdSharesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/domains/$id/verify/': {
+      id: '/api/v1/domains/$id/verify/'
+      path: '/api/v1/domains/$id/verify'
+      fullPath: '/api/v1/domains/$id/verify/'
+      preLoaderRoute: typeof ApiV1DomainsIdVerifyIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/links/$id/invites/': {
+      id: '/api/v1/links/$id/invites/'
+      path: '/api/v1/links/$id/invites'
+      fullPath: '/api/v1/links/$id/invites/'
+      preLoaderRoute: typeof ApiV1LinksIdInvitesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/links/$id/shares/': {
+      id: '/api/v1/links/$id/shares/'
+      path: '/api/v1/links/$id/shares'
+      fullPath: '/api/v1/links/$id/shares/'
+      preLoaderRoute: typeof ApiV1LinksIdSharesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/links/$id/stats/': {
+      id: '/api/v1/links/$id/stats/'
+      path: '/api/v1/links/$id/stats'
+      fullPath: '/api/v1/links/$id/stats/'
+      preLoaderRoute: typeof ApiV1LinksIdStatsIndexRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }
 
-interface AuthenticatedRouteRouteChildren {
-  AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
-}
-
-const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
-  AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
-}
-
-const AuthenticatedRouteRouteWithChildren =
-  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
-  SlugRoute: SlugRoute,
-  AuthRoute: AuthRoute,
+  AppRoute: AppRoute,
+  LoginRoute: LoginRoute,
+  PrivacyRoute: PrivacyRoute,
+  SignupRoute: SignupRoute,
+  TermsRoute: TermsRoute,
+  SlugIndexRoute: SlugIndexRoute,
+  InviteCloudflareTokenRoute: InviteCloudflareTokenRoute,
+  InviteDomainTokenRoute: InviteDomainTokenRoute,
+  InviteLinkTokenRoute: InviteLinkTokenRoute,
+  InviteZoneTokenRoute: InviteZoneTokenRoute,
+  ApiAffiliateLinksIndexRoute: ApiAffiliateLinksIndexRoute,
+  ApiApiKeysIndexRoute: ApiApiKeysIndexRoute,
+  ApiAffiliateLinksIdIndexRoute: ApiAffiliateLinksIdIndexRoute,
+  ApiAuthCallbackIndexRoute: ApiAuthCallbackIndexRoute,
+  ApiAuthCloudflareIndexRoute: ApiAuthCloudflareIndexRoute,
+  ApiAuthLogoutIndexRoute: ApiAuthLogoutIndexRoute,
+  ApiAuthPasswordIndexRoute: ApiAuthPasswordIndexRoute,
+  ApiV1AccessIndexRoute: ApiV1AccessIndexRoute,
+  ApiV1AudienceIndexRoute: ApiV1AudienceIndexRoute,
+  ApiV1CardClicksIndexRoute: ApiV1CardClicksIndexRoute,
+  ApiV1CloudflareIndexRoute: ApiV1CloudflareIndexRoute,
+  ApiV1DomainsIndexRoute: ApiV1DomainsIndexRoute,
+  ApiV1LinksIndexRoute: ApiV1LinksIndexRoute,
+  ApiV1ProgramsIndexRoute: ApiV1ProgramsIndexRoute,
+  ApiAuthCloudflareCallbackIndexRoute: ApiAuthCloudflareCallbackIndexRoute,
+  ApiAuthOtpSendIndexRoute: ApiAuthOtpSendIndexRoute,
+  ApiAuthOtpVerifyIndexRoute: ApiAuthOtpVerifyIndexRoute,
+  ApiAuthPasswordSetIndexRoute: ApiAuthPasswordSetIndexRoute,
+  ApiV1CloudflareInvitesIndexRoute: ApiV1CloudflareInvitesIndexRoute,
+  ApiV1CloudflareSharesIndexRoute: ApiV1CloudflareSharesIndexRoute,
+  ApiV1DomainsIdIndexRoute: ApiV1DomainsIdIndexRoute,
+  ApiV1LinksIdIndexRoute: ApiV1LinksIdIndexRoute,
+  ApiV1LinksFrameCheckIndexRoute: ApiV1LinksFrameCheckIndexRoute,
+  ApiV1PostbacksTokenIndexRoute: ApiV1PostbacksTokenIndexRoute,
+  ApiV1QrIdIndexRoute: ApiV1QrIdIndexRoute,
+  ApiV1ZonesInvitesIndexRoute: ApiV1ZonesInvitesIndexRoute,
+  ApiV1ZonesSharesIndexRoute: ApiV1ZonesSharesIndexRoute,
+  ApiV1DomainsIdDnsIndexRoute: ApiV1DomainsIdDnsIndexRoute,
+  ApiV1DomainsIdInvitesIndexRoute: ApiV1DomainsIdInvitesIndexRoute,
+  ApiV1DomainsIdSharesIndexRoute: ApiV1DomainsIdSharesIndexRoute,
+  ApiV1DomainsIdVerifyIndexRoute: ApiV1DomainsIdVerifyIndexRoute,
+  ApiV1LinksIdInvitesIndexRoute: ApiV1LinksIdInvitesIndexRoute,
+  ApiV1LinksIdSharesIndexRoute: ApiV1LinksIdSharesIndexRoute,
+  ApiV1LinksIdStatsIndexRoute: ApiV1LinksIdStatsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
