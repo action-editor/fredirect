@@ -137,9 +137,10 @@ The address bar ends on `fwd.<your domain>` for bonus pages and forms. For plain
 With **Connect Cloudflare**, the app writes that record and rule itself when a user adds a domain that is in their Cloudflare account.
 
 1. Create a Cloudflare OAuth client (Cloudflare dashboard → your account → OAuth clients; Cloudflare asks you to prove you own the publisher domain with a TXT record).
-2. Scopes: `zone.read`, `dns.write`, `dynamic-redirect.write`, `offline_access`.
+2. Scopes: `zone.read`, `dns.write`, `dynamic-redirect.write`, `offline_access`. In the dashboard these are **Zone: Read** and **DNS: Edit** (under DNS & Zones) and **Dynamic URL Redirects: Edit** (under Rules & Configuration); offline access comes with the Refresh Token grant.
 3. Redirect URI: `https://<your domain>/api/auth/cloudflare/callback`.
-4. Put its ID and secret in the `CLOUDFLARE_OAUTH_CLIENT_ID` and `CLOUDFLARE_OAUTH_CLIENT_SECRET` secrets.
+4. Put its ID and secret in the `CLOUDFLARE_OAUTH_CLIENT_ID` and `CLOUDFLARE_OAUTH_CLIENT_SECRET` secrets, then **Publish → Update** so the live site reads them.
+5. Test it: sign in on your domain, press **Connect Cloudflare**, approve the permissions, and add a spare name from one of your zones (such as `go.yourdomain.com`). The app adds an `AAAA 100::` proxied record and a redirect rule named `fRedirect: …` in that zone.
 
 Users then press **Connect Cloudflare** in the link manager. They can also share a connected account, one domain or one link with someone else through invite links.
 
@@ -181,4 +182,4 @@ bunx tsc --noEmit
 - Tables are only read and written with the service role on the server (`src/lib/supabase/service.ts`).
 - `AGENTS.md` has more detail for people (and coding agents) changing the code.
 
-Pushing to the repository connected to AI Studio updates the project; press **Publish → Update** to put it live.
+Pushing to the repository connected to AI Studio updates the project. In AI Studio, the chat then shows a card for the new commit: press **Update preview** on it first, wait for the preview to build, and only then press **Publish → Update**. Publishing before the preview has rebuilt puts the previous build live. If you push again while a build is running, the earlier build may show "Build couldn't complete"; the newer one replaces it.
