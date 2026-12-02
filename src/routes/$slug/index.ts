@@ -4,7 +4,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { nextRoute } from "@/compat/route-handlers";
 
 export const Route = createFileRoute("/$slug/")({
-	server: {
-		handlers: nextRoute(() => import("@/app/[slug]/route"), ["GET","POST"]),
-	},
+  server: {
+    handlers: nextRoute(() => import("@/app/[slug]/route"), ["GET", "POST"]),
+  },
 });

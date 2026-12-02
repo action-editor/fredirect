@@ -35,7 +35,9 @@
  */
 
 /* gray.css */
-:root, .light, .light-theme {
+:root,
+.light,
+.light-theme {
   --gray-1: #fcfcfc;
   --gray-2: #f9f9f9;
   --gray-3: #f0f0f0;
@@ -52,7 +54,9 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    :root, .light, .light-theme {
+    :root,
+    .light,
+    .light-theme {
       --gray-1: color(display-p3 0.988 0.988 0.988);
       --gray-2: color(display-p3 0.975 0.975 0.975);
       --gray-3: color(display-p3 0.939 0.939 0.939);
@@ -70,7 +74,9 @@
 }
 
 /* gray-alpha.css */
-:root, .light, .light-theme {
+:root,
+.light,
+.light-theme {
   --gray-a1: #00000003;
   --gray-a2: #00000006;
   --gray-a3: #0000000f;
@@ -87,7 +93,9 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    :root, .light, .light-theme {
+    :root,
+    .light,
+    .light-theme {
       --gray-a1: color(display-p3 0 0 0 / 0.012);
       --gray-a2: color(display-p3 0 0 0 / 0.024);
       --gray-a3: color(display-p3 0 0 0 / 0.063);
@@ -105,7 +113,8 @@
 }
 
 /* gray-dark.css */
-.dark, .dark-theme {
+.dark,
+.dark-theme {
   --gray-1: #111111;
   --gray-2: #191919;
   --gray-3: #222222;
@@ -122,7 +131,8 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    .dark, .dark-theme {
+    .dark,
+    .dark-theme {
       --gray-1: color(display-p3 0.067 0.067 0.067);
       --gray-2: color(display-p3 0.098 0.098 0.098);
       --gray-3: color(display-p3 0.135 0.135 0.135);
@@ -140,7 +150,8 @@
 }
 
 /* gray-dark-alpha.css */
-.dark, .dark-theme {
+.dark,
+.dark-theme {
   --gray-a1: #00000000;
   --gray-a2: #ffffff09;
   --gray-a3: #ffffff12;
@@ -157,7 +168,8 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    .dark, .dark-theme {
+    .dark,
+    .dark-theme {
       --gray-a1: color(display-p3 0 0 0 / 0);
       --gray-a2: color(display-p3 1 1 1 / 0.034);
       --gray-a3: color(display-p3 1 1 1 / 0.071);
@@ -175,7 +187,9 @@
 }
 
 /* blue.css */
-:root, .light, .light-theme {
+:root,
+.light,
+.light-theme {
   --blue-1: #fbfdff;
   --blue-2: #f4faff;
   --blue-3: #e6f4fe;
@@ -192,7 +206,9 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    :root, .light, .light-theme {
+    :root,
+    .light,
+    .light-theme {
       --blue-1: color(display-p3 0.986 0.992 0.999);
       --blue-2: color(display-p3 0.96 0.979 0.998);
       --blue-3: color(display-p3 0.912 0.956 0.991);
@@ -210,7 +226,9 @@
 }
 
 /* blue-alpha.css */
-:root, .light, .light-theme {
+:root,
+.light,
+.light-theme {
   --blue-a1: #0080ff04;
   --blue-a2: #008cff0b;
   --blue-a3: #008ff519;
@@ -227,7 +245,9 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    :root, .light, .light-theme {
+    :root,
+    .light,
+    .light-theme {
       --blue-a1: color(display-p3 0.024 0.514 1 / 0.016);
       --blue-a2: color(display-p3 0.024 0.514 0.906 / 0.04);
       --blue-a3: color(display-p3 0.012 0.506 0.914 / 0.087);
@@ -245,7 +265,8 @@
 }
 
 /* blue-dark.css */
-.dark, .dark-theme {
+.dark,
+.dark-theme {
   --blue-1: #0d1520;
   --blue-2: #111927;
   --blue-3: #0d2847;
@@ -262,7 +283,8 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    .dark, .dark-theme {
+    .dark,
+    .dark-theme {
       --blue-1: color(display-p3 0.057 0.081 0.122);
       --blue-2: color(display-p3 0.072 0.098 0.147);
       --blue-3: color(display-p3 0.078 0.154 0.27);
@@ -280,7 +302,8 @@
 }
 
 /* blue-dark-alpha.css */
-.dark, .dark-theme {
+.dark,
+.dark-theme {
   --blue-a1: #004df211;
   --blue-a2: #1166fb18;
   --blue-a3: #0077ff3a;
@@ -297,7 +320,8 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    .dark, .dark-theme {
+    .dark,
+    .dark-theme {
       --blue-a1: color(display-p3 0 0.333 1 / 0.059);
       --blue-a2: color(display-p3 0.114 0.435 0.988 / 0.085);
       --blue-a3: color(display-p3 0.122 0.463 1 / 0.219);
@@ -315,7 +339,9 @@
 }
 
 /* indigo.css */
-:root, .light, .light-theme {
+:root,
+.light,
+.light-theme {
   --indigo-1: #fdfdfe;
   --indigo-2: #f7f9ff;
   --indigo-3: #edf2fe;
@@ -332,7 +358,9 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    :root, .light, .light-theme {
+    :root,
+    .light,
+    .light-theme {
       --indigo-1: color(display-p3 0.992 0.992 0.996);
       --indigo-2: color(display-p3 0.971 0.977 0.998);
       --indigo-3: color(display-p3 0.933 0.948 0.992);
@@ -350,7 +378,9 @@
 }
 
 /* indigo-alpha.css */
-:root, .light, .light-theme {
+:root,
+.light,
+.light-theme {
   --indigo-a1: #00008002;
   --indigo-a2: #0040ff08;
   --indigo-a3: #0047f112;
@@ -367,7 +397,9 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    :root, .light, .light-theme {
+    :root,
+    .light,
+    .light-theme {
       --indigo-a1: color(display-p3 0.02 0.02 0.51 / 0.008);
       --indigo-a2: color(display-p3 0.024 0.161 0.863 / 0.028);
       --indigo-a3: color(display-p3 0.008 0.239 0.886 / 0.067);
@@ -385,7 +417,8 @@
 }
 
 /* indigo-dark.css */
-.dark, .dark-theme {
+.dark,
+.dark-theme {
   --indigo-1: #11131f;
   --indigo-2: #141726;
   --indigo-3: #182449;
@@ -402,7 +435,8 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    .dark, .dark-theme {
+    .dark,
+    .dark-theme {
       --indigo-1: color(display-p3 0.068 0.074 0.118);
       --indigo-2: color(display-p3 0.081 0.089 0.144);
       --indigo-3: color(display-p3 0.105 0.141 0.275);
@@ -420,7 +454,8 @@
 }
 
 /* indigo-dark-alpha.css */
-.dark, .dark-theme {
+.dark,
+.dark-theme {
   --indigo-a1: #1133ff0f;
   --indigo-a2: #3354fa17;
   --indigo-a3: #2f62ff3c;
@@ -437,7 +472,8 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    .dark, .dark-theme {
+    .dark,
+    .dark-theme {
       --indigo-a1: color(display-p3 0.071 0.212 0.996 / 0.055);
       --indigo-a2: color(display-p3 0.251 0.345 0.988 / 0.085);
       --indigo-a3: color(display-p3 0.243 0.404 1 / 0.223);
@@ -455,7 +491,9 @@
 }
 
 /* violet.css */
-:root, .light, .light-theme {
+:root,
+.light,
+.light-theme {
   --violet-1: #fdfcfe;
   --violet-2: #faf8ff;
   --violet-3: #f4f0fe;
@@ -472,7 +510,9 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    :root, .light, .light-theme {
+    :root,
+    .light,
+    .light-theme {
       --violet-1: color(display-p3 0.991 0.988 0.995);
       --violet-2: color(display-p3 0.978 0.974 0.998);
       --violet-3: color(display-p3 0.953 0.943 0.993);
@@ -490,7 +530,9 @@
 }
 
 /* violet-alpha.css */
-:root, .light, .light-theme {
+:root,
+.light,
+.light-theme {
   --violet-a1: #5500aa03;
   --violet-a2: #4900ff07;
   --violet-a3: #4400ee0f;
@@ -507,7 +549,9 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    :root, .light, .light-theme {
+    :root,
+    .light,
+    .light-theme {
       --violet-a1: color(display-p3 0.349 0.024 0.675 / 0.012);
       --violet-a2: color(display-p3 0.161 0.024 0.863 / 0.028);
       --violet-a3: color(display-p3 0.204 0.004 0.871 / 0.059);
@@ -525,7 +569,8 @@
 }
 
 /* violet-dark.css */
-.dark, .dark-theme {
+.dark,
+.dark-theme {
   --violet-1: #14121f;
   --violet-2: #1b1525;
   --violet-3: #291f43;
@@ -542,7 +587,8 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    .dark, .dark-theme {
+    .dark,
+    .dark-theme {
       --violet-1: color(display-p3 0.077 0.071 0.118);
       --violet-2: color(display-p3 0.101 0.084 0.141);
       --violet-3: color(display-p3 0.154 0.123 0.256);
@@ -560,7 +606,8 @@
 }
 
 /* violet-dark-alpha.css */
-.dark, .dark-theme {
+.dark,
+.dark-theme {
   --violet-a1: #4422ff0f;
   --violet-a2: #853ff916;
   --violet-a3: #8354fe36;
@@ -577,7 +624,8 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    .dark, .dark-theme {
+    .dark,
+    .dark-theme {
       --violet-a1: color(display-p3 0.282 0.141 0.996 / 0.055);
       --violet-a2: color(display-p3 0.51 0.263 1 / 0.08);
       --violet-a3: color(display-p3 0.494 0.337 0.996 / 0.202);
@@ -595,7 +643,9 @@
 }
 
 /* purple.css */
-:root, .light, .light-theme {
+:root,
+.light,
+.light-theme {
   --purple-1: #fefcfe;
   --purple-2: #fbf7fe;
   --purple-3: #f7edfe;
@@ -612,7 +662,9 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    :root, .light, .light-theme {
+    :root,
+    .light,
+    .light-theme {
       --purple-1: color(display-p3 0.995 0.988 0.996);
       --purple-2: color(display-p3 0.983 0.971 0.993);
       --purple-3: color(display-p3 0.963 0.931 0.989);
@@ -630,7 +682,9 @@
 }
 
 /* purple-alpha.css */
-:root, .light, .light-theme {
+:root,
+.light,
+.light-theme {
   --purple-a1: #aa00aa03;
   --purple-a2: #8000e008;
   --purple-a3: #8e00f112;
@@ -647,7 +701,9 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    :root, .light, .light-theme {
+    :root,
+    .light,
+    .light-theme {
       --purple-a1: color(display-p3 0.675 0.024 0.675 / 0.012);
       --purple-a2: color(display-p3 0.443 0.024 0.722 / 0.028);
       --purple-a3: color(display-p3 0.506 0.008 0.835 / 0.071);
@@ -665,7 +721,8 @@
 }
 
 /* purple-dark.css */
-.dark, .dark-theme {
+.dark,
+.dark-theme {
   --purple-1: #18111b;
   --purple-2: #1e1523;
   --purple-3: #301c3b;
@@ -682,7 +739,8 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    .dark, .dark-theme {
+    .dark,
+    .dark-theme {
       --purple-1: color(display-p3 0.09 0.068 0.103);
       --purple-2: color(display-p3 0.113 0.082 0.134);
       --purple-3: color(display-p3 0.175 0.112 0.224);
@@ -700,7 +758,8 @@
 }
 
 /* purple-dark-alpha.css */
-.dark, .dark-theme {
+.dark,
+.dark-theme {
   --purple-a1: #b412f90b;
   --purple-a2: #b744f714;
   --purple-a3: #c150ff2d;
@@ -717,7 +776,8 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    .dark, .dark-theme {
+    .dark,
+    .dark-theme {
       --purple-a1: color(display-p3 0.686 0.071 0.996 / 0.038);
       --purple-a2: color(display-p3 0.722 0.286 0.996 / 0.072);
       --purple-a3: color(display-p3 0.718 0.349 0.996 / 0.169);
@@ -735,7 +795,9 @@
 }
 
 /* pink.css */
-:root, .light, .light-theme {
+:root,
+.light,
+.light-theme {
   --pink-1: #fffcfe;
   --pink-2: #fef7fb;
   --pink-3: #fee9f5;
@@ -752,7 +814,9 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    :root, .light, .light-theme {
+    :root,
+    .light,
+    .light-theme {
       --pink-1: color(display-p3 0.998 0.989 0.996);
       --pink-2: color(display-p3 0.992 0.97 0.985);
       --pink-3: color(display-p3 0.981 0.917 0.96);
@@ -770,7 +834,9 @@
 }
 
 /* pink-alpha.css */
-:root, .light, .light-theme {
+:root,
+.light,
+.light-theme {
   --pink-a1: #ff00aa03;
   --pink-a2: #e0008008;
   --pink-a3: #f4008c16;
@@ -787,7 +853,9 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    :root, .light, .light-theme {
+    :root,
+    .light,
+    .light-theme {
       --pink-a1: color(display-p3 0.675 0.024 0.675 / 0.012);
       --pink-a2: color(display-p3 0.757 0.02 0.51 / 0.032);
       --pink-a3: color(display-p3 0.765 0.008 0.529 / 0.083);
@@ -805,7 +873,8 @@
 }
 
 /* pink-dark.css */
-.dark, .dark-theme {
+.dark,
+.dark-theme {
   --pink-1: #191117;
   --pink-2: #21121d;
   --pink-3: #37172f;
@@ -822,7 +891,8 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    .dark, .dark-theme {
+    .dark,
+    .dark-theme {
       --pink-1: color(display-p3 0.093 0.068 0.089);
       --pink-2: color(display-p3 0.121 0.073 0.11);
       --pink-3: color(display-p3 0.198 0.098 0.179);
@@ -840,7 +910,8 @@
 }
 
 /* pink-dark-alpha.css */
-.dark, .dark-theme {
+.dark,
+.dark-theme {
   --pink-a1: #f412bc09;
   --pink-a2: #f420bb12;
   --pink-a3: #fe37cc29;
@@ -857,7 +928,8 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    .dark, .dark-theme {
+    .dark,
+    .dark-theme {
       --pink-a1: color(display-p3 0.984 0.071 0.855 / 0.03);
       --pink-a2: color(display-p3 1 0.2 0.8 / 0.059);
       --pink-a3: color(display-p3 1 0.294 0.886 / 0.139);
@@ -875,7 +947,9 @@
 }
 
 /* red.css */
-:root, .light, .light-theme {
+:root,
+.light,
+.light-theme {
   --red-1: #fffcfc;
   --red-2: #fff7f7;
   --red-3: #feebec;
@@ -892,7 +966,9 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    :root, .light, .light-theme {
+    :root,
+    .light,
+    .light-theme {
       --red-1: color(display-p3 0.998 0.989 0.988);
       --red-2: color(display-p3 0.995 0.971 0.971);
       --red-3: color(display-p3 0.985 0.925 0.925);
@@ -910,7 +986,9 @@
 }
 
 /* red-alpha.css */
-:root, .light, .light-theme {
+:root,
+.light,
+.light-theme {
   --red-a1: #ff000003;
   --red-a2: #ff000008;
   --red-a3: #f3000d14;
@@ -927,7 +1005,9 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    :root, .light, .light-theme {
+    :root,
+    .light,
+    .light-theme {
       --red-a1: color(display-p3 0.675 0.024 0.024 / 0.012);
       --red-a2: color(display-p3 0.863 0.024 0.024 / 0.028);
       --red-a3: color(display-p3 0.792 0.008 0.008 / 0.075);
@@ -945,7 +1025,8 @@
 }
 
 /* red-dark.css */
-.dark, .dark-theme {
+.dark,
+.dark-theme {
   --red-1: #191111;
   --red-2: #201314;
   --red-3: #3b1219;
@@ -962,7 +1043,8 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    .dark, .dark-theme {
+    .dark,
+    .dark-theme {
       --red-1: color(display-p3 0.093 0.068 0.067);
       --red-2: color(display-p3 0.118 0.077 0.079);
       --red-3: color(display-p3 0.211 0.081 0.099);
@@ -980,7 +1062,8 @@
 }
 
 /* red-dark-alpha.css */
-.dark, .dark-theme {
+.dark,
+.dark-theme {
   --red-a1: #f4121209;
   --red-a2: #f22f3e11;
   --red-a3: #ff173f2d;
@@ -997,7 +1080,8 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    .dark, .dark-theme {
+    .dark,
+    .dark-theme {
       --red-a1: color(display-p3 0.984 0.071 0.071 / 0.03);
       --red-a2: color(display-p3 0.996 0.282 0.282 / 0.055);
       --red-a3: color(display-p3 1 0.169 0.271 / 0.156);
@@ -1015,7 +1099,9 @@
 }
 
 /* orange.css */
-:root, .light, .light-theme {
+:root,
+.light,
+.light-theme {
   --orange-1: #fefcfb;
   --orange-2: #fff7ed;
   --orange-3: #ffefd6;
@@ -1032,7 +1118,9 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    :root, .light, .light-theme {
+    :root,
+    .light,
+    .light-theme {
       --orange-1: color(display-p3 0.995 0.988 0.985);
       --orange-2: color(display-p3 0.994 0.968 0.934);
       --orange-3: color(display-p3 0.989 0.938 0.85);
@@ -1050,7 +1138,9 @@
 }
 
 /* orange-alpha.css */
-:root, .light, .light-theme {
+:root,
+.light,
+.light-theme {
   --orange-a1: #c0400004;
   --orange-a2: #ff8e0012;
   --orange-a3: #ff9c0029;
@@ -1067,7 +1157,9 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    :root, .light, .light-theme {
+    :root,
+    .light,
+    .light-theme {
       --orange-a1: color(display-p3 0.757 0.267 0.024 / 0.016);
       --orange-a2: color(display-p3 0.886 0.533 0.008 / 0.067);
       --orange-a3: color(display-p3 0.922 0.584 0.008 / 0.15);
@@ -1085,7 +1177,8 @@
 }
 
 /* orange-dark.css */
-.dark, .dark-theme {
+.dark,
+.dark-theme {
   --orange-1: #17120e;
   --orange-2: #1e160f;
   --orange-3: #331e0b;
@@ -1102,7 +1195,8 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    .dark, .dark-theme {
+    .dark,
+    .dark-theme {
       --orange-1: color(display-p3 0.088 0.07 0.057);
       --orange-2: color(display-p3 0.113 0.089 0.061);
       --orange-3: color(display-p3 0.189 0.12 0.056);
@@ -1120,7 +1214,8 @@
 }
 
 /* orange-dark-alpha.css */
-.dark, .dark-theme {
+.dark,
+.dark-theme {
   --orange-a1: #ec360007;
   --orange-a2: #fe6d000e;
   --orange-a3: #fb6a0025;
@@ -1137,7 +1232,8 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    .dark, .dark-theme {
+    .dark,
+    .dark-theme {
       --orange-a1: color(display-p3 0.961 0.247 0 / 0.022);
       --orange-a2: color(display-p3 0.992 0.529 0 / 0.051);
       --orange-a3: color(display-p3 0.996 0.486 0 / 0.131);
@@ -1155,7 +1251,9 @@
 }
 
 /* amber.css */
-:root, .light, .light-theme {
+:root,
+.light,
+.light-theme {
   --amber-1: #fefdfb;
   --amber-2: #fefbe9;
   --amber-3: #fff7c2;
@@ -1172,7 +1270,9 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    :root, .light, .light-theme {
+    :root,
+    .light,
+    .light-theme {
       --amber-1: color(display-p3 0.995 0.992 0.985);
       --amber-2: color(display-p3 0.994 0.986 0.921);
       --amber-3: color(display-p3 0.994 0.969 0.782);
@@ -1190,7 +1290,9 @@
 }
 
 /* amber-alpha.css */
-:root, .light, .light-theme {
+:root,
+.light,
+.light-theme {
   --amber-a1: #c0800004;
   --amber-a2: #f4d10016;
   --amber-a3: #ffde003d;
@@ -1207,7 +1309,9 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    :root, .light, .light-theme {
+    :root,
+    .light,
+    .light-theme {
       --amber-a1: color(display-p3 0.757 0.514 0.024 / 0.016);
       --amber-a2: color(display-p3 0.902 0.804 0.008 / 0.079);
       --amber-a3: color(display-p3 0.965 0.859 0.004 / 0.22);
@@ -1225,7 +1329,8 @@
 }
 
 /* amber-dark.css */
-.dark, .dark-theme {
+.dark,
+.dark-theme {
   --amber-1: #16120c;
   --amber-2: #1d180f;
   --amber-3: #302008;
@@ -1242,7 +1347,8 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    .dark, .dark-theme {
+    .dark,
+    .dark-theme {
       --amber-1: color(display-p3 0.082 0.07 0.05);
       --amber-2: color(display-p3 0.111 0.094 0.064);
       --amber-3: color(display-p3 0.178 0.128 0.049);
@@ -1260,7 +1366,8 @@
 }
 
 /* amber-dark-alpha.css */
-.dark, .dark-theme {
+.dark,
+.dark-theme {
   --amber-a1: #e63c0006;
   --amber-a2: #fd9b000d;
   --amber-a3: #fa820022;
@@ -1277,7 +1384,8 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    .dark, .dark-theme {
+    .dark,
+    .dark-theme {
       --amber-a1: color(display-p3 0.992 0.298 0 / 0.017);
       --amber-a2: color(display-p3 0.988 0.651 0 / 0.047);
       --amber-a3: color(display-p3 1 0.6 0 / 0.118);
@@ -1295,7 +1403,9 @@
 }
 
 /* yellow.css */
-:root, .light, .light-theme {
+:root,
+.light,
+.light-theme {
   --yellow-1: #fdfdf9;
   --yellow-2: #fefce9;
   --yellow-3: #fffab8;
@@ -1312,7 +1422,9 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    :root, .light, .light-theme {
+    :root,
+    .light,
+    .light-theme {
       --yellow-1: color(display-p3 0.992 0.992 0.978);
       --yellow-2: color(display-p3 0.995 0.99 0.922);
       --yellow-3: color(display-p3 0.997 0.982 0.749);
@@ -1330,7 +1442,9 @@
 }
 
 /* yellow-alpha.css */
-:root, .light, .light-theme {
+:root,
+.light,
+.light-theme {
   --yellow-a1: #aaaa0006;
   --yellow-a2: #f4dd0016;
   --yellow-a3: #ffee0047;
@@ -1347,7 +1461,9 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    :root, .light, .light-theme {
+    :root,
+    .light,
+    .light-theme {
       --yellow-a1: color(display-p3 0.675 0.675 0.024 / 0.024);
       --yellow-a2: color(display-p3 0.953 0.855 0.008 / 0.079);
       --yellow-a3: color(display-p3 0.988 0.925 0.004 / 0.251);
@@ -1365,7 +1481,8 @@
 }
 
 /* yellow-dark.css */
-.dark, .dark-theme {
+.dark,
+.dark-theme {
   --yellow-1: #14120b;
   --yellow-2: #1b180f;
   --yellow-3: #2d2305;
@@ -1382,7 +1499,8 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    .dark, .dark-theme {
+    .dark,
+    .dark-theme {
       --yellow-1: color(display-p3 0.078 0.069 0.047);
       --yellow-2: color(display-p3 0.103 0.094 0.063);
       --yellow-3: color(display-p3 0.168 0.137 0.039);
@@ -1400,7 +1518,8 @@
 }
 
 /* yellow-dark-alpha.css */
-.dark, .dark-theme {
+.dark,
+.dark-theme {
   --yellow-a1: #d1510004;
   --yellow-a2: #f9b4000b;
   --yellow-a3: #ffaa001e;
@@ -1417,7 +1536,8 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    .dark, .dark-theme {
+    .dark,
+    .dark-theme {
       --yellow-a1: color(display-p3 0.973 0.369 0 / 0.013);
       --yellow-a2: color(display-p3 0.996 0.792 0 / 0.038);
       --yellow-a3: color(display-p3 0.996 0.71 0 / 0.11);
@@ -1435,7 +1555,9 @@
 }
 
 /* green.css */
-:root, .light, .light-theme {
+:root,
+.light,
+.light-theme {
   --green-1: #fbfefc;
   --green-2: #f4fbf6;
   --green-3: #e6f6eb;
@@ -1452,7 +1574,9 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    :root, .light, .light-theme {
+    :root,
+    .light,
+    .light-theme {
       --green-1: color(display-p3 0.986 0.996 0.989);
       --green-2: color(display-p3 0.963 0.983 0.967);
       --green-3: color(display-p3 0.913 0.964 0.925);
@@ -1470,7 +1594,9 @@
 }
 
 /* green-alpha.css */
-:root, .light, .light-theme {
+:root,
+.light,
+.light-theme {
   --green-a1: #00c04004;
   --green-a2: #00a32f0b;
   --green-a3: #00a43319;
@@ -1487,7 +1613,9 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    :root, .light, .light-theme {
+    :root,
+    .light,
+    .light-theme {
       --green-a1: color(display-p3 0.024 0.757 0.267 / 0.016);
       --green-a2: color(display-p3 0.024 0.565 0.129 / 0.036);
       --green-a3: color(display-p3 0.012 0.596 0.145 / 0.087);
@@ -1505,7 +1633,8 @@
 }
 
 /* green-dark.css */
-.dark, .dark-theme {
+.dark,
+.dark-theme {
   --green-1: #0e1512;
   --green-2: #121b17;
   --green-3: #132d21;
@@ -1522,7 +1651,8 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    .dark, .dark-theme {
+    .dark,
+    .dark-theme {
       --green-1: color(display-p3 0.062 0.083 0.071);
       --green-2: color(display-p3 0.079 0.106 0.09);
       --green-3: color(display-p3 0.1 0.173 0.133);
@@ -1540,7 +1670,8 @@
 }
 
 /* green-dark-alpha.css */
-.dark, .dark-theme {
+.dark,
+.dark-theme {
   --green-a1: #00de4505;
   --green-a2: #29f99d0b;
   --green-a3: #22ff991e;
@@ -1557,7 +1688,8 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    .dark, .dark-theme {
+    .dark,
+    .dark-theme {
       --green-a1: color(display-p3 0 0.992 0.298 / 0.017);
       --green-a2: color(display-p3 0.341 0.98 0.616 / 0.043);
       --green-a3: color(display-p3 0.376 0.996 0.655 / 0.114);
@@ -1575,7 +1707,9 @@
 }
 
 /* teal.css */
-:root, .light, .light-theme {
+:root,
+.light,
+.light-theme {
   --teal-1: #fafefd;
   --teal-2: #f3fbf9;
   --teal-3: #e0f8f3;
@@ -1592,7 +1726,9 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    :root, .light, .light-theme {
+    :root,
+    .light,
+    .light-theme {
       --teal-1: color(display-p3 0.983 0.996 0.992);
       --teal-2: color(display-p3 0.958 0.983 0.976);
       --teal-3: color(display-p3 0.895 0.971 0.952);
@@ -1610,7 +1746,9 @@
 }
 
 /* teal-alpha.css */
-:root, .light, .light-theme {
+:root,
+.light,
+.light-theme {
   --teal-a1: #00cc9905;
   --teal-a2: #00aa800c;
   --teal-a3: #00c69d1f;
@@ -1627,7 +1765,9 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    :root, .light, .light-theme {
+    :root,
+    .light,
+    .light-theme {
       --teal-a1: color(display-p3 0.024 0.757 0.514 / 0.016);
       --teal-a2: color(display-p3 0.02 0.647 0.467 / 0.044);
       --teal-a3: color(display-p3 0.004 0.741 0.557 / 0.106);
@@ -1645,7 +1785,8 @@
 }
 
 /* teal-dark.css */
-.dark, .dark-theme {
+.dark,
+.dark-theme {
   --teal-1: #0d1514;
   --teal-2: #111c1b;
   --teal-3: #0d2d2a;
@@ -1662,7 +1803,8 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    .dark, .dark-theme {
+    .dark,
+    .dark-theme {
       --teal-1: color(display-p3 0.059 0.083 0.079);
       --teal-2: color(display-p3 0.075 0.11 0.107);
       --teal-3: color(display-p3 0.087 0.175 0.165);
@@ -1680,7 +1822,8 @@
 }
 
 /* teal-dark-alpha.css */
-.dark, .dark-theme {
+.dark,
+.dark-theme {
   --teal-a1: #00deab05;
   --teal-a2: #12fbe60c;
   --teal-a3: #00ffe61e;
@@ -1697,7 +1840,8 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    .dark, .dark-theme {
+    .dark,
+    .dark-theme {
       --teal-a1: color(display-p3 0 0.992 0.761 / 0.017);
       --teal-a2: color(display-p3 0.235 0.988 0.902 / 0.047);
       --teal-a3: color(display-p3 0.235 1 0.898 / 0.118);
@@ -1715,7 +1859,9 @@
 }
 
 /* cyan.css */
-:root, .light, .light-theme {
+:root,
+.light,
+.light-theme {
   --cyan-1: #fafdfe;
   --cyan-2: #f2fafb;
   --cyan-3: #def7f9;
@@ -1732,7 +1878,9 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    :root, .light, .light-theme {
+    :root,
+    .light,
+    .light-theme {
       --cyan-1: color(display-p3 0.982 0.992 0.996);
       --cyan-2: color(display-p3 0.955 0.981 0.984);
       --cyan-3: color(display-p3 0.888 0.965 0.975);
@@ -1750,7 +1898,9 @@
 }
 
 /* cyan-alpha.css */
-:root, .light, .light-theme {
+:root,
+.light,
+.light-theme {
   --cyan-a1: #0099cc05;
   --cyan-a2: #009db10d;
   --cyan-a3: #00c2d121;
@@ -1767,7 +1917,9 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    :root, .light, .light-theme {
+    :root,
+    .light,
+    .light-theme {
       --cyan-a1: color(display-p3 0.02 0.608 0.804 / 0.02);
       --cyan-a2: color(display-p3 0.02 0.557 0.647 / 0.044);
       --cyan-a3: color(display-p3 0.004 0.694 0.796 / 0.114);
@@ -1785,7 +1937,8 @@
 }
 
 /* cyan-dark.css */
-.dark, .dark-theme {
+.dark,
+.dark-theme {
   --cyan-1: #0b161a;
   --cyan-2: #101b20;
   --cyan-3: #082c36;
@@ -1802,7 +1955,8 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    .dark, .dark-theme {
+    .dark,
+    .dark-theme {
       --cyan-1: color(display-p3 0.053 0.085 0.098);
       --cyan-2: color(display-p3 0.072 0.105 0.122);
       --cyan-3: color(display-p3 0.073 0.168 0.209);
@@ -1820,7 +1974,8 @@
 }
 
 /* cyan-dark-alpha.css */
-.dark, .dark-theme {
+.dark,
+.dark-theme {
   --cyan-a1: #0091f70a;
   --cyan-a2: #02a7f211;
   --cyan-a3: #00befd28;
@@ -1837,7 +1992,8 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    .dark, .dark-theme {
+    .dark,
+    .dark-theme {
       --cyan-a1: color(display-p3 0 0.647 0.992 / 0.034);
       --cyan-a2: color(display-p3 0.133 0.733 1 / 0.059);
       --cyan-a3: color(display-p3 0.122 0.741 0.996 / 0.152);
@@ -1855,7 +2011,9 @@
 }
 
 /* sky.css */
-:root, .light, .light-theme {
+:root,
+.light,
+.light-theme {
   --sky-1: #f9feff;
   --sky-2: #f1fafd;
   --sky-3: #e1f6fd;
@@ -1872,7 +2030,9 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    :root, .light, .light-theme {
+    :root,
+    .light,
+    .light-theme {
       --sky-1: color(display-p3 0.98 0.995 0.999);
       --sky-2: color(display-p3 0.953 0.98 0.99);
       --sky-3: color(display-p3 0.899 0.963 0.989);
@@ -1890,7 +2050,9 @@
 }
 
 /* sky-alpha.css */
-:root, .light, .light-theme {
+:root,
+.light,
+.light-theme {
   --sky-a1: #00d5ff06;
   --sky-a2: #00a4db0e;
   --sky-a3: #00b3ee1e;
@@ -1907,7 +2069,9 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    :root, .light, .light-theme {
+    :root,
+    .light,
+    .light-theme {
       --sky-a1: color(display-p3 0.02 0.804 1 / 0.02);
       --sky-a2: color(display-p3 0.024 0.592 0.757 / 0.048);
       --sky-a3: color(display-p3 0.004 0.655 0.886 / 0.102);
@@ -1925,7 +2089,8 @@
 }
 
 /* sky-dark.css */
-.dark, .dark-theme {
+.dark,
+.dark-theme {
   --sky-1: #0d141f;
   --sky-2: #111a27;
   --sky-3: #112840;
@@ -1942,7 +2107,8 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    .dark, .dark-theme {
+    .dark,
+    .dark-theme {
       --sky-1: color(display-p3 0.056 0.078 0.116);
       --sky-2: color(display-p3 0.075 0.101 0.149);
       --sky-3: color(display-p3 0.089 0.154 0.244);
@@ -1960,7 +2126,8 @@
 }
 
 /* sky-dark-alpha.css */
-.dark, .dark-theme {
+.dark,
+.dark-theme {
   --sky-a1: #0044ff0f;
   --sky-a2: #1171fb18;
   --sky-a3: #1184fc33;
@@ -1977,7 +2144,8 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    .dark, .dark-theme {
+    .dark,
+    .dark-theme {
       --sky-a1: color(display-p3 0 0.282 0.996 / 0.055);
       --sky-a2: color(display-p3 0.157 0.467 0.992 / 0.089);
       --sky-a3: color(display-p3 0.192 0.522 0.996 / 0.19);
@@ -1995,7 +2163,9 @@
 }
 
 /* lime.css */
-:root, .light, .light-theme {
+:root,
+.light,
+.light-theme {
   --lime-1: #fcfdfa;
   --lime-2: #f8faf3;
   --lime-3: #eef6d6;
@@ -2012,7 +2182,9 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    :root, .light, .light-theme {
+    :root,
+    .light,
+    .light-theme {
       --lime-1: color(display-p3 0.989 0.992 0.981);
       --lime-2: color(display-p3 0.975 0.98 0.954);
       --lime-3: color(display-p3 0.939 0.965 0.851);
@@ -2030,7 +2202,9 @@
 }
 
 /* lime-alpha.css */
-:root, .light, .light-theme {
+:root,
+.light,
+.light-theme {
   --lime-a1: #66990005;
   --lime-a2: #6b95000c;
   --lime-a3: #96c80029;
@@ -2047,7 +2221,9 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    :root, .light, .light-theme {
+    :root,
+    .light,
+    .light-theme {
       --lime-a1: color(display-p3 0.412 0.608 0.02 / 0.02);
       --lime-a2: color(display-p3 0.514 0.592 0.024 / 0.048);
       --lime-a3: color(display-p3 0.584 0.765 0.008 / 0.15);
@@ -2065,7 +2241,8 @@
 }
 
 /* lime-dark.css */
-.dark, .dark-theme {
+.dark,
+.dark-theme {
   --lime-1: #11130c;
   --lime-2: #151a10;
   --lime-3: #1f2917;
@@ -2082,7 +2259,8 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    .dark, .dark-theme {
+    .dark,
+    .dark-theme {
       --lime-1: color(display-p3 0.067 0.073 0.048);
       --lime-2: color(display-p3 0.086 0.1 0.067);
       --lime-3: color(display-p3 0.13 0.16 0.099);
@@ -2100,7 +2278,8 @@
 }
 
 /* lime-dark-alpha.css */
-.dark, .dark-theme {
+.dark,
+.dark-theme {
   --lime-a1: #11bb0003;
   --lime-a2: #78f7000a;
   --lime-a3: #9bfd4c1a;
@@ -2117,7 +2296,8 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    .dark, .dark-theme {
+    .dark,
+    .dark-theme {
       --lime-a1: color(display-p3 0.067 0.941 0 / 0.009);
       --lime-a2: color(display-p3 0.584 0.996 0.071 / 0.038);
       --lime-a3: color(display-p3 0.69 1 0.38 / 0.101);
@@ -2135,7 +2315,9 @@
 }
 
 /* jade.css */
-:root, .light, .light-theme {
+:root,
+.light,
+.light-theme {
   --jade-1: #fbfefd;
   --jade-2: #f4fbf7;
   --jade-3: #e6f7ed;
@@ -2152,7 +2334,9 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    :root, .light, .light-theme {
+    :root,
+    .light,
+    .light-theme {
       --jade-1: color(display-p3 0.986 0.996 0.992);
       --jade-2: color(display-p3 0.962 0.983 0.969);
       --jade-3: color(display-p3 0.912 0.965 0.932);
@@ -2170,7 +2354,9 @@
 }
 
 /* jade-alpha.css */
-:root, .light, .light-theme {
+:root,
+.light,
+.light-theme {
   --jade-a1: #00c08004;
   --jade-a2: #00a3460b;
   --jade-a3: #00ae4819;
@@ -2187,7 +2373,9 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    :root, .light, .light-theme {
+    :root,
+    .light,
+    .light-theme {
       --jade-a1: color(display-p3 0.024 0.757 0.514 / 0.016);
       --jade-a2: color(display-p3 0.024 0.612 0.22 / 0.04);
       --jade-a3: color(display-p3 0.012 0.596 0.235 / 0.087);
@@ -2205,7 +2393,8 @@
 }
 
 /* jade-dark.css */
-.dark, .dark-theme {
+.dark,
+.dark-theme {
   --jade-1: #0d1512;
   --jade-2: #121c18;
   --jade-3: #0f2e22;
@@ -2222,7 +2411,8 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    .dark, .dark-theme {
+    .dark,
+    .dark-theme {
       --jade-1: color(display-p3 0.059 0.083 0.071);
       --jade-2: color(display-p3 0.078 0.11 0.094);
       --jade-3: color(display-p3 0.091 0.176 0.138);
@@ -2240,7 +2430,8 @@
 }
 
 /* jade-dark-alpha.css */
-.dark, .dark-theme {
+.dark,
+.dark-theme {
   --jade-a1: #00de4505;
   --jade-a2: #27fba60c;
   --jade-a3: #02f99920;
@@ -2257,7 +2448,8 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    .dark, .dark-theme {
+    .dark,
+    .dark-theme {
       --jade-a1: color(display-p3 0 0.992 0.298 / 0.017);
       --jade-a2: color(display-p3 0.318 0.988 0.651 / 0.047);
       --jade-a3: color(display-p3 0.267 1 0.667 / 0.118);
@@ -2275,7 +2467,9 @@
 }
 
 /* crimson.css */
-:root, .light, .light-theme {
+:root,
+.light,
+.light-theme {
   --crimson-1: #fffcfd;
   --crimson-2: #fef7f9;
   --crimson-3: #ffe9f0;
@@ -2292,7 +2486,9 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    :root, .light, .light-theme {
+    :root,
+    .light,
+    .light-theme {
       --crimson-1: color(display-p3 0.998 0.989 0.992);
       --crimson-2: color(display-p3 0.991 0.969 0.976);
       --crimson-3: color(display-p3 0.987 0.917 0.941);
@@ -2310,7 +2506,9 @@
 }
 
 /* crimson-alpha.css */
-:root, .light, .light-theme {
+:root,
+.light,
+.light-theme {
   --crimson-a1: #ff005503;
   --crimson-a2: #e0004008;
   --crimson-a3: #ff005216;
@@ -2327,7 +2525,9 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    :root, .light, .light-theme {
+    :root,
+    .light,
+    .light-theme {
       --crimson-a1: color(display-p3 0.675 0.024 0.349 / 0.012);
       --crimson-a2: color(display-p3 0.757 0.02 0.267 / 0.032);
       --crimson-a3: color(display-p3 0.859 0.008 0.294 / 0.083);
@@ -2345,7 +2545,8 @@
 }
 
 /* crimson-dark.css */
-.dark, .dark-theme {
+.dark,
+.dark-theme {
   --crimson-1: #191114;
   --crimson-2: #201318;
   --crimson-3: #381525;
@@ -2362,7 +2563,8 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    .dark, .dark-theme {
+    .dark,
+    .dark-theme {
       --crimson-1: color(display-p3 0.093 0.068 0.078);
       --crimson-2: color(display-p3 0.117 0.078 0.095);
       --crimson-3: color(display-p3 0.203 0.091 0.143);
@@ -2380,7 +2582,8 @@
 }
 
 /* crimson-dark-alpha.css */
-.dark, .dark-theme {
+.dark,
+.dark-theme {
   --crimson-a1: #f4126709;
   --crimson-a2: #f22f7a11;
   --crimson-a3: #fe2a8b2a;
@@ -2397,7 +2600,8 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    .dark, .dark-theme {
+    .dark,
+    .dark-theme {
       --crimson-a1: color(display-p3 0.984 0.071 0.463 / 0.03);
       --crimson-a2: color(display-p3 0.996 0.282 0.569 / 0.055);
       --crimson-a3: color(display-p3 0.996 0.227 0.573 / 0.148);
@@ -2415,7 +2619,9 @@
 }
 
 /* plum.css */
-:root, .light, .light-theme {
+:root,
+.light,
+.light-theme {
   --plum-1: #fefcff;
   --plum-2: #fdf7fd;
   --plum-3: #fbebfb;
@@ -2432,7 +2638,9 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    :root, .light, .light-theme {
+    :root,
+    .light,
+    .light-theme {
       --plum-1: color(display-p3 0.995 0.988 0.999);
       --plum-2: color(display-p3 0.988 0.971 0.99);
       --plum-3: color(display-p3 0.973 0.923 0.98);
@@ -2450,7 +2658,9 @@
 }
 
 /* plum-alpha.css */
-:root, .light, .light-theme {
+:root,
+.light,
+.light-theme {
   --plum-a1: #aa00ff03;
   --plum-a2: #c000c008;
   --plum-a3: #cc00cc14;
@@ -2467,7 +2677,9 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    :root, .light, .light-theme {
+    :root,
+    .light,
+    .light-theme {
       --plum-a1: color(display-p3 0.675 0.024 1 / 0.012);
       --plum-a2: color(display-p3 0.58 0.024 0.58 / 0.028);
       --plum-a3: color(display-p3 0.655 0.008 0.753 / 0.079);
@@ -2485,7 +2697,8 @@
 }
 
 /* plum-dark.css */
-.dark, .dark-theme {
+.dark,
+.dark-theme {
   --plum-1: #181118;
   --plum-2: #201320;
   --plum-3: #351a35;
@@ -2502,7 +2715,8 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    .dark, .dark-theme {
+    .dark,
+    .dark-theme {
       --plum-1: color(display-p3 0.09 0.068 0.092);
       --plum-2: color(display-p3 0.118 0.077 0.121);
       --plum-3: color(display-p3 0.192 0.105 0.202);
@@ -2520,7 +2734,8 @@
 }
 
 /* plum-dark-alpha.css */
-.dark, .dark-theme {
+.dark,
+.dark-theme {
   --plum-a1: #f112f108;
   --plum-a2: #f22ff211;
   --plum-a3: #fd4cfd27;
@@ -2537,7 +2752,8 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   @media (color-gamut: p3) {
-    .dark, .dark-theme {
+    .dark,
+    .dark-theme {
       --plum-a1: color(display-p3 0.973 0.071 0.973 / 0.026);
       --plum-a2: color(display-p3 0.933 0.267 1 / 0.059);
       --plum-a3: color(display-p3 0.918 0.333 0.996 / 0.148);

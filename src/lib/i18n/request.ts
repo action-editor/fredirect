@@ -13,39 +13,39 @@ type Messages = Record<string, unknown>;
 
 /** English underneath, so a key a language has not translated yet shows in English. */
 function withEnglishFallback(base: Messages, overlay: Messages): Messages {
-	const out: Messages = { ...base };
-	for (const [key, value] of Object.entries(overlay)) {
-		const under = base[key];
-		out[key] =
-			value && typeof value === "object" && under && typeof under === "object"
-				? withEnglishFallback(under as Messages, value as Messages)
-				: value;
-	}
-	return out;
+  const out: Messages = { ...base };
+  for (const [key, value] of Object.entries(overlay)) {
+    const under = base[key];
+    out[key] =
+      value && typeof value === "object" && under && typeof under === "object"
+        ? withEnglishFallback(under as Messages, value as Messages)
+        : value;
+  }
+  return out;
 }
 
 /** Each language's messages, loaded only when a request needs it. */
 const LOADERS: Record<Locale, () => Promise<{ default: Messages }>> = {
-	en: async () => ({ default: en }),
-	es: () => import("./messages/es.json"),
-	fr: () => import("./messages/fr.json"),
-	it: () => import("./messages/it.json"),
-	pt: () => import("./messages/pt.json"),
-	hi: () => import("./messages/hi.json"),
-	ja: () => import("./messages/ja.json"),
-	zh: () => import("./messages/zh.json"),
+  en: async () => ({ default: en }),
+  es: () => import("./messages/es.json"),
+  fr: () => import("./messages/fr.json"),
+  it: () => import("./messages/it.json"),
+  pt: () => import("./messages/pt.json"),
+  hi: () => import("./messages/hi.json"),
+  ja: () => import("./messages/ja.json"),
+  zh: () => import("./messages/zh.json"),
 };
 
 async function loadMessages(locale: Locale): Promise<Messages> {
-	if (locale === DEFAULT_LOCALE) return en;
-	const own = (await LOADERS[locale]()).default;
-	return withEnglishFallback(en, own);
+  if (locale === DEFAULT_LOCALE) return en;
+  const own = (await LOADERS[locale]()).default;
+  return withEnglishFallback(en, own);
 }
 
 export default getRequestConfig(async () => {
-	const locale = resolveLocale(
-		(await cookies()).get(LOCALE_COOKIE)?.value,
-		(await headers()).get("accept-language"),
-	);
-	return { locale, messages: (await loadMessages(locale)) as typeof en };
+  const locale = resolveLocale(
+    (await cookies()).get(LOCALE_COOKIE)?.value,
+    (await headers()).get("accept-language"),
+  );
+  return { locale, messages: (await loadMessages(locale)) as typeof en };
 });

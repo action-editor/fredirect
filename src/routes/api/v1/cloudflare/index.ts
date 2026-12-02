@@ -4,7 +4,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { nextRoute } from "@/compat/route-handlers";
 
 export const Route = createFileRoute("/api/v1/cloudflare/")({
-	server: {
-		handlers: nextRoute(() => import("@/app/api/v1/cloudflare/route"), ["GET","DELETE"]),
-	},
+  server: {
+    handlers: nextRoute(() => import("@/app/api/v1/cloudflare/route"), ["GET", "DELETE"]),
+  },
 });

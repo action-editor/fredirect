@@ -9,17 +9,17 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 body {
-	background: var(--color-page-background);
-	color: var(--gray-12);
-	/*
+  background: var(--color-page-background);
+  color: var(--gray-12);
+  /*
 	 * The base text size, scaled by the Text size setting. Pages set it again on
 	 * .app-theme; this one reaches what is portalled to <body> outside it (the
 	 * tours, overlays), which otherwise took the browser's unscaled 16px. On
 	 * <body>, not <html>, so rem units stay 16px.
 	 */
-	font-size: var(--font-size-3);
-	/* The app font (app/theme/tokens.css), so panels portalled to <body> match the page. */
-	font-family: var(--font-ui);
+  font-size: var(--font-size-3);
+  /* The app font (app/theme/tokens.css), so panels portalled to <body> match the page. */
+  font-family: var(--font-ui);
 }
 
 /*
@@ -48,31 +48,31 @@ body {
 .fixed[data-state="open"],
 div[data-radix-menu-content],
 div[data-radix-context-menu-content-wrapper] {
-	color-scheme: light;
-	--or-bg: var(--gray-2);
-	--or-bg-secondary: var(--gray-3);
-	--or-bg-tertiary: var(--gray-4);
-	--or-bg-elevated: var(--gray-1);
-	--or-secondary: var(--gray-4);
-	--or-muted: var(--gray-3);
-	--or-card: var(--gray-1);
-	--or-popover: var(--gray-1);
-	--or-accent: var(--gray-3);
-	--or-text-primary: var(--gray-12);
-	--or-text-secondary: var(--gray-11);
-	--or-text-muted: var(--gray-11);
-	--or-primary: var(--brand);
-	--or-primary-fg: var(--brand-contrast);
-	--or-secondary-fg: var(--gray-12);
-	--or-muted-fg: var(--gray-11);
-	--or-destructive: var(--red-9);
-	--or-destructive-fg: var(--on-solid);
-	--or-border: var(--gray-6);
-	--or-input: var(--gray-6);
-	--or-ring: var(--brand);
-	--or-card-fg: var(--gray-12);
-	--or-popover-fg: var(--gray-12);
-	--or-accent-fg: var(--gray-12);
+  color-scheme: light;
+  --or-bg: var(--gray-2);
+  --or-bg-secondary: var(--gray-3);
+  --or-bg-tertiary: var(--gray-4);
+  --or-bg-elevated: var(--gray-1);
+  --or-secondary: var(--gray-4);
+  --or-muted: var(--gray-3);
+  --or-card: var(--gray-1);
+  --or-popover: var(--gray-1);
+  --or-accent: var(--gray-3);
+  --or-text-primary: var(--gray-12);
+  --or-text-secondary: var(--gray-11);
+  --or-text-muted: var(--gray-11);
+  --or-primary: var(--brand);
+  --or-primary-fg: var(--brand-contrast);
+  --or-secondary-fg: var(--gray-12);
+  --or-muted-fg: var(--gray-11);
+  --or-destructive: var(--red-9);
+  --or-destructive-fg: var(--on-solid);
+  --or-border: var(--gray-6);
+  --or-input: var(--gray-6);
+  --or-ring: var(--brand);
+  --or-card-fg: var(--gray-12);
+  --or-popover-fg: var(--gray-12);
+  --or-accent-fg: var(--gray-12);
 }
 
 /* ── Dark mode ──────────────────────────────────────────────── */
@@ -83,31 +83,31 @@ div[data-radix-context-menu-content-wrapper] {
 .dark .fixed[data-state="open"],
 .dark div[data-radix-menu-content],
 .dark div[data-radix-context-menu-content-wrapper] {
-	color-scheme: dark;
-	--or-bg: var(--gray-1);
-	--or-bg-secondary: var(--gray-2);
-	--or-bg-tertiary: var(--gray-4);
-	--or-bg-elevated: var(--gray-5);
-	--or-secondary: var(--gray-4);
-	--or-muted: var(--gray-4);
-	--or-card: var(--gray-2);
-	--or-popover: var(--gray-2);
-	--or-accent: var(--gray-4);
-	--or-text-primary: var(--gray-12);
-	--or-text-secondary: var(--gray-11);
-	--or-text-muted: var(--gray-11);
-	--or-primary: var(--brand);
-	--or-primary-fg: var(--brand-contrast);
-	--or-secondary-fg: var(--gray-12);
-	--or-muted-fg: var(--gray-11);
-	--or-destructive: var(--red-9);
-	--or-destructive-fg: var(--on-solid);
-	--or-border: var(--gray-6);
-	--or-input: var(--gray-6);
-	--or-ring: var(--brand);
-	--or-card-fg: var(--gray-12);
-	--or-popover-fg: var(--gray-12);
-	--or-accent-fg: var(--gray-12);
+  color-scheme: dark;
+  --or-bg: var(--gray-1);
+  --or-bg-secondary: var(--gray-2);
+  --or-bg-tertiary: var(--gray-4);
+  --or-bg-elevated: var(--gray-5);
+  --or-secondary: var(--gray-4);
+  --or-muted: var(--gray-4);
+  --or-card: var(--gray-2);
+  --or-popover: var(--gray-2);
+  --or-accent: var(--gray-4);
+  --or-text-primary: var(--gray-12);
+  --or-text-secondary: var(--gray-11);
+  --or-text-muted: var(--gray-11);
+  --or-primary: var(--brand);
+  --or-primary-fg: var(--brand-contrast);
+  --or-secondary-fg: var(--gray-12);
+  --or-muted-fg: var(--gray-11);
+  --or-destructive: var(--red-9);
+  --or-destructive-fg: var(--on-solid);
+  --or-border: var(--gray-6);
+  --or-input: var(--gray-6);
+  --or-ring: var(--brand);
+  --or-card-fg: var(--gray-12);
+  --or-popover-fg: var(--gray-12);
+  --or-accent-fg: var(--gray-12);
 }
 
 /*
@@ -116,45 +116,45 @@ div[data-radix-context-menu-content-wrapper] {
  * translucent grays that turn with the light and dark theme.
  */
 .openreel-editor ::-webkit-scrollbar {
-	width: 8px;
-	height: 8px;
+  width: 8px;
+  height: 8px;
 }
 
 .openreel-editor ::-webkit-scrollbar-track {
-	background: transparent;
+  background: transparent;
 }
 
 .openreel-editor ::-webkit-scrollbar-thumb {
-	background: var(--scrollbar-thumb);
-	border-radius: var(--radius-2);
-	border: 2px solid transparent;
-	background-clip: padding-box;
+  background: var(--scrollbar-thumb);
+  border-radius: var(--radius-2);
+  border: 2px solid transparent;
+  background-clip: padding-box;
 }
 
 .openreel-editor ::-webkit-scrollbar-thumb:hover {
-	background: var(--scrollbar-thumb-hover);
-	border: 2px solid transparent;
-	background-clip: padding-box;
+  background: var(--scrollbar-thumb-hover);
+  border: 2px solid transparent;
+  background-clip: padding-box;
 }
 
 .openreel-editor ::-webkit-scrollbar-corner {
-	background: transparent;
+  background: transparent;
 }
 
 /* Firefox scrollbar styling */
 .openreel-editor * {
-	scrollbar-width: thin;
-	scrollbar-color: var(--scrollbar-thumb) transparent;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
 }
 
 /* A scroll area that draws its own arrows or fade instead of a scrollbar.
    Unlayered and scoped like the rule above, which it has to override. */
 .openreel-editor .scrollbar-none {
-	scrollbar-width: none;
+  scrollbar-width: none;
 }
 
 .openreel-editor .scrollbar-none::-webkit-scrollbar {
-	display: none;
+  display: none;
 }
 
 /*
@@ -162,9 +162,9 @@ div[data-radix-context-menu-content-wrapper] {
  * reload and dismisses dialogs. Keep modal fields at 16px on phones.
  */
 @media (max-width: 640px) {
-	[role="dialog"] input,
-	[role="dialog"] select,
-	[role="dialog"] textarea {
-		font-size: 16px;
-	}
+  [role="dialog"] input,
+  [role="dialog"] select,
+  [role="dialog"] textarea {
+    font-size: 16px;
+  }
 }

@@ -1,18 +1,18 @@
 import type { NextRequest } from "@/compat/next-server";
 import { authCallbackUrl, completeSignIn } from "@/lib/auth/app";
 import {
-	bodyEmail,
-	contextFromBody,
-	isBadCredentials,
-	isEmailNotConfirmed,
-	isRateLimited,
-	json,
-	looksLikeEmail,
-	MIN_PASSWORD_LENGTH,
-	originOf,
-	readAuthBody,
-	sessionHeaders,
-	signInFailure,
+  bodyEmail,
+  contextFromBody,
+  isBadCredentials,
+  isEmailNotConfirmed,
+  isRateLimited,
+  json,
+  looksLikeEmail,
+  MIN_PASSWORD_LENGTH,
+  originOf,
+  readAuthBody,
+  sessionHeaders,
+  signInFailure,
 } from "@/lib/auth/app-route";
 import { createClient } from "@/lib/supabase/server";
 
@@ -26,52 +26,58 @@ import { createClient } from "@/lib/supabase/server";
 export const runtime = "nodejs";
 
 export async function POST(request: NextRequest): Promise<Response> {
-	const body = await readAuthBody(request);
-	const mode = body.mode === "sign-up" ? "sign-up" : body.mode === "sign-in" ? "sign-in" : null;
-	if (!mode) return json(400, { error: "Choose sign in or create account." });
-	const email = bodyEmail(body);
-	const password = typeof body.password === "string" ? body.password : "";
-	if (!looksLikeEmail(email)) return json(400, { error: "Enter a valid email address." });
-	if (password.length < MIN_PASSWORD_LENGTH) {
-		return json(400, { error: `Use a password of at least ${MIN_PASSWORD_LENGTH} characters.` });
-	}
-	const ctx = contextFromBody(body);
-	const origin = originOf(request);
-	const supabase = await createClient();
+  const body = await readAuthBody(request);
+  const mode = body.mode === "sign-up" ? "sign-up" : body.mode === "sign-in" ? "sign-in" : null;
+  if (!mode) return json(400, { error: "Choose sign in or create account." });
+  const email = bodyEmail(body);
+  const password = typeof body.password === "string" ? body.password : "";
+  if (!looksLikeEmail(email)) return json(400, { error: "Enter a valid email address." });
+  if (password.length < MIN_PASSWORD_LENGTH) {
+    return json(400, { error: `Use a password of at least ${MIN_PASSWORD_LENGTH} characters.` });
+  }
+  const ctx = contextFromBody(body);
+  const origin = originOf(request);
+  const supabase = await createClient();
 
-	if (mode === "sign-up") {
-		const { data, error } = await supabase.auth.signUp({
-			email,
-			password,
-			options: { emailRedirectTo: authCallbackUrl(origin, ctx) },
-		});
-		if (error) {
-			if (isRateLimited(error)) {
-				return json(429, { error: "Please wait a minute before trying again." });
-			}
-			console.warn("[app-auth] sign-up failed", error.message);
-			return json(400, { error: error.message || "We could not create that account." });
-		}
-		if (!data.session) return json(200, { pending: "confirm_email" });
-	} else {
-		const { error } = await supabase.auth.signInWithPassword({ email, password });
-		if (error) {
-			if (isEmailNotConfirmed(error)) {
-				return json(400, { error: "Confirm your email address first. Check your inbox for the link." });
-			}
-			if (isRateLimited(error)) {
-				return json(429, { error: "Please wait a minute before trying again." });
-			}
-			if (isBadCredentials(error)) return json(400, { error: "Email or password is not right." });
-			console.warn("[app-auth] password sign-in failed", error.message);
-			return json(400, { error: "Email or password is not right." });
-		}
-	}
+  if (mode === "sign-up") {
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: { emailRedirectTo: authCallbackUrl(origin, ctx) },
+    });
+    if (error) {
+      if (isRateLimited(error)) {
+        return json(429, { error: "Please wait a minute before trying again." });
+      }
+      console.warn("[app-auth] sign-up failed", error.message);
+      return json(400, { error: error.message || "We could not create that account." });
+    }
+    if (!data.session) return json(200, { pending: "confirm_email" });
+  } else {
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) {
+      if (isEmailNotConfirmed(error)) {
+        return json(400, {
+          error: "Confirm your email address first. Check your inbox for the link.",
+        });
+      }
+      if (isRateLimited(error)) {
+        return json(429, { error: "Please wait a minute before trying again." });
+      }
+      if (isBadCredentials(error)) return json(400, { error: "Email or password is not right." });
+      console.warn("[app-auth] password sign-in failed", error.message);
+      return json(400, { error: "Email or password is not right." });
+    }
+  }
 
-	try {
-		const done = await completeSignIn({ supabase, origin, ...ctx });
-		return json(200, { next: done.location, created: done.created }, await sessionHeaders(done.cookie));
-	} catch (err) {
-		return signInFailure(err);
-	}
+  try {
+    const done = await completeSignIn({ supabase, origin, ...ctx });
+    return json(
+      200,
+      { next: done.location, created: done.created },
+      await sessionHeaders(done.cookie),
+    );
+  } catch (err) {
+    return signInFailure(err);
+  }
 }

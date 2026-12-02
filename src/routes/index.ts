@@ -11,29 +11,29 @@ import { linkGroupForHost } from "@/lib/short-links/hosts";
  * site's settings applied (lib/home-page.ts).
  */
 async function isLinkDomain(request: Request): Promise<boolean> {
-	const host = request.headers.get("host") ?? new URL(request.url).host;
-	return Boolean(await linkGroupForHost(host));
+  const host = request.headers.get("host") ?? new URL(request.url).host;
+  return Boolean(await linkGroupForHost(host));
 }
 
 async function home(): Promise<Response> {
-	return new Response(homePageFor(await getSiteBrand()), {
-		headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=60" },
-	});
+  return new Response(homePageFor(await getSiteBrand()), {
+    headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=60" },
+  });
 }
 
 export const Route = createFileRoute("/")({
-	server: {
-		handlers: {
-			GET: async ({ request }) => {
-				if (!(await isLinkDomain(request))) return home();
-				const { renderVisit } = await import("@/app/[slug]/route");
-				return renderVisit(new NextRequest(request), "");
-			},
-			POST: async ({ request }) => {
-				if (!(await isLinkDomain(request))) return new Response(null, { status: 405 });
-				const { submitLinkPassword } = await import("@/app/[slug]/route");
-				return submitLinkPassword(new NextRequest(request), "");
-			},
-		},
-	},
+  server: {
+    handlers: {
+      GET: async ({ request }) => {
+        if (!(await isLinkDomain(request))) return home();
+        const { renderVisit } = await import("@/app/[slug]/route");
+        return renderVisit(new NextRequest(request), "");
+      },
+      POST: async ({ request }) => {
+        if (!(await isLinkDomain(request))) return new Response(null, { status: 405 });
+        const { submitLinkPassword } = await import("@/app/[slug]/route");
+        return submitLinkPassword(new NextRequest(request), "");
+      },
+    },
+  },
 });

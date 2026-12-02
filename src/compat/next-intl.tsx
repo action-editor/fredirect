@@ -12,19 +12,19 @@ type ProviderProps = Partial<ComponentProps<typeof IntlProvider>> & { children?:
 
 /** With no props it passes on the language and messages of the provider above it. */
 export function NextIntlClientProvider(props: ProviderProps) {
-	if (props.locale && props.messages) {
-		return <IntlProvider {...(props as ComponentProps<typeof IntlProvider>)} />;
-	}
-	return <Inherited {...props} />;
+  if (props.locale && props.messages) {
+    return <IntlProvider {...(props as ComponentProps<typeof IntlProvider>)} />;
+  }
+  return <Inherited {...props} />;
 }
 
 function Inherited(props: ProviderProps) {
-	const locale = useLocale();
-	const messages = useMessages();
-	const timeZone = useTimeZone();
-	return (
-		<IntlProvider locale={locale} messages={messages} timeZone={timeZone} {...props}>
-			{props.children}
-		</IntlProvider>
-	);
+  const locale = useLocale();
+  const messages = useMessages();
+  const timeZone = useTimeZone();
+  return (
+    <IntlProvider locale={locale} messages={messages} timeZone={timeZone} {...props}>
+      {props.children}
+    </IntlProvider>
+  );
 }

@@ -4,7 +4,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { nextRoute } from "@/compat/route-handlers";
 
 export const Route = createFileRoute("/api/auth/logout/")({
-	server: {
-		handlers: nextRoute(() => import("@/app/api/auth/logout/route"), ["GET"]),
-	},
+  server: {
+    handlers: nextRoute(() => import("@/app/api/auth/logout/route"), ["GET"]),
+  },
 });

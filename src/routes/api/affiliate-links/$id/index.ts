@@ -4,7 +4,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { nextRoute } from "@/compat/route-handlers";
 
 export const Route = createFileRoute("/api/affiliate-links/$id/")({
-	server: {
-		handlers: nextRoute(() => import("@/app/api/affiliate-links/[id]/route"), ["PATCH","DELETE"]),
-	},
+  server: {
+    handlers: nextRoute(() => import("@/app/api/affiliate-links/[id]/route"), ["PATCH", "DELETE"]),
+  },
 });

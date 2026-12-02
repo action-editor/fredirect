@@ -6,20 +6,20 @@ import { getServiceSupabase } from "@/lib/supabase/service";
  * holder from a member of the app; every account is a member now.)
  */
 export async function shortLinkSession(internalUserId: string): Promise<{
-	allowed: boolean;
-	member: boolean;
+  allowed: boolean;
+  member: boolean;
 }> {
-	if (!internalUserId) return { allowed: false, member: false };
-	const { data } = await getServiceSupabase()
-		.from("users")
-		.select("id")
-		.eq("id", internalUserId)
-		.maybeSingle();
-	return data ? { allowed: true, member: true } : { allowed: false, member: false };
+  if (!internalUserId) return { allowed: false, member: false };
+  const { data } = await getServiceSupabase()
+    .from("users")
+    .select("id")
+    .eq("id", internalUserId)
+    .maybeSingle();
+  return data ? { allowed: true, member: true } : { allowed: false, member: false };
 }
 
 export async function internalUserHasShortLinkAccess(internalUserId: string): Promise<boolean> {
-	return (await shortLinkSession(internalUserId)).allowed;
+  return (await shortLinkSession(internalUserId)).allowed;
 }
 
 /**
@@ -27,5 +27,5 @@ export async function internalUserHasShortLinkAccess(internalUserId: string): Pr
  * links-only catalog was for accounts that held only the link plan.
  */
 export async function mcpCatalogForUser(_internalUserId: string): Promise<"full" | "links"> {
-	return "full";
+  return "full";
 }

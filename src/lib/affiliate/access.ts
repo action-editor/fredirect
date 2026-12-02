@@ -9,5 +9,5 @@ export type AffiliateAuth = LinkAuth;
  * scope: programs filed on the one install were open to everyone.
  */
 export function authorizeAffiliate(request: NextRequest): Promise<AffiliateAuth> {
-	return authorizeLinks(request);
+  return authorizeLinks(request);
 }

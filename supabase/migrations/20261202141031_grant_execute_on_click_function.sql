@@ -1,0 +1,1 @@
+GRANT EXECUTE ON FUNCTION public.increment_clicks(text) TO anon, authenticated;

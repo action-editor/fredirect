@@ -16,103 +16,106 @@ import { safeNextPath } from "@/lib/sites/next-path";
 export const MIN_PASSWORD_LENGTH = 8;
 
 export type AuthBody = {
-	mode?: unknown;
-	email?: unknown;
-	password?: unknown;
-	token?: unknown;
-	next?: unknown;
-	updates?: unknown;
-	site?: unknown;
+  mode?: unknown;
+  email?: unknown;
+  password?: unknown;
+  token?: unknown;
+  next?: unknown;
+  updates?: unknown;
+  site?: unknown;
 };
 
 export async function readAuthBody(request: Request): Promise<AuthBody> {
-	try {
-		const body = (await request.json()) as unknown;
-		return body && typeof body === "object" ? (body as AuthBody) : {};
-	} catch {
-		return {};
-	}
+  try {
+    const body = (await request.json()) as unknown;
+    return body && typeof body === "object" ? (body as AuthBody) : {};
+  } catch {
+    return {};
+  }
 }
 
 /** Pure: `site` kept only when it is a short slug (action-editor, fredirect). */
 export function siteSlug(value: unknown): string | null {
-	if (typeof value !== "string") return null;
-	const slug = value.trim();
-	return /^[a-z0-9-]{1,32}$/i.test(slug) ? slug : null;
+  if (typeof value !== "string") return null;
+  const slug = value.trim();
+  return /^[a-z0-9-]{1,32}$/i.test(slug) ? slug : null;
 }
 
 export function contextFromBody(body: AuthBody): SignInContext {
-	return {
-		next: safeNextPath(typeof body.next === "string" ? body.next : null),
-		site: siteSlug(body.site),
-		updates: updatesFlag(body.updates),
-	};
+  return {
+    next: safeNextPath(typeof body.next === "string" ? body.next : null),
+    site: siteSlug(body.site),
+    updates: updatesFlag(body.updates),
+  };
 }
 
 export function contextFromQuery(params: URLSearchParams): SignInContext {
-	return {
-		next: safeNextPath(params.get("next")),
-		site: siteSlug(params.get("site")),
-		updates: updatesFlag(params.get("updates")),
-	};
+  return {
+    next: safeNextPath(params.get("next")),
+    site: siteSlug(params.get("site")),
+    updates: updatesFlag(params.get("updates")),
+  };
 }
 
 export function bodyEmail(body: AuthBody): string {
-	return normalizeAuthEmail(typeof body.email === "string" ? body.email : "");
+  return normalizeAuthEmail(typeof body.email === "string" ? body.email : "");
 }
 
 /** Pure: a loose shape check so we never send junk to Supabase. */
 export function looksLikeEmail(email: string): boolean {
-	return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && email.length <= 254;
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && email.length <= 254;
 }
 
 export function json(status: number, body: Record<string, unknown>, headers?: Headers): Response {
-	const h = headers ?? new Headers();
-	h.set("Content-Type", "application/json; charset=utf-8");
-	h.set("Cache-Control", "no-store");
-	return new Response(JSON.stringify(body), { status, headers: h });
+  const h = headers ?? new Headers();
+  h.set("Content-Type", "application/json; charset=utf-8");
+  h.set("Cache-Control", "no-store");
+  return new Response(JSON.stringify(body), { status, headers: h });
 }
 
 /** `Set-Cookie` values that drop every Supabase cookie still in the jar. */
 export async function clearSupabaseCookieHeaders(): Promise<string[]> {
-	const jar = await cookies();
-	return jar
-		.getAll()
-		.filter((c) => c.name.startsWith("sb-") && c.value !== "")
-		.map((c) => `${c.name}=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax`);
+  const jar = await cookies();
+  return jar
+    .getAll()
+    .filter((c) => c.name.startsWith("sb-") && c.value !== "")
+    .map((c) => `${c.name}=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax`);
 }
 
 /** Headers for a finished sign-in: the app cookie set, Supabase's cleared. */
-export async function sessionHeaders(cookie: string, extra?: Record<string, string>): Promise<Headers> {
-	const headers = new Headers(extra);
-	headers.append("Set-Cookie", cookie);
-	for (const clear of await clearSupabaseCookieHeaders()) headers.append("Set-Cookie", clear);
-	return headers;
+export async function sessionHeaders(
+  cookie: string,
+  extra?: Record<string, string>,
+): Promise<Headers> {
+  const headers = new Headers(extra);
+  headers.append("Set-Cookie", cookie);
+  for (const clear of await clearSupabaseCookieHeaders()) headers.append("Set-Cookie", clear);
+  return headers;
 }
 
 /** Pure: Supabase's email send rate limit. */
 export function isRateLimited(error: unknown): boolean {
-	if (!isAuthApiError(error)) return false;
-	if (error.status === 429) return true;
-	return /rate limit/i.test(error.message);
+  if (!isAuthApiError(error)) return false;
+  if (error.status === 429) return true;
+  return /rate limit/i.test(error.message);
 }
 
 /** Pure: the credentials were wrong, not the service. */
 export function isBadCredentials(error: unknown): boolean {
-	if (!isAuthApiError(error)) return false;
-	return error.code === "invalid_credentials" || error.status === 400;
+  if (!isAuthApiError(error)) return false;
+  return error.code === "invalid_credentials" || error.status === 400;
 }
 
 export function isEmailNotConfirmed(error: unknown): boolean {
-	return isAuthApiError(error) && error.code === "email_not_confirmed";
+  return isAuthApiError(error) && error.code === "email_not_confirmed";
 }
 
 /** A thrown {@link AuthSignInError} or anything else, as a JSON error response. */
 export function signInFailure(err: unknown): Response {
-	console.warn("[app-auth] sign-in failed", err);
-	return json(400, { error: authSignInErrorMessage(err) });
+  console.warn("[app-auth] sign-in failed", err);
+  return json(400, { error: authSignInErrorMessage(err) });
 }
 
 export function originOf(request: NextRequest): string {
-	return request.nextUrl.origin;
+  return request.nextUrl.origin;
 }

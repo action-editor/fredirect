@@ -10,27 +10,27 @@ type RequestConfig = { locale: string; messages: Record<string, unknown>; timeZo
 
 /** Under Next.js this registers the config; here it is just the function. */
 export function getRequestConfig<T extends () => Promise<RequestConfig>>(fn: T): T {
-	return fn;
+  return fn;
 }
 
 export async function getRequestIntl(): Promise<RequestConfig> {
-	return (requestConfig as unknown as () => Promise<RequestConfig>)();
+  return (requestConfig as unknown as () => Promise<RequestConfig>)();
 }
 
 export async function getLocale(): Promise<string> {
-	return (await getRequestIntl()).locale;
+  return (await getRequestIntl()).locale;
 }
 
 export async function getMessages(): Promise<Record<string, unknown>> {
-	return (await getRequestIntl()).messages;
+  return (await getRequestIntl()).messages;
 }
 
 export async function getTranslations(arg?: string | { locale?: string; namespace?: string }) {
-	const { locale, messages } = await getRequestIntl();
-	const namespace = typeof arg === "string" ? arg : arg?.namespace;
-	return createTranslator({
-		locale: (typeof arg === "object" && arg.locale) || locale,
-		messages,
-		namespace,
-	} as Parameters<typeof createTranslator>[0]);
+  const { locale, messages } = await getRequestIntl();
+  const namespace = typeof arg === "string" ? arg : arg?.namespace;
+  return createTranslator({
+    locale: (typeof arg === "object" && arg.locale) || locale,
+    messages,
+    namespace,
+  } as Parameters<typeof createTranslator>[0]);
 }

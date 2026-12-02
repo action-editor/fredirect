@@ -1,14 +1,14 @@
 import type { NextRequest } from "@/compat/next-server";
 import { completeSignIn } from "@/lib/auth/app";
 import {
-	bodyEmail,
-	contextFromBody,
-	json,
-	looksLikeEmail,
-	originOf,
-	readAuthBody,
-	sessionHeaders,
-	signInFailure,
+  bodyEmail,
+  contextFromBody,
+  json,
+  looksLikeEmail,
+  originOf,
+  readAuthBody,
+  sessionHeaders,
+  signInFailure,
 } from "@/lib/auth/app-route";
 import { createClient } from "@/lib/supabase/server";
 
@@ -21,22 +21,27 @@ import { createClient } from "@/lib/supabase/server";
 export const runtime = "nodejs";
 
 export async function POST(request: NextRequest): Promise<Response> {
-	const body = await readAuthBody(request);
-	const email = bodyEmail(body);
-	const token = typeof body.token === "string" ? body.token.replace(/\s+/g, "") : "";
-	if (!looksLikeEmail(email)) return json(400, { error: "Enter a valid email address." });
-	if (!/^\d{6,10}$/.test(token)) return json(400, { error: "Enter the 6-digit code from the email." });
-	const ctx = contextFromBody(body);
-	const supabase = await createClient();
-	const { error } = await supabase.auth.verifyOtp({ email, token, type: "email" });
-	if (error) {
-		console.warn("[app-auth] otp verify failed", error.message);
-		return json(400, { error: "That code is not right or has expired." });
-	}
-	try {
-		const done = await completeSignIn({ supabase, origin: originOf(request), ...ctx });
-		return json(200, { next: done.location, created: done.created }, await sessionHeaders(done.cookie));
-	} catch (err) {
-		return signInFailure(err);
-	}
+  const body = await readAuthBody(request);
+  const email = bodyEmail(body);
+  const token = typeof body.token === "string" ? body.token.replace(/\s+/g, "") : "";
+  if (!looksLikeEmail(email)) return json(400, { error: "Enter a valid email address." });
+  if (!/^\d{6,10}$/.test(token))
+    return json(400, { error: "Enter the 6-digit code from the email." });
+  const ctx = contextFromBody(body);
+  const supabase = await createClient();
+  const { error } = await supabase.auth.verifyOtp({ email, token, type: "email" });
+  if (error) {
+    console.warn("[app-auth] otp verify failed", error.message);
+    return json(400, { error: "That code is not right or has expired." });
+  }
+  try {
+    const done = await completeSignIn({ supabase, origin: originOf(request), ...ctx });
+    return json(
+      200,
+      { next: done.location, created: done.created },
+      await sessionHeaders(done.cookie),
+    );
+  } catch (err) {
+    return signInFailure(err);
+  }
 }

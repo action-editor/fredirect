@@ -4,7 +4,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { nextRoute } from "@/compat/route-handlers";
 
 export const Route = createFileRoute("/api/mcp/")({
-	server: {
-		handlers: nextRoute(() => import("@/app/api/mcp/route"), ["GET","POST","OPTIONS"]),
-	},
+  server: {
+    handlers: nextRoute(() => import("@/app/api/mcp/route"), ["GET", "POST", "OPTIONS"]),
+  },
 });

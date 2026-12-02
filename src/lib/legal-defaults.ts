@@ -11,14 +11,14 @@ import type { SiteBrand } from "@/lib/site-settings";
 export const LEGAL_UPDATED = "December 3, 2026";
 
 function contact(site: SiteBrand): string {
-	return site.supportEmail
-		? `[${site.supportEmail}](mailto:${site.supportEmail})`
-		: "the contact details on this site";
+  return site.supportEmail
+    ? `[${site.supportEmail}](mailto:${site.supportEmail})`
+    : "the contact details on this site";
 }
 
 export function defaultPrivacy(site: SiteBrand): string {
-	const name = site.siteName;
-	return `${name} at ${site.domain} makes short links, bonus pages and QR codes and counts their clicks and sales. It is run by ${site.operatorName} ("we"). Questions and requests go to ${contact(site)}.
+  const name = site.siteName;
+  return `${name} at ${site.domain} makes short links, bonus pages and QR codes and counts their clicks and sales. It is run by ${site.operatorName} ("we"). Questions and requests go to ${contact(site)}.
 
 ## What we collect from account holders
 
@@ -70,7 +70,7 @@ We may update this policy by posting a new version here with a new date. Links a
 }
 
 export function defaultTerms(site: SiteBrand): string {
-	return `These terms cover short links, bonus pages, QR codes, pixels, postbacks and the other link tools at ${site.domain}, run by ${site.operatorName} ("we"). Creating an account, or creating or changing a link, means you agree to them.
+  return `These terms cover short links, bonus pages, QR codes, pixels, postbacks and the other link tools at ${site.domain}, run by ${site.operatorName} ("we"). Creating an account, or creating or changing a link, means you agree to them.
 
 ## Your links
 

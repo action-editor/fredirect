@@ -15,62 +15,62 @@ export const STANDALONE_FONT = "system-ui, -apple-system, 'Segoe UI', Roboto, sa
 export const STANDALONE_MONO = "ui-monospace, Menlo, monospace";
 
 export type StandaloneColors = {
-	/** The page behind everything (page background). */
-	page: string;
-	/** A card or field on the page (gray-2). */
-	surface: string;
-	/** A raised or pressed surface (gray-3). */
-	surfaceRaised: string;
-	/** Lines and field outlines (gray-6). */
-	border: string;
-	/** Stronger lines, such as a secondary button's outline (gray-7). */
-	borderStrong: string;
-	/** Body text and headings (gray-12). */
-	text: string;
-	/** Secondary text (gray-11). */
-	muted: string;
-	/** Buttons and links: the accent colour (blue-9), its hover (blue-10) and its text form (blue-11). */
-	accent: string;
-	accentHover: string;
-	accentText: string;
-	/** Text on the accent colour. */
-	onAccent: string;
-	/** Success text: the brand green's text form. */
-	success: string;
-	/** Error text (red-11). */
-	danger: string;
+  /** The page behind everything (page background). */
+  page: string;
+  /** A card or field on the page (gray-2). */
+  surface: string;
+  /** A raised or pressed surface (gray-3). */
+  surfaceRaised: string;
+  /** Lines and field outlines (gray-6). */
+  border: string;
+  /** Stronger lines, such as a secondary button's outline (gray-7). */
+  borderStrong: string;
+  /** Body text and headings (gray-12). */
+  text: string;
+  /** Secondary text (gray-11). */
+  muted: string;
+  /** Buttons and links: the accent colour (blue-9), its hover (blue-10) and its text form (blue-11). */
+  accent: string;
+  accentHover: string;
+  accentText: string;
+  /** Text on the accent colour. */
+  onAccent: string;
+  /** Success text: the brand green's text form. */
+  success: string;
+  /** Error text (red-11). */
+  danger: string;
 };
 
 export const STANDALONE_LIGHT: StandaloneColors = {
-	page: "#ffffff",
-	surface: "#f9f9f9",
-	surfaceRaised: "#f0f0f0",
-	border: "#d9d9d9",
-	borderStrong: "#cecece",
-	text: "#202020",
-	muted: "#646464",
-	accent: "#0090ff",
-	accentHover: "#0588f0",
-	accentText: "#0d74ce",
-	onAccent: "#ffffff",
-	success: "#166534",
-	danger: "#ce2c31",
+  page: "#ffffff",
+  surface: "#f9f9f9",
+  surfaceRaised: "#f0f0f0",
+  border: "#d9d9d9",
+  borderStrong: "#cecece",
+  text: "#202020",
+  muted: "#646464",
+  accent: "#0090ff",
+  accentHover: "#0588f0",
+  accentText: "#0d74ce",
+  onAccent: "#ffffff",
+  success: "#166534",
+  danger: "#ce2c31",
 };
 
 export const STANDALONE_DARK: StandaloneColors = {
-	page: "#111111",
-	surface: "#191919",
-	surfaceRaised: "#222222",
-	border: "#3a3a3a",
-	borderStrong: "#484848",
-	text: "#eeeeee",
-	muted: "#b4b4b4",
-	accent: "#0090ff",
-	accentHover: "#3b9eff",
-	accentText: "#70b8ff",
-	onAccent: "#ffffff",
-	success: "#22c55e",
-	danger: "#ff9592",
+  page: "#111111",
+  surface: "#191919",
+  surfaceRaised: "#222222",
+  border: "#3a3a3a",
+  borderStrong: "#484848",
+  text: "#eeeeee",
+  muted: "#b4b4b4",
+  accent: "#0090ff",
+  accentHover: "#3b9eff",
+  accentText: "#70b8ff",
+  onAccent: "#ffffff",
+  success: "#22c55e",
+  danger: "#ff9592",
 };
 
 /**
@@ -78,16 +78,16 @@ export const STANDALONE_DARK: StandaloneColors = {
  * landing page, which prints its stylesheet with its HTML.
  */
 export const STANDALONE_MARKETING = {
-	/** Buttons (indigo-9) and their hover (indigo-10). */
-	solid: "#3e63dd",
-	solidHover: "#3358d4",
-	/** Links on a light page (indigo-11) and on a dark card (indigo-11, dark). */
-	text: "#3a5bc7",
-	textOnDark: "#9eb1ff",
-	/** A soft fill behind accent text (indigo-3). */
-	tint: "#edf2fe",
-	/** The brand green (--brand, light). */
-	brand: "#15803d",
+  /** Buttons (indigo-9) and their hover (indigo-10). */
+  solid: "#3e63dd",
+  solidHover: "#3358d4",
+  /** Links on a light page (indigo-11) and on a dark card (indigo-11, dark). */
+  text: "#3a5bc7",
+  textOnDark: "#9eb1ff",
+  /** A soft fill behind accent text (indigo-3). */
+  tint: "#edf2fe",
+  /** The brand green (--brand, light). */
+  brand: "#15803d",
 } as const;
 
 export const STANDALONE_RADIUS = { field: "8px", card: "12px" } as const;
@@ -95,7 +95,7 @@ export const STANDALONE_RADIUS = { field: "8px", card: "12px" } as const;
 export type StandaloneTone = "light" | "dark";
 
 export function standaloneColors(tone: StandaloneTone = "light"): StandaloneColors {
-	return tone === "dark" ? STANDALONE_DARK : STANDALONE_LIGHT;
+  return tone === "dark" ? STANDALONE_DARK : STANDALONE_LIGHT;
 }
 
 /**
@@ -106,13 +106,16 @@ export function standaloneColors(tone: StandaloneTone = "light"): StandaloneColo
  * Classes: `.card`, `.muted`, `.ok`, `.err`, `.btn` (a link that looks like
  * the button), `.ghost` (secondary button), `.mono`, `.center`.
  */
-export function standaloneCss(tone: StandaloneTone = "light", layout: "column" | "centered" = "column"): string {
-	const c = standaloneColors(tone);
-	const body =
-		layout === "centered"
-			? "display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:16px;box-sizing:border-box"
-			: "max-width:480px;margin:40px auto;padding:0 16px";
-	return `
+export function standaloneCss(
+  tone: StandaloneTone = "light",
+  layout: "column" | "centered" = "column",
+): string {
+  const c = standaloneColors(tone);
+  const body =
+    layout === "centered"
+      ? "display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:16px;box-sizing:border-box"
+      : "max-width:480px;margin:40px auto;padding:0 16px";
+  return `
 :root{color-scheme:${tone}}
 body{font-family:${STANDALONE_FONT};background:${c.page};color:${c.text};line-height:1.5;${body}}
 h1{font-size:20px;margin:0 0 8px}

@@ -8,34 +8,37 @@
 import { supabaseFetch } from "@/lib/supabase/fetch";
 
 export function supabaseUrl(): string {
-	const url = process.env.SUPABASE_URL;
-	if (!url) throw new Error("Missing Cloud environment variable SUPABASE_URL");
-	return url;
+  const url = process.env.SUPABASE_URL;
+  if (!url) throw new Error("Missing Cloud environment variable SUPABASE_URL");
+  return url;
 }
 
 export function publishableKey(): string {
-	const key = process.env.SUPABASE_PUBLISHABLE_KEY;
-	if (!key) throw new Error("Missing Cloud environment variable SUPABASE_PUBLISHABLE_KEY");
-	return key;
+  const key = process.env.SUPABASE_PUBLISHABLE_KEY;
+  if (!key) throw new Error("Missing Cloud environment variable SUPABASE_PUBLISHABLE_KEY");
+  return key;
 }
 
 export function serviceRoleKey(): string {
-	const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-	if (!key) throw new Error("Missing Cloud environment variable SUPABASE_SERVICE_ROLE_KEY");
-	return key;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!key) throw new Error("Missing Cloud environment variable SUPABASE_SERVICE_ROLE_KEY");
+  return key;
 }
 
 function isNewApiKey(value: string): boolean {
-	return value.startsWith("sb_publishable_") || value.startsWith("sb_secret_");
+  return value.startsWith("sb_publishable_") || value.startsWith("sb_secret_");
 }
 
 /** fetch with the deadline (lib/supabase/fetch.ts) and the key in `apikey`. */
 export function fetchForKey(key: string): typeof fetch {
-	return (input, init) => {
-		const headers = new Headers(typeof Request !== "undefined" && input instanceof Request ? input.headers : undefined);
-		if (init?.headers) new Headers(init.headers).forEach((value, name) => headers.set(name, value));
-		if (isNewApiKey(key) && headers.get("Authorization") === `Bearer ${key}`) headers.delete("Authorization");
-		headers.set("apikey", key);
-		return supabaseFetch(input, { ...init, headers });
-	};
+  return (input, init) => {
+    const headers = new Headers(
+      typeof Request !== "undefined" && input instanceof Request ? input.headers : undefined,
+    );
+    if (init?.headers) new Headers(init.headers).forEach((value, name) => headers.set(name, value));
+    if (isNewApiKey(key) && headers.get("Authorization") === `Bearer ${key}`)
+      headers.delete("Authorization");
+    headers.set("apikey", key);
+    return supabaseFetch(input, { ...init, headers });
+  };
 }

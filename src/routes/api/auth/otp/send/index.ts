@@ -4,7 +4,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { nextRoute } from "@/compat/route-handlers";
 
 export const Route = createFileRoute("/api/auth/otp/send/")({
-	server: {
-		handlers: nextRoute(() => import("@/app/api/auth/otp/send/route"), ["POST"]),
-	},
+  server: {
+    handlers: nextRoute(() => import("@/app/api/auth/otp/send/route"), ["POST"]),
+  },
 });
