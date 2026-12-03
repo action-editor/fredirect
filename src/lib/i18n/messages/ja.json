@@ -64,7 +64,7 @@
   "login": {
     "page": {
       "signIn": "サインイン",
-      "fredirectIntro": "メールアドレスを入力すると、コードをお送りします。初めての方も、同じ手順でアカウントが作成されます。",
+      "fredirectIntro": "メールアドレスを入力すると、サインイン用のリンクをお送りします。初めての方も、同じ手順でアカウントが作成されます。",
       "errors": {
         "signing_key_missing": "セッション署名が設定されていません（SESSION_SECRET）。",
         "missing_params": "サインインのリンクが不完全でした。もう一度お試しください。",
@@ -77,8 +77,8 @@
     },
     "form": {
       "genericError": "問題が発生しました。接続を確認して、もう一度お試しください。",
-      "sendFailed": "コードを送信できませんでした。もう一度お試しください。",
-      "codeSent": "{email} に 6 桁のコードを送信しました。",
+      "sendFailed": "サインイン用のリンクを送信できませんでした。もう一度お試しください。",
+      "codeSent": "{email} にサインイン用のリンクを送信しました。リンクを開くとサインインできます。このページは閉じてかまいません。",
       "codeWrong": "コードが正しくないか、有効期限が切れています。",
       "passwordTooShort": "{min} 文字以上のパスワードを使ってください。",
       "passwordWrong": "メールアドレスまたはパスワードが正しくありません。",
@@ -87,13 +87,13 @@
       "emailLabel": "メールアドレス",
       "didYouMean": "<fix>{suggestion}</fix> ではありませんか？",
       "sending": "送信中…",
-      "emailMeCode": "コードをメールで受け取る",
+      "emailMeCode": "サインイン用のリンクをメールで受け取る",
       "usePassword": "パスワードを使う",
       "codeLabel": "6 桁のコード",
       "signingIn": "サインイン中…",
       "signIn": "サインイン",
       "noEmail": "メールが届きませんか？",
-      "sendAnother": "コードを再送信",
+      "sendAnother": "リンクを再送する",
       "changeEmail": "メールアドレスを変更",
       "passwordLabel": "パスワード",
       "passwordHint": "{min} 文字以上。",
@@ -101,7 +101,7 @@
       "createAccount": "アカウントを作成",
       "havePassword": "パスワードをお持ちですか？",
       "noPasswordYet": "パスワードをまだお持ちでないですか？",
-      "emailCodeInstead": "コードをメールで受け取る",
+      "emailCodeInstead": "代わりにサインイン用のリンクを受け取る",
       "confirmBody": "メール内のリンクを開いて完了してください。確認済みですか？"
     }
   },

@@ -5,9 +5,11 @@ import { useFieldLeft } from "@/components/email-hint";
 import { emailFieldProblemCode, suggestEmailFix } from "@/lib/email/hints";
 
 /**
- * Sign-in: a 6-digit code by email (the default) or a password for people who
- * set one. Every path ends at /api/auth/* setting the session cookie; the form
- * then navigates to `next`. The newsletter box goes with the email step and
+ * Sign-in: a link by email (the default) or a password for people who set one.
+ * The email holds a sign-in link, not a code (AI Studio sends its own email
+ * template), so after sending, the form only says where to look; the link lands
+ * on /api/auth/callback, which sets the session cookie. A password signs in here
+ * and the form then navigates to `next`. The newsletter box goes with the email step and
  * with creating an account by password (lib/newsletter).
  */
 
@@ -17,7 +19,7 @@ type Props = {
   initialUpdates: boolean;
 };
 
-type Stage = "email" | "code" | "password" | "confirm";
+type Stage = "email" | "sent" | "password" | "confirm";
 
 const MIN_PASSWORD = 8;
 const SITE = "fredirect";
@@ -60,13 +62,11 @@ export function AppLoginForm({ next, initialUpdates }: Props) {
   const ids = {
     email: useId(),
     emailHint: useId(),
-    code: useId(),
     password: useId(),
     updates: useId(),
   };
   const [stage, setStage] = useState<Stage>("email");
   const [email, setEmail] = useState("");
-  const [code, setCode] = useState("");
   const [password, setPassword] = useState("");
   const [createAccount, setCreateAccount] = useState(false);
   const [updates, setUpdates] = useState(initialUpdates);
@@ -116,22 +116,9 @@ export function AppLoginForm({ next, initialUpdates }: Props) {
       }
       const sent = t("codeSent", { email: email.trim() });
       setNotice(sent);
-      // The form swaps to the code step: say so to a screen reader too (React Aria).
+      // The form swaps to the check-your-email step: say so to a screen reader too (React Aria).
       announce(sent, "polite");
-      setCode("");
-      setStage("code");
-    });
-  };
-
-  const verifyCode = (event: FormEvent) => {
-    event.preventDefault();
-    void run(async () => {
-      const { ok, data } = await postJson("/api/auth/otp/verify", { email, token: code, ...ctx });
-      if (!ok) {
-        setError(errorText(data, t("codeWrong")));
-        return;
-      }
-      window.location.assign(typeof data.next === "string" ? data.next : next);
+      setStage("sent");
     });
   };
 
@@ -257,32 +244,8 @@ export function AppLoginForm({ next, initialUpdates }: Props) {
         </form>
       ) : null}
 
-      {stage === "code" ? (
-        <form onSubmit={verifyCode}>
-          <div className="mb-4">
-            <label htmlFor={ids.code} className={`block text-2 font-semibold mb-1 ${text}`}>
-              {t("codeLabel")}
-            </label>
-            <input
-              id={ids.code}
-              type="text"
-              name="token"
-              inputMode="numeric"
-              autoComplete="one-time-code"
-              pattern="[0-9]*"
-              maxLength={10}
-              required
-              // biome-ignore lint/a11y/noAutofocus: the code field is the only thing to do on this step
-              autoFocus
-              value={code}
-              onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
-              placeholder="123456"
-              className={`${input} tracking-[0.3em] text-center text-4`}
-            />
-          </div>
-          <button type="submit" disabled={busy || code.length < 6} className={primary}>
-            {busy ? t("signingIn") : t("signIn")}
-          </button>
+      {stage === "sent" ? (
+        <div>
           <p className={`mt-6 text-2 text-center ${text}`}>
             {t("noEmail")}{" "}
             <button type="button" onClick={sendCode} disabled={busy} className={link}>
@@ -301,7 +264,7 @@ export function AppLoginForm({ next, initialUpdates }: Props) {
               {t("changeEmail")}
             </button>
           </p>
-        </form>
+        </div>
       ) : null}
 
       {stage === "password" ? (

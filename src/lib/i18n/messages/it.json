@@ -64,7 +64,7 @@
   "login": {
     "page": {
       "signIn": "Accedi",
-      "fredirectIntro": "Inserisci la tua email e ti inviamo un codice. Sei nuovo? Lo stesso passaggio crea il tuo account.",
+      "fredirectIntro": "Inserisci la tua email e ti inviamo un link di accesso. Sei nuovo? Lo stesso passaggio crea il tuo account.",
       "errors": {
         "signing_key_missing": "La firma delle sessioni non è configurata (SESSION_SECRET).",
         "missing_params": "Quel link di accesso era incompleto. Riprova.",
@@ -77,8 +77,8 @@
     },
     "form": {
       "genericError": "Qualcosa è andato storto. Controlla la connessione e riprova.",
-      "sendFailed": "Non siamo riusciti a inviare un codice. Riprova.",
-      "codeSent": "Abbiamo inviato un codice di 6 cifre a {email}.",
+      "sendFailed": "Non siamo riusciti a inviare il link. Riprova.",
+      "codeSent": "Abbiamo inviato un link di accesso a {email}. Aprilo per accedere; puoi chiudere questa pagina.",
       "codeWrong": "Quel codice non è corretto o è scaduto.",
       "passwordTooShort": "Usa una password di almeno {min} caratteri.",
       "passwordWrong": "Email o password non corrette.",
@@ -87,13 +87,13 @@
       "emailLabel": "Email",
       "didYouMean": "Intendevi <fix>{suggestion}</fix>?",
       "sending": "Invio…",
-      "emailMeCode": "Inviami un codice via email",
+      "emailMeCode": "Inviami un link di accesso",
       "usePassword": "Usa invece una password",
       "codeLabel": "Codice di 6 cifre",
       "signingIn": "Accesso in corso…",
       "signIn": "Accedi",
       "noEmail": "Nessuna email?",
-      "sendAnother": "Invia un altro codice",
+      "sendAnother": "Invia un altro link",
       "changeEmail": "Cambia email",
       "passwordLabel": "Password",
       "passwordHint": "Almeno {min} caratteri.",
@@ -101,7 +101,7 @@
       "createAccount": "Crea account",
       "havePassword": "Hai già una password?",
       "noPasswordYet": "Non hai ancora una password?",
-      "emailCodeInstead": "Inviami invece un codice via email",
+      "emailCodeInstead": "Inviami invece un link di accesso",
       "confirmBody": "Apri il link in quell’email per finire. Hai già confermato?"
     }
   },

@@ -64,7 +64,7 @@
   "login": {
     "page": {
       "signIn": "Entrar",
-      "fredirectIntro": "Digite seu e-mail e enviamos um código. É novo por aqui? O mesmo passo cria sua conta.",
+      "fredirectIntro": "Digite seu e-mail e enviamos um link de acesso. É novo por aqui? O mesmo passo cria sua conta.",
       "errors": {
         "signing_key_missing": "A assinatura de sessões não está configurada (SESSION_SECRET).",
         "missing_params": "Esse link de login estava incompleto. Tente novamente.",
@@ -77,8 +77,8 @@
     },
     "form": {
       "genericError": "Algo deu errado. Verifique sua conexão e tente novamente.",
-      "sendFailed": "Não conseguimos enviar um código. Tente novamente.",
-      "codeSent": "Enviamos um código de 6 dígitos para {email}.",
+      "sendFailed": "Não conseguimos enviar o link. Tente de novo.",
+      "codeSent": "Enviamos um link de acesso para {email}. Abra-o para entrar; você pode fechar esta página.",
       "codeWrong": "Esse código não está correto ou expirou.",
       "passwordTooShort": "Use uma senha com pelo menos {min} caracteres.",
       "passwordWrong": "E-mail ou senha incorretos.",
@@ -87,13 +87,13 @@
       "emailLabel": "E-mail",
       "didYouMean": "Você quis dizer <fix>{suggestion}</fix>?",
       "sending": "Enviando…",
-      "emailMeCode": "Enviar um código por e-mail",
+      "emailMeCode": "Enviar um link de acesso",
       "usePassword": "Usar uma senha",
       "codeLabel": "Código de 6 dígitos",
       "signingIn": "Entrando…",
       "signIn": "Entrar",
       "noEmail": "Não recebeu o e-mail?",
-      "sendAnother": "Enviar outro código",
+      "sendAnother": "Enviar outro link",
       "changeEmail": "Alterar e-mail",
       "passwordLabel": "Senha",
       "passwordHint": "Pelo menos {min} caracteres.",
@@ -101,7 +101,7 @@
       "createAccount": "Criar conta",
       "havePassword": "Já tem uma senha?",
       "noPasswordYet": "Ainda não tem senha?",
-      "emailCodeInstead": "Enviar um código por e-mail",
+      "emailCodeInstead": "Prefiro receber um link de acesso",
       "confirmBody": "Abra o link nesse e-mail para concluir. Já confirmou?"
     }
   },

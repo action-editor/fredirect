@@ -64,7 +64,7 @@
   "login": {
     "page": {
       "signIn": "登录",
-      "fredirectIntro": "输入你的邮箱，我们会发送验证码。新用户？同一步骤即可创建账户。",
+      "fredirectIntro": "输入你的邮箱，我们会发送登录链接。新用户？同一步骤即可创建账户。",
       "errors": {
         "signing_key_missing": "未配置会话签名（SESSION_SECRET）。",
         "missing_params": "该登录链接不完整。请重试。",
@@ -77,8 +77,8 @@
     },
     "form": {
       "genericError": "出了点问题。请检查网络连接后重试。",
-      "sendFailed": "无法发送验证码。请重试。",
-      "codeSent": "我们已向 {email} 发送了 6 位验证码。",
+      "sendFailed": "无法发送登录链接，请重试。",
+      "codeSent": "我们已向 {email} 发送了登录链接。打开它即可登录；你可以关闭此页面。",
       "codeWrong": "验证码不正确或已过期。",
       "passwordTooShort": "请使用至少 {min} 个字符的密码。",
       "passwordWrong": "邮箱或密码不正确。",
@@ -87,13 +87,13 @@
       "emailLabel": "邮箱",
       "didYouMean": "你是不是要输入 <fix>{suggestion}</fix>？",
       "sending": "正在发送…",
-      "emailMeCode": "通过邮件发送验证码",
+      "emailMeCode": "通过邮件发送登录链接",
       "usePassword": "改用密码",
       "codeLabel": "6 位验证码",
       "signingIn": "正在登录…",
       "signIn": "登录",
       "noEmail": "没收到邮件？",
-      "sendAnother": "再发送一个验证码",
+      "sendAnother": "再发送一个链接",
       "changeEmail": "更换邮箱",
       "passwordLabel": "密码",
       "passwordHint": "至少 {min} 个字符。",
@@ -101,7 +101,7 @@
       "createAccount": "创建账户",
       "havePassword": "已有密码？",
       "noPasswordYet": "还没有密码？",
-      "emailCodeInstead": "改用邮件验证码",
+      "emailCodeInstead": "改为通过邮件发送登录链接",
       "confirmBody": "打开那封邮件中的链接即可完成。已经确认？"
     }
   },

@@ -64,7 +64,7 @@
   "login": {
     "page": {
       "signIn": "Se connecter",
-      "fredirectIntro": "Saisissez votre e-mail et nous vous envoyons un code. Nouveau ? La même étape crée votre compte.",
+      "fredirectIntro": "Saisissez votre e-mail et nous vous envoyons un lien de connexion. Nouveau ? La même étape crée votre compte.",
       "errors": {
         "signing_key_missing": "La signature des sessions n’est pas configurée (SESSION_SECRET).",
         "missing_params": "Ce lien de connexion était incomplet. Réessayez.",
@@ -77,8 +77,8 @@
     },
     "form": {
       "genericError": "Une erreur s’est produite. Vérifiez votre connexion et réessayez.",
-      "sendFailed": "Impossible d’envoyer un code. Réessayez.",
-      "codeSent": "Nous avons envoyé un code à 6 chiffres à {email}.",
+      "sendFailed": "Nous n’avons pas pu envoyer le lien. Réessayez.",
+      "codeSent": "Nous avons envoyé un lien de connexion à {email}. Ouvrez-le pour vous connecter ; vous pouvez fermer cette page.",
       "codeWrong": "Ce code est incorrect ou a expiré.",
       "passwordTooShort": "Utilisez un mot de passe d’au moins {min} caractères.",
       "passwordWrong": "L’e-mail ou le mot de passe est incorrect.",
@@ -87,13 +87,13 @@
       "emailLabel": "E-mail",
       "didYouMean": "Vouliez-vous dire <fix>{suggestion}</fix> ?",
       "sending": "Envoi…",
-      "emailMeCode": "M’envoyer un code par e-mail",
+      "emailMeCode": "M’envoyer un lien de connexion",
       "usePassword": "Utiliser plutôt un mot de passe",
       "codeLabel": "Code à 6 chiffres",
       "signingIn": "Connexion…",
       "signIn": "Se connecter",
       "noEmail": "Pas d’e-mail ?",
-      "sendAnother": "Envoyer un autre code",
+      "sendAnother": "Envoyer un autre lien",
       "changeEmail": "Changer d’e-mail",
       "passwordLabel": "Mot de passe",
       "passwordHint": "Au moins {min} caractères.",
@@ -101,7 +101,7 @@
       "createAccount": "Créer un compte",
       "havePassword": "Vous avez déjà un mot de passe ?",
       "noPasswordYet": "Pas encore de mot de passe ?",
-      "emailCodeInstead": "M’envoyer plutôt un code par e-mail",
+      "emailCodeInstead": "M’envoyer plutôt un lien de connexion",
       "confirmBody": "Ouvrez le lien de cet e-mail pour terminer. Déjà confirmé ?"
     }
   },

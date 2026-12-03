@@ -64,7 +64,7 @@
   "login": {
     "page": {
       "signIn": "Iniciar sesión",
-      "fredirectIntro": "Escribe tu correo y te enviamos un código. ¿Eres nuevo? El mismo paso crea tu cuenta.",
+      "fredirectIntro": "Escribe tu correo y te enviamos un enlace para iniciar sesión. ¿Eres nuevo? El mismo paso crea tu cuenta.",
       "errors": {
         "signing_key_missing": "La firma de sesiones no está configurada (SESSION_SECRET).",
         "missing_params": "Ese enlace de inicio de sesión estaba incompleto. Inténtalo de nuevo.",
@@ -77,8 +77,8 @@
     },
     "form": {
       "genericError": "Algo salió mal. Revisa tu conexión e inténtalo de nuevo.",
-      "sendFailed": "No pudimos enviar un código. Inténtalo de nuevo.",
-      "codeSent": "Enviamos un código de 6 dígitos a {email}.",
+      "sendFailed": "No pudimos enviar el enlace. Inténtalo de nuevo.",
+      "codeSent": "Enviamos un enlace para iniciar sesión a {email}. Ábrelo para entrar; puedes cerrar esta página.",
       "codeWrong": "Ese código no es correcto o expiró.",
       "passwordTooShort": "Usa una contraseña de al menos {min} caracteres.",
       "passwordWrong": "El correo o la contraseña no son correctos.",
@@ -87,13 +87,13 @@
       "emailLabel": "Correo electrónico",
       "didYouMean": "¿Quisiste decir <fix>{suggestion}</fix>?",
       "sending": "Enviando…",
-      "emailMeCode": "Envíame un código",
+      "emailMeCode": "Envíame un enlace para entrar",
       "usePassword": "Usar una contraseña",
       "codeLabel": "Código de 6 dígitos",
       "signingIn": "Iniciando sesión…",
       "signIn": "Iniciar sesión",
       "noEmail": "¿No te llegó el correo?",
-      "sendAnother": "Enviar otro código",
+      "sendAnother": "Enviar otro enlace",
       "changeEmail": "Cambiar correo",
       "passwordLabel": "Contraseña",
       "passwordHint": "Al menos {min} caracteres.",
@@ -101,7 +101,7 @@
       "createAccount": "Crear cuenta",
       "havePassword": "¿Ya tienes una contraseña?",
       "noPasswordYet": "¿Aún no tienes contraseña?",
-      "emailCodeInstead": "Envíame un código",
+      "emailCodeInstead": "Mejor envíame un enlace para entrar",
       "confirmBody": "Abre el enlace de ese correo para terminar. ¿Ya lo confirmaste?"
     }
   },

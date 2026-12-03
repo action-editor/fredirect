@@ -64,7 +64,7 @@
   "login": {
     "page": {
       "signIn": "Sign in",
-      "fredirectIntro": "Enter your email and we send you a code. New here? The same step makes your account.",
+      "fredirectIntro": "Enter your email and we send you a sign-in link. New here? The same step makes your account.",
       "errors": {
         "signing_key_missing": "Session signing is not configured (SESSION_SECRET).",
         "missing_params": "That sign-in link was incomplete. Try again.",
@@ -77,8 +77,8 @@
     },
     "form": {
       "genericError": "Something went wrong. Check your connection and try again.",
-      "sendFailed": "We could not send a code. Try again.",
-      "codeSent": "We emailed a 6-digit code to {email}.",
+      "sendFailed": "We could not send a sign-in link. Try again.",
+      "codeSent": "We emailed a sign-in link to {email}. Open it to sign in; you can close this page.",
       "codeWrong": "That code is not right or has expired.",
       "passwordTooShort": "Use a password of at least {min} characters.",
       "passwordWrong": "Email or password is not right.",
@@ -87,13 +87,13 @@
       "emailLabel": "Email",
       "didYouMean": "Did you mean <fix>{suggestion}</fix>?",
       "sending": "Sending…",
-      "emailMeCode": "Email me a code",
+      "emailMeCode": "Email me a sign-in link",
       "usePassword": "Use a password instead",
       "codeLabel": "6-digit code",
       "signingIn": "Signing in…",
       "signIn": "Sign in",
       "noEmail": "No email?",
-      "sendAnother": "Send another code",
+      "sendAnother": "Send another link",
       "changeEmail": "Change email",
       "passwordLabel": "Password",
       "passwordHint": "At least {min} characters.",
@@ -101,7 +101,7 @@
       "createAccount": "Create account",
       "havePassword": "Already have a password?",
       "noPasswordYet": "No password yet?",
-      "emailCodeInstead": "Email me a code instead",
+      "emailCodeInstead": "Email me a sign-in link instead",
       "confirmBody": "Open the link in that email to finish. Already confirmed?"
     }
   },
