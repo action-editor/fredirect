@@ -78,7 +78,7 @@ In AI Studio, open the secrets form (or ask the chat to "add a secret") and add:
 | `CLOUDFLARE_SAAS_ZONE_ID`, `CLOUDFLARE_SAAS_API_TOKEN`, `SAAS_CNAME_TARGET` | For SaaS mode | See [SaaS mode](#saas-mode-customers-own-domains). |
 | `BEEHIIV_API_KEY`, `BEEHIIV_PUBLICATION_ID` | Optional | The "email me news" box on sign-up adds people to your beehiiv publication. |
 | `ADMIN_EMAILS` | Yes, for settings | Comma-separated emails of the site's admins. They get the **Site settings** page (step 7) and may claim reserved link names such as `go.<your domain>`. |
-| `CONNECT_CLIENTS` | Optional | Apps allowed to connect a person's account with one click (the `/connect` page), as JSON: `{"actioneditor": {"name": "Action Editor", "secret": "<openssl rand -hex 32>", "redirectUris": ["https://actioneditor.com/api/fredirect/callback", "https://www.actioneditor.com/api/fredirect/callback"]}}`. List every address the app is reached at (with and without www): its sign-in only works on the one it was made on. The app gets an API key on the account, named after it; the person can remove it any time. Leave it out and no app can connect this way (API keys still work). |
+| `CONNECT_CLIENTS` | Optional | Apps allowed to connect a person's account with one click (the `/connect` page), as JSON: `{"actioneditor": {"name": "Action Editor", "secret": "<openssl rand -hex 32>", "redirectUris": ["https://actioneditor.com/api/fredirect/callback", "https://www.actioneditor.com/api/fredirect/callback"]}}`. List every address the app is reached at, with and without www. See [Link it to Action Editor](#link-it-to-action-editor). The app gets an API key on the account, named after it; the person can remove it any time. Leave it out and no app can connect this way (API keys still work). |
 
 ### 5. Publish and connect your domain
 
@@ -177,6 +177,36 @@ https://<your domain>/api/mcp?key=<token>
 ```
 
 Paste it as a custom connector in Claude, ChatGPT or Gemini. The tools create, edit, list and delete links, read stats, make QR codes, add and check domains, and send invites. The REST API is at `https://<your domain>/api/v1/links` with `Authorization: Bearer <token>`.
+
+## Link it to Action Editor
+
+[Action Editor](https://actioneditor.com) can show a person's fRedirect links in its editor (list, make, copy, QR, click counts) once they press **Connect fRedirect** in its Settings. fRedirect asks them to allow it and hands Action Editor an API key on their account.
+
+**Which fRedirect it reaches.** An Action Editor site talks to one fRedirect site, set on its server. The hosted actioneditor.com connects only to fredirect.com. A copy of fRedirect on your own domain cannot connect to actioneditor.com. It can connect to an Action Editor you run yourself, set up as below. Otherwise, use your copy's API token and MCP address (above) directly.
+
+To link your copy of fRedirect with your copy of Action Editor:
+
+1. Make a secret: `openssl rand -hex 32`.
+2. **In fRedirect's AI Studio**, make sure `supabase/migrations/20261203120000_connect_codes.sql` has been run (step 3 runs it for a new copy), then add the secret `CONNECT_CLIENTS` on one line:
+
+   ```json
+   {"actioneditor": {"name": "Action Editor", "secret": "<the secret>",
+     "redirectUris": ["https://<your Action Editor>/api/fredirect/callback",
+                      "https://www.<your Action Editor>/api/fredirect/callback"]}}
+   ```
+
+   List every address Action Editor is reached at, with and without `www`: a person's Action Editor sign-in counts only on the address they signed in at, and the Connect returns there. An address missing from the list shows "This app cannot connect".
+3. **In Action Editor's environment**, set `FREDIRECT_ORIGIN` to your fRedirect address (e.g. `https://links.example.com`) and `FREDIRECT_CLIENT_SECRET` to the same secret, then redeploy so it reads them. (`FREDIRECT_CLIENT_ID` only if you named the client something other than `actioneditor`.)
+4. Test: sign in to Action Editor, open Settings, press **Connect fRedirect**, then **Allow**. Settings should say "Connected to fRedirect as <your email>", and links you make in Action Editor appear in fRedirect with their clicks.
+
+To check the secret without a browser, post a made-up code: `{"error":"invalid_grant"}` means the client and secret match; `invalid_client` means `CONNECT_CLIENTS` is missing, is not valid JSON, or holds a different secret.
+
+```
+curl -X POST https://<your fRedirect>/api/connect/token -H 'content-type: application/json' \
+  -d '{"client_id":"actioneditor","client_secret":"<the secret>","code":"x","redirect_uri":"https://<your Action Editor>/api/fredirect/callback"}'
+```
+
+A person disconnects from Action Editor's Settings, or by deleting the "Action Editor" API key in fRedirect.
 
 ## Working on the code
 
