@@ -182,9 +182,11 @@ Paste it as a custom connector in Claude, ChatGPT or Gemini. The tools create, e
 
 [Action Editor](https://actioneditor.com) can show a person's fRedirect links in its editor (list, make, copy, QR, click counts) once they press **Connect fRedirect** in its Settings. fRedirect asks them to allow it and hands Action Editor an API key on their account.
 
-**Which fRedirect it reaches.** An Action Editor site talks to one fRedirect site, set on its server. The hosted actioneditor.com connects only to fredirect.com. A copy of fRedirect on your own domain cannot connect to actioneditor.com. It can connect to an Action Editor you run yourself, set up as below. Otherwise, use your copy's API token and MCP address (above) directly.
+**Your own copy, on actioneditor.com.** Nothing to set up: in Action Editor, open **Settings → fRedirect → Use my own fRedirect**, enter your copy's address (e.g. `https://links.example.com`) and the API token from its link manager, and press **Connect my fRedirect**. Action Editor checks the token against your copy and from then on lists, makes and counts links there. You can add several this way, alongside fredirect.com, and pick one as the default; the editor's Links tab lets you switch between them. Disconnect only makes Action Editor forget that token; it keeps working everywhere else.
 
-To link your copy of fRedirect with your copy of Action Editor:
+**One-click Connect.** The **Connect fRedirect** button (an Allow page instead of a token) reaches only the one fRedirect site an Action Editor server is set up for: fredirect.com, for actioneditor.com. To give your copy that button, run your own Action Editor and set it up as below.
+
+To give your own Action Editor one-click Connect to your copy of fRedirect:
 
 1. Make a secret: `openssl rand -hex 32`.
 2. **In fRedirect's AI Studio**, make sure `supabase/migrations/20261203120000_connect_codes.sql` has been run (step 3 runs it for a new copy), then add the secret `CONNECT_CLIENTS` on one line:
