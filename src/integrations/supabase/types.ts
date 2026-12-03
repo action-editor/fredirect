@@ -494,6 +494,45 @@ export type Database = {
           },
         ]
       }
+      connect_codes: {
+        Row: {
+          client_id: string
+          code_hash: string
+          created_at: string
+          expires_at: string
+          redirect_uri: string
+          used_at: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          client_id: string
+          code_hash: string
+          created_at?: string
+          expires_at: string
+          redirect_uri: string
+          used_at?: string | null
+          user_id: string
+        }
+        Update: {
+          client_id?: string
+          code_hash?: string
+          created_at?: string
+          expires_at?: string
+          redirect_uri?: string
+          used_at?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "connect_codes_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       link_audience_keys: {
         Row: {
           account_ref: string | null

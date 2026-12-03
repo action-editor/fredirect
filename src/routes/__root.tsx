@@ -2,6 +2,7 @@ import type { QueryClient } from "@tanstack/react-query";
 import { QueryClientProvider } from "@tanstack/react-query";
 import {
   createRootRouteWithContext,
+  ErrorComponentProps,
   HeadContent,
   Outlet,
   Scripts,
@@ -112,12 +113,13 @@ function NotFound() {
  * past every page. A document of its own, with inline colours and English text,
  * because neither the stylesheet nor the messages can be counted on here.
  */
-function RootError({ error, reset }: { error: Error; reset: () => void }) {
+function RootError({ error, reset }: ErrorComponentProps) {
   const router = useRouter();
+  const err = error instanceof Error ? error : new Error(String(error));
   useEffect(() => {
-    console.error(error);
-    reportVibeError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
+    console.error(err);
+    reportVibeError(err, { boundary: "tanstack_root_error_component" });
+  }, [err]);
   return (
     <html lang="en" style={{ backgroundColor: "#111", color: "#eee", colorScheme: "dark" }}>
       <head>
