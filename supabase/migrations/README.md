@@ -12,6 +12,6 @@ When you pull a newer version of this repository, run any file listed here that 
 AI Studio's chat saves a copy of the SQL it runs into this folder. These are those copies from fredirect.com's own project, kept as its record:
 
 - `20261202142043_fredirect_schema_tables_indexes_and_rls.sql` and `20261202194046_add_site_settings_table.sql`: the same SQL as the two files above.
-- `20261202141011_add_short_links_table.sql`, `20261202141021_create_click_increment_function.sql` and `20261202141031_grant_execute_on_click_function.sql`: a `links` table and an `increment_clicks` function from the project AI Studio started with, before this code replaced it. The app does not use them.
+- `20261203003437_drop_unused_starter_links_table_and.sql`: removed a `links` table and an `increment_clicks` function that came with the project AI Studio started fredirect.com from. A new copy never had them; running it there changes nothing.
 
 Your own project's chat will add its copies here the same way when it runs the two files.
