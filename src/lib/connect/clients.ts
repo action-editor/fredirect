@@ -94,3 +94,6 @@ export function withParams(redirectUri: string, params: Record<string, string>):
   for (const [k, v] of Object.entries(params)) if (v) url.searchParams.set(k, v);
   return url.toString();
 }
+
+/** The longest state an app may send back to itself: a signed token, not just a random id. */
+export const MAX_STATE_LENGTH = 1000;

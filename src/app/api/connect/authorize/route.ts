@@ -1,6 +1,11 @@
 import type { NextRequest } from "@/compat/next-server";
 import { readSessionCookie, SESSION_COOKIE } from "@/lib/auth/signing";
-import { allowedRedirect, getConnectClient, withParams } from "@/lib/connect/clients";
+import {
+  allowedRedirect,
+  getConnectClient,
+  MAX_STATE_LENGTH,
+  withParams,
+} from "@/lib/connect/clients";
 import { createConnectCode } from "@/lib/connect/codes";
 
 export const dynamic = "force-dynamic";
@@ -29,7 +34,7 @@ export async function POST(request: NextRequest): Promise<Response> {
   if (!client || !redirectUri) {
     return Response.json({ error: "This app cannot connect here" }, { status: 400 });
   }
-  const state = String(form?.get("state") ?? "").slice(0, 200);
+  const state = String(form?.get("state") ?? "").slice(0, MAX_STATE_LENGTH);
   const code = await createConnectCode({ userId, clientId: client.id, redirectUri });
   return new Response(null, {
     status: 303,

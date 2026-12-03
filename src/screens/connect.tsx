@@ -3,7 +3,12 @@ import { createServerFn } from "@tanstack/react-start";
 import { useTranslations } from "use-intl";
 import { SiteMark } from "@/components/site/brand";
 import { readFirstPartyInternalUserId } from "@/lib/auth/first-party-session";
-import { allowedRedirect, getConnectClient, withParams } from "@/lib/connect/clients";
+import {
+  allowedRedirect,
+  getConnectClient,
+  MAX_STATE_LENGTH,
+  withParams,
+} from "@/lib/connect/clients";
 import { getServiceSupabase } from "@/lib/supabase/service";
 import { searchText } from "@/search";
 
@@ -41,7 +46,7 @@ export const getConnectPage = createServerFn({ method: "GET" })
     const client = getConnectClient(data.client_id);
     const redirectUri = client ? allowedRedirect(client, data.redirect_uri) : null;
     if (!client || !redirectUri) return { ok: false };
-    const state = (data.state ?? "").slice(0, 200);
+    const state = (data.state ?? "").slice(0, MAX_STATE_LENGTH);
     const userId = await readFirstPartyInternalUserId();
     if (!userId) {
       const here = `/connect?${new URLSearchParams({
