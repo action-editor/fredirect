@@ -684,34 +684,6 @@ export type Database = {
           },
         ]
       }
-      links: {
-        Row: {
-          clicks: number
-          created_at: string
-          id: string
-          slug: string
-          url: string
-          user_id: string
-        }
-        ComputedFields: never
-        Insert: {
-          clicks?: number
-          created_at?: string
-          id?: string
-          slug: string
-          url: string
-          user_id: string
-        }
-        Update: {
-          clicks?: number
-          created_at?: string
-          id?: string
-          slug?: string
-          url?: string
-          user_id?: string
-        }
-        Relationships: []
-      }
       promoted_programs: {
         Row: {
           active: boolean
@@ -1378,7 +1350,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      increment_clicks: { Args: { _slug: string }; Returns: string }
+      [_ in never]: never
     }
     Enums: {
       [_ in never]: never
