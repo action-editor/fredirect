@@ -78,7 +78,7 @@ In AI Studio, open the secrets form (or ask the chat to "add a secret") and add:
 | `CLOUDFLARE_SAAS_ZONE_ID`, `CLOUDFLARE_SAAS_API_TOKEN`, `SAAS_CNAME_TARGET` | For SaaS mode | See [SaaS mode](#saas-mode-customers-own-domains). |
 | `BEEHIIV_API_KEY`, `BEEHIIV_PUBLICATION_ID` | Optional | The "email me news" box on sign-up adds people to your beehiiv publication. |
 | `ADMIN_EMAILS` | Yes, for settings | Comma-separated emails of the site's admins. They get the **Site settings** page (step 7) and may claim reserved link names such as `go.<your domain>`. |
-| `CONNECT_CLIENTS` | Optional | Apps allowed to connect a person's account with one click (the `/connect` page), as JSON: `{"actioneditor": {"name": "Action Editor", "secret": "<openssl rand -hex 32>", "redirectUris": ["https://actioneditor.com/api/fredirect/callback"]}}`. The app gets an API key on the account, named after it; the person can remove it any time. Leave it out and no app can connect this way (API keys still work). |
+| `CONNECT_CLIENTS` | Optional | Apps allowed to connect a person's account with one click (the `/connect` page), as JSON: `{"actioneditor": {"name": "Action Editor", "secret": "<openssl rand -hex 32>", "redirectUris": ["https://actioneditor.com/api/fredirect/callback", "https://www.actioneditor.com/api/fredirect/callback"]}}`. List every address the app is reached at (with and without www): its sign-in only works on the one it was made on. The app gets an API key on the account, named after it; the person can remove it any time. Leave it out and no app can connect this way (API keys still work). |
 
 ### 5. Publish and connect your domain
 
