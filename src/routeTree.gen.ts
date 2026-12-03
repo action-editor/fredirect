@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppRouteImport } from './routes/app'
+import { Route as ConnectRouteImport } from './routes/connect'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SettingsRouteImport } from './routes/settings'
@@ -29,6 +30,8 @@ import { Route as ApiAuthCallbackIndexRouteImport } from './routes/api/auth/call
 import { Route as ApiAuthCloudflareIndexRouteImport } from './routes/api/auth/cloudflare/index'
 import { Route as ApiAuthLogoutIndexRouteImport } from './routes/api/auth/logout/index'
 import { Route as ApiAuthPasswordIndexRouteImport } from './routes/api/auth/password/index'
+import { Route as ApiConnectAuthorizeIndexRouteImport } from './routes/api/connect/authorize/index'
+import { Route as ApiConnectTokenIndexRouteImport } from './routes/api/connect/token/index'
 import { Route as ApiV1AccessIndexRouteImport } from './routes/api/v1/access/index'
 import { Route as ApiV1AudienceIndexRouteImport } from './routes/api/v1/audience/index'
 import { Route as ApiV1CardClicksIndexRouteImport } from './routes/api/v1/card-clicks/index'
@@ -65,6 +68,11 @@ const IndexRoute = IndexRouteImport.update({
 const AppRoute = AppRouteImport.update({
   id: '/app',
   path: '/app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConnectRoute = ConnectRouteImport.update({
+  id: '/connect',
+  path: '/connect',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -156,6 +164,17 @@ const ApiAuthLogoutIndexRoute = ApiAuthLogoutIndexRouteImport.update({
 const ApiAuthPasswordIndexRoute = ApiAuthPasswordIndexRouteImport.update({
   id: '/api/auth/password/',
   path: '/api/auth/password/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiConnectAuthorizeIndexRoute =
+  ApiConnectAuthorizeIndexRouteImport.update({
+    id: '/api/connect/authorize/',
+    path: '/api/connect/authorize/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiConnectTokenIndexRoute = ApiConnectTokenIndexRouteImport.update({
+  id: '/api/connect/token/',
+  path: '/api/connect/token/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiV1AccessIndexRoute = ApiV1AccessIndexRouteImport.update({
@@ -306,6 +325,7 @@ const ApiV1LinksIdStatsIndexRoute = ApiV1LinksIdStatsIndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/app': typeof AppRoute
+  '/connect': typeof ConnectRoute
   '/login': typeof LoginRoute
   '/privacy': typeof PrivacyRoute
   '/settings': typeof SettingsRoute
@@ -324,6 +344,8 @@ export interface FileRoutesByFullPath {
   '/api/auth/cloudflare/': typeof ApiAuthCloudflareIndexRoute
   '/api/auth/logout/': typeof ApiAuthLogoutIndexRoute
   '/api/auth/password/': typeof ApiAuthPasswordIndexRoute
+  '/api/connect/authorize/': typeof ApiConnectAuthorizeIndexRoute
+  '/api/connect/token/': typeof ApiConnectTokenIndexRoute
   '/api/v1/access/': typeof ApiV1AccessIndexRoute
   '/api/v1/audience/': typeof ApiV1AudienceIndexRoute
   '/api/v1/card-clicks/': typeof ApiV1CardClicksIndexRoute
@@ -355,6 +377,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/app': typeof AppRoute
+  '/connect': typeof ConnectRoute
   '/login': typeof LoginRoute
   '/privacy': typeof PrivacyRoute
   '/settings': typeof SettingsRoute
@@ -373,6 +396,8 @@ export interface FileRoutesByTo {
   '/api/auth/cloudflare': typeof ApiAuthCloudflareIndexRoute
   '/api/auth/logout': typeof ApiAuthLogoutIndexRoute
   '/api/auth/password': typeof ApiAuthPasswordIndexRoute
+  '/api/connect/authorize': typeof ApiConnectAuthorizeIndexRoute
+  '/api/connect/token': typeof ApiConnectTokenIndexRoute
   '/api/v1/access': typeof ApiV1AccessIndexRoute
   '/api/v1/audience': typeof ApiV1AudienceIndexRoute
   '/api/v1/card-clicks': typeof ApiV1CardClicksIndexRoute
@@ -405,6 +430,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/app': typeof AppRoute
+  '/connect': typeof ConnectRoute
   '/login': typeof LoginRoute
   '/privacy': typeof PrivacyRoute
   '/settings': typeof SettingsRoute
@@ -423,6 +449,8 @@ export interface FileRoutesById {
   '/api/auth/cloudflare/': typeof ApiAuthCloudflareIndexRoute
   '/api/auth/logout/': typeof ApiAuthLogoutIndexRoute
   '/api/auth/password/': typeof ApiAuthPasswordIndexRoute
+  '/api/connect/authorize/': typeof ApiConnectAuthorizeIndexRoute
+  '/api/connect/token/': typeof ApiConnectTokenIndexRoute
   '/api/v1/access/': typeof ApiV1AccessIndexRoute
   '/api/v1/audience/': typeof ApiV1AudienceIndexRoute
   '/api/v1/card-clicks/': typeof ApiV1CardClicksIndexRoute
@@ -456,6 +484,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/app'
+    | '/connect'
     | '/login'
     | '/privacy'
     | '/settings'
@@ -474,6 +503,8 @@ export interface FileRouteTypes {
     | '/api/auth/cloudflare/'
     | '/api/auth/logout/'
     | '/api/auth/password/'
+    | '/api/connect/authorize/'
+    | '/api/connect/token/'
     | '/api/v1/access/'
     | '/api/v1/audience/'
     | '/api/v1/card-clicks/'
@@ -505,6 +536,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/app'
+    | '/connect'
     | '/login'
     | '/privacy'
     | '/settings'
@@ -523,6 +555,8 @@ export interface FileRouteTypes {
     | '/api/auth/cloudflare'
     | '/api/auth/logout'
     | '/api/auth/password'
+    | '/api/connect/authorize'
+    | '/api/connect/token'
     | '/api/v1/access'
     | '/api/v1/audience'
     | '/api/v1/card-clicks'
@@ -554,6 +588,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/app'
+    | '/connect'
     | '/login'
     | '/privacy'
     | '/settings'
@@ -572,6 +607,8 @@ export interface FileRouteTypes {
     | '/api/auth/cloudflare/'
     | '/api/auth/logout/'
     | '/api/auth/password/'
+    | '/api/connect/authorize/'
+    | '/api/connect/token/'
     | '/api/v1/access/'
     | '/api/v1/audience/'
     | '/api/v1/card-clicks/'
@@ -604,6 +641,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AppRoute: typeof AppRoute
+  ConnectRoute: typeof ConnectRoute
   LoginRoute: typeof LoginRoute
   PrivacyRoute: typeof PrivacyRoute
   SettingsRoute: typeof SettingsRoute
@@ -622,6 +660,8 @@ export interface RootRouteChildren {
   ApiAuthCloudflareIndexRoute: typeof ApiAuthCloudflareIndexRoute
   ApiAuthLogoutIndexRoute: typeof ApiAuthLogoutIndexRoute
   ApiAuthPasswordIndexRoute: typeof ApiAuthPasswordIndexRoute
+  ApiConnectAuthorizeIndexRoute: typeof ApiConnectAuthorizeIndexRoute
+  ApiConnectTokenIndexRoute: typeof ApiConnectTokenIndexRoute
   ApiV1AccessIndexRoute: typeof ApiV1AccessIndexRoute
   ApiV1AudienceIndexRoute: typeof ApiV1AudienceIndexRoute
   ApiV1CardClicksIndexRoute: typeof ApiV1CardClicksIndexRoute
@@ -665,6 +705,13 @@ declare module '@tanstack/react-router' {
       path: '/app'
       fullPath: '/app'
       preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/connect': {
+      id: '/connect'
+      path: '/connect'
+      fullPath: '/connect'
+      preLoaderRoute: typeof ConnectRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -791,6 +838,20 @@ declare module '@tanstack/react-router' {
       path: '/api/auth/password'
       fullPath: '/api/auth/password/'
       preLoaderRoute: typeof ApiAuthPasswordIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/connect/authorize/': {
+      id: '/api/connect/authorize/'
+      path: '/api/connect/authorize'
+      fullPath: '/api/connect/authorize/'
+      preLoaderRoute: typeof ApiConnectAuthorizeIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/connect/token/': {
+      id: '/api/connect/token/'
+      path: '/api/connect/token'
+      fullPath: '/api/connect/token/'
+      preLoaderRoute: typeof ApiConnectTokenIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/v1/access/': {
@@ -988,6 +1049,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AppRoute: AppRoute,
+  ConnectRoute: ConnectRoute,
   LoginRoute: LoginRoute,
   PrivacyRoute: PrivacyRoute,
   SettingsRoute: SettingsRoute,
@@ -1006,6 +1068,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiAuthCloudflareIndexRoute: ApiAuthCloudflareIndexRoute,
   ApiAuthLogoutIndexRoute: ApiAuthLogoutIndexRoute,
   ApiAuthPasswordIndexRoute: ApiAuthPasswordIndexRoute,
+  ApiConnectAuthorizeIndexRoute: ApiConnectAuthorizeIndexRoute,
+  ApiConnectTokenIndexRoute: ApiConnectTokenIndexRoute,
   ApiV1AccessIndexRoute: ApiV1AccessIndexRoute,
   ApiV1AudienceIndexRoute: ApiV1AudienceIndexRoute,
   ApiV1CardClicksIndexRoute: ApiV1CardClicksIndexRoute,

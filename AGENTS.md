@@ -18,9 +18,10 @@ This app is fRedirect (fredirect.com): short links on the owner's own domains, b
 - API handlers live in `src/app/**/route.ts` (written as `GET(request)` functions). `src/routes/api/**` and `src/routes/$slug/index.ts` are generated from them: after adding or removing a handler run `node scripts/generate-server-routes.mjs`. Do not edit the generated files.
 - `src/compat/*` adapts the request/response helpers those handlers use.
 - Sign-in is Cloud's Supabase Auth (email code or password) on the server; the session is the signed `fr_session` cookie (`src/lib/auth/signing.ts`). The browser never queries the database: every table has RLS on with no policies and is read with the service-role key (`src/lib/supabase/service.ts`).
+- `/connect` (`src/screens/connect.tsx`, `src/lib/connect/`): an app listed in `CONNECT_CLIENTS` sends a person here; Allow (`/api/connect/authorize`) returns a one-time code to the app's listed return address, and the app's server trades it with its secret for an `ec_` API key (`POST /api/connect/token`; `DELETE` with the key revokes it). Action Editor connects this way.
 - Text is translated (use-intl) in `src/lib/i18n/messages/<locale>.json` for en, es, fr, it, pt, hi, ja, zh. Add a key to all eight.
 - The schema is `supabase/migrations/*.sql`, run in order through AI Studio's chat (it does not run migration files itself). It holds no data.
-- Cloud secrets the app reads: `SESSION_SECRET` (required), `CLOUDFLARE_OAUTH_CLIENT_ID` / `CLOUDFLARE_OAUTH_CLIENT_SECRET`, `BEEHIIV_API_KEY` / `BEEHIIV_PUBLICATION_ID` (newsletter box), `ADMIN_EMAILS`, `LINK_PROXY_SECRET` (same value as the link Worker's secret).
+- Cloud secrets the app reads: `SESSION_SECRET` (required), `CLOUDFLARE_OAUTH_CLIENT_ID` / `CLOUDFLARE_OAUTH_CLIENT_SECRET`, `BEEHIIV_API_KEY` / `BEEHIIV_PUBLICATION_ID` (newsletter box), `ADMIN_EMAILS`, `LINK_PROXY_SECRET` (same value as the link Worker's secret), `CONNECT_CLIENTS` (apps that may connect an account through `/connect`).
 
 ### Link domains
 

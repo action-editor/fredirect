@@ -165,6 +165,17 @@
       "title": "使用此域名",
       "body": "接受后，你可以在此域名上创建链接。",
       "signInFirst": "请先登录"
+    },
+    "connect": {
+      "title": "将 {app} 连接到你的链接",
+      "body": "{app} 将能查看你的链接和域名、创建新链接，并读取点击和销售数据。",
+      "account": "已登录为 {email}。",
+      "revoke": "你可以随时在该应用中断开连接，或在此处删除它的 API 密钥。",
+      "allow": "允许",
+      "cancel": "取消",
+      "returnsTo": "你将被送回 {host}。",
+      "unknownTitle": "此应用无法连接",
+      "unknownBody": "带你来到这里的链接不被本站接受。请返回并从应用中重试。"
     }
   },
   "shortLinks": {

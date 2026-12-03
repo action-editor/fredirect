@@ -165,6 +165,17 @@
       "title": "Usa questo dominio",
       "body": "Accettando potrai creare link su questo dominio.",
       "signInFirst": "Accedi prima"
+    },
+    "connect": {
+      "title": "Collega {app} ai tuoi link",
+      "body": "{app} potrà vedere i tuoi link e domini, creare nuovi link e leggere clic e vendite.",
+      "account": "Accesso effettuato come {email}.",
+      "revoke": "Puoi scollegarla in qualsiasi momento dall'app, o eliminando qui la sua chiave API.",
+      "allow": "Consenti",
+      "cancel": "Annulla",
+      "returnsTo": "Tornerai su {host}.",
+      "unknownTitle": "Questa app non può collegarsi",
+      "unknownBody": "Il link che ti ha portato qui non è accettato da questo sito. Torna indietro e riprova dall'app."
     }
   },
   "shortLinks": {

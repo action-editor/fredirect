@@ -165,6 +165,17 @@
       "title": "Utiliser ce domaine",
       "body": "En acceptant, vous pourrez créer des liens sur ce domaine.",
       "signInFirst": "Se connecter d’abord"
+    },
+    "connect": {
+      "title": "Connecter {app} à vos liens",
+      "body": "{app} pourra voir vos liens et domaines, créer des liens et lire leurs clics et ventes.",
+      "account": "Connecté en tant que {email}.",
+      "revoke": "Vous pouvez la déconnecter à tout moment depuis l'app, ou en supprimant sa clé d'API ici.",
+      "allow": "Autoriser",
+      "cancel": "Annuler",
+      "returnsTo": "Vous serez renvoyé vers {host}.",
+      "unknownTitle": "Cette app ne peut pas se connecter",
+      "unknownBody": "Le lien qui vous a amené ici n'est pas accepté par ce site. Revenez en arrière et réessayez depuis l'app."
     }
   },
   "shortLinks": {

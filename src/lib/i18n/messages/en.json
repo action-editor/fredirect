@@ -165,6 +165,17 @@
       "title": "Use this domain",
       "body": "Accepting lets you create links on this domain.",
       "signInFirst": "Sign in first"
+    },
+    "connect": {
+      "title": "Connect {app} to your links",
+      "body": "{app} will be able to list your links and domains, make new links and read their clicks and sales.",
+      "account": "Signed in as {email}.",
+      "revoke": "You can disconnect it at any time from the app, or by removing its API key here.",
+      "allow": "Allow",
+      "cancel": "Cancel",
+      "returnsTo": "You will be sent back to {host}.",
+      "unknownTitle": "This app cannot connect",
+      "unknownBody": "The link that brought you here is not one this site accepts. Go back and try again from the app."
     }
   },
   "shortLinks": {

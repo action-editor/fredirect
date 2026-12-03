@@ -58,7 +58,7 @@ Later, to pick up fixes from this repository: `git fetch upstream && git merge u
 
 AI Studio does not run migration files by itself. Ask its chat:
 
-> Run the SQL in `supabase/migrations/20261202170000_fredirect_schema.sql` and then `supabase/migrations/20261203090000_site_settings.sql` on Cloud, as written.
+> Run the SQL in `supabase/migrations/20261202170000_fredirect_schema.sql`, then `supabase/migrations/20261203090000_site_settings.sql`, then `supabase/migrations/20261203120000_connect_codes.sql` on Cloud, as written.
 
 When you pull a newer version of this repository later, check the list in [`supabase/migrations/README.md`](supabase/migrations/README.md) for files you have not run yet and ask the chat to run those the same way. The other `.sql` files in that folder are AI Studio's copies of SQL it ran for fredirect.com; don't run them.
 
@@ -78,6 +78,7 @@ In AI Studio, open the secrets form (or ask the chat to "add a secret") and add:
 | `CLOUDFLARE_SAAS_ZONE_ID`, `CLOUDFLARE_SAAS_API_TOKEN`, `SAAS_CNAME_TARGET` | For SaaS mode | See [SaaS mode](#saas-mode-customers-own-domains). |
 | `BEEHIIV_API_KEY`, `BEEHIIV_PUBLICATION_ID` | Optional | The "email me news" box on sign-up adds people to your beehiiv publication. |
 | `ADMIN_EMAILS` | Yes, for settings | Comma-separated emails of the site's admins. They get the **Site settings** page (step 7) and may claim reserved link names such as `go.<your domain>`. |
+| `CONNECT_CLIENTS` | Optional | Apps allowed to connect a person's account with one click (the `/connect` page), as JSON: `{"actioneditor": {"name": "Action Editor", "secret": "<openssl rand -hex 32>", "redirectUris": ["https://actioneditor.com/api/fredirect/callback"]}}`. The app gets an API key on the account, named after it; the person can remove it any time. Leave it out and no app can connect this way (API keys still work). |
 
 ### 5. Publish and connect your domain
 
